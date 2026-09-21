@@ -24,3 +24,7 @@ install(DIRECTORY
 # Houdini 22 scans versioned Python package directories matching its Python
 # runtime.  Keep the source layout compatible with older hosts while installing
 # the startup hook under the H22 name.
+
+install(FILES ../scripts/build_moonray_rendervars.py
+    DESTINATION plugin/houdini/scripts)
+install(DIRECTORY docs DESTINATION plugin/houdini)
