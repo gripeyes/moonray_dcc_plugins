@@ -8376,6 +8376,17 @@
                 "bindable": true,
                 "help": "the roughness of the clearcoat lobe"
             },
+            "clearcoat_roughening": {
+                "moonray_name": "clearcoat_roughening",
+                "moonray_type": "Bool",
+                "default_value": [
+                    false
+                ],
+                "houdini_name": "clearcoat_roughening",
+                "houdini_label": "Roughening",
+                "order": 17,
+                "help": "a rough clearcoat also blurs the specular reflections below it"
+            },
             "clearcoat_thickness": {
                 "moonray_name": "clearcoat_thickness",
                 "moonray_type": "Float",
@@ -8384,7 +8395,7 @@
                 ],
                 "houdini_name": "clearcoat_thickness",
                 "houdini_label": "Thickness",
-                "order": 17,
+                "order": 18,
                 "aliases": [
                     "clearcoat thickness"
                 ],
@@ -8401,7 +8412,7 @@
                 ],
                 "houdini_name": "clearcoat_attenuation_color",
                 "houdini_label": "Attenuation Color",
-                "order": 18,
+                "order": 19,
                 "aliases": [
                     "clearcoat attenuation color"
                 ],
@@ -8416,7 +8427,7 @@
                 ],
                 "houdini_name": "clearcoat_bending",
                 "houdini_label": "Bending",
-                "order": 19,
+                "order": 20,
                 "aliases": [
                     "clearcoat bending"
                 ],
@@ -8430,7 +8441,7 @@
                 ],
                 "houdini_name": "use_independent_clearcoat_normal",
                 "houdini_label": "Use Independent Clearcoat Normal",
-                "order": 20,
+                "order": 21,
                 "aliases": [
                     "use independent clearcoat normal"
                 ],
@@ -8442,7 +8453,7 @@
                 "default_value": [],
                 "houdini_name": "independent_clearcoat_normal",
                 "houdini_label": "Independent Clearcoat Normal",
-                "order": 21,
+                "order": 22,
                 "interface": "NormalMap",
                 "aliases": [
                     "independent clearcoat normal"
@@ -8458,7 +8469,7 @@
                 ],
                 "houdini_name": "clearcoat_normal_dial",
                 "houdini_label": "Normal Dial",
-                "order": 22,
+                "order": 23,
                 "aliases": [
                     "clearcoat normal dial"
                 ],
@@ -8473,7 +8484,7 @@
                 ],
                 "houdini_name": "show_glitter",
                 "houdini_label": "Show Glitter",
-                "order": 23,
+                "order": 24,
                 "help": "Enables/disables glitter lobes"
             },
             "glitter": {
@@ -8484,7 +8495,7 @@
                 ],
                 "houdini_name": "glitter",
                 "houdini_label": "Glitter",
-                "order": 24,
+                "order": 25,
                 "bindable": true,
                 "help": "enables/disables glitter model (binary 0|1 for plausibility)"
             },
@@ -8496,7 +8507,7 @@
                 ],
                 "houdini_name": "glitter_seed",
                 "houdini_label": "Seed",
-                "order": 25,
+                "order": 26,
                 "help": "The seed for the glitter random number generator"
             },
             "glitter_space": {
@@ -8507,7 +8518,7 @@
                 ],
                 "houdini_name": "glitter_space",
                 "houdini_label": "Space",
-                "order": 26,
+                "order": 27,
                 "help": "The space to calculate the worley noise in, defaults to reference space",
                 "menu": [
                     "object",
@@ -8526,7 +8537,7 @@
                 ],
                 "houdini_name": "glitter_density",
                 "houdini_label": "Density",
-                "order": 27,
+                "order": 28,
                 "bindable": true,
                 "help": "controls the number of flakes per unit length; larger density packs more flakes into same space"
             },
@@ -8538,7 +8549,7 @@
                 ],
                 "houdini_name": "glitter_randomness",
                 "houdini_label": "Randomness",
-                "order": 28,
+                "order": 29,
                 "help": "randomness of flake orientation"
             },
             "glitter_layering_mode": {
@@ -8549,7 +8560,7 @@
                 ],
                 "houdini_name": "glitter_layering_mode",
                 "houdini_label": "Layering Mode",
-                "order": 29,
+                "order": 30,
                 "help": "layering mode for glitter on top of the under material. physical: conserves energy and glitter attenuates under material, additive: breaks energy conservation but glitter is never darker than the under material (eg. use case: snow)",
                 "menu": [
                     "physical",
@@ -8568,7 +8579,7 @@
                 ],
                 "houdini_name": "glitter_style_A_frequency",
                 "houdini_label": "Style A Frequency",
-                "order": 30,
+                "order": 31,
                 "bindable": true,
                 "help": "0 implies none of this style, 1 implies all the flakes will get this style"
             },
@@ -8580,7 +8591,7 @@
                 ],
                 "houdini_name": "glitter_size_A",
                 "houdini_label": "Size A",
-                "order": 31,
+                "order": 32,
                 "bindable": true,
                 "help": "size of the flakes.  Apparent flake size may vary based on how much the flake spheres intersect the surface"
             },
@@ -8592,7 +8603,7 @@
                 ],
                 "houdini_name": "glitter_roughness_A",
                 "houdini_label": "Roughness A",
-                "order": 32,
+                "order": 33,
                 "help": "specular roughness of individual flakes (0 makes flakes mirror-like)"
             },
             "glitter_color_A": {
@@ -8605,7 +8616,7 @@
                 ],
                 "houdini_name": "glitter_color_A",
                 "houdini_label": "Color A",
-                "order": 33,
+                "order": 34,
                 "bindable": true,
                 "help": "base flake color (use physical metallic color values)"
             },
@@ -8617,7 +8628,7 @@
                 ],
                 "houdini_name": "glitter_texture_A",
                 "houdini_label": "Texture A",
-                "order": 34,
+                "order": 35,
                 "is_filepath": true,
                 "help": "filename that points to a texture .exr or .tx file (must be mip-mapped and tiled with maketx)."
             },
@@ -8629,7 +8640,7 @@
                 ],
                 "houdini_name": "glitter_style_B_frequency",
                 "houdini_label": "Style B Frequency",
-                "order": 35,
+                "order": 36,
                 "bindable": true,
                 "help": "0 implies none of this style, 1 implies all the flakes will get this style"
             },
@@ -8641,7 +8652,7 @@
                 ],
                 "houdini_name": "glitter_size_B",
                 "houdini_label": "Size B",
-                "order": 36,
+                "order": 37,
                 "bindable": true,
                 "help": "size of the flakes.  Apparent flake size may vary based on how much the flake spheres intersect the surface"
             },
@@ -8653,7 +8664,7 @@
                 ],
                 "houdini_name": "glitter_roughness_B",
                 "houdini_label": "Roughness B",
-                "order": 37,
+                "order": 38,
                 "help": "specular roughness of individual flakes (0 makes flakes mirror-like)"
             },
             "glitter_color_B": {
@@ -8666,7 +8677,7 @@
                 ],
                 "houdini_name": "glitter_color_B",
                 "houdini_label": "Color B",
-                "order": 38,
+                "order": 39,
                 "bindable": true,
                 "help": "base flake color (use physical metallic color values)"
             },
@@ -8678,7 +8689,7 @@
                 ],
                 "houdini_name": "glitter_texture_B",
                 "houdini_label": "Texture B",
-                "order": 39,
+                "order": 40,
                 "is_filepath": true,
                 "help": "filename that points to a texture .exr or .tx file (must be mip-mapped and tiled with maketx)."
             },
@@ -8690,7 +8701,7 @@
                 ],
                 "houdini_name": "glitter_texture_orientation_randomness",
                 "houdini_label": "Texture Orientation Randomness",
-                "order": 40,
+                "order": 41,
                 "help": "randomly orient each texture"
             },
             "glitter_color_hue_variation": {
@@ -8701,7 +8712,7 @@
                 ],
                 "houdini_name": "glitter_color_hue_variation",
                 "houdini_label": "Color Hue Variation",
-                "order": 41,
+                "order": 42,
                 "aliases": [
                     "flake color hue variation"
                 ],
@@ -8716,7 +8727,7 @@
                 ],
                 "houdini_name": "glitter_color_saturation_variation",
                 "houdini_label": "Color Saturation Variation",
-                "order": 42,
+                "order": 43,
                 "aliases": [
                     "flake color saturation variation"
                 ],
@@ -8731,7 +8742,7 @@
                 ],
                 "houdini_name": "glitter_color_value_variation",
                 "houdini_label": "Color Value Variation",
-                "order": 43,
+                "order": 44,
                 "bindable": true,
                 "help": "introduce value variation in flake color centered at the base flake color's value"
             },
@@ -8743,7 +8754,7 @@
                 ],
                 "houdini_name": "glitter_jitter",
                 "houdini_label": "Jitter",
-                "order": 44,
+                "order": 45,
                 "bindable": true,
                 "help": "Controls how much the flakes are randomly offset from a regular grid"
             },
@@ -8755,7 +8766,7 @@
                 ],
                 "houdini_name": "glitter_compensate_reference_space_deformation",
                 "houdini_label": "Compensate Reference Space Deformation",
-                "order": 45,
+                "order": 46,
                 "help": "(In ReferenceSpace) Compensates for stretch/compression/shear in glitter shapes resulting from animation etc"
             },
             "glitter_approximate_for_secondary_rays": {
@@ -8766,7 +8777,7 @@
                 ],
                 "houdini_name": "glitter_approximate_for_secondary_rays",
                 "houdini_label": "Approximate For Secondary Rays",
-                "order": 46,
+                "order": 47,
                 "help": "use an approximation to shade glitter for non-mirror secondary rays"
             },
             "glitter_LOD_quality": {
@@ -8777,7 +8788,7 @@
                 ],
                 "houdini_name": "glitter_LOD_quality",
                 "houdini_label": "LOD Quality",
-                "order": 47,
+                "order": 48,
                 "aliases": [
                     "dense glitter LOD quality"
                 ],
@@ -8791,7 +8802,7 @@
                 ],
                 "houdini_name": "glitter_debug_mode",
                 "houdini_label": "Debug Mode",
-                "order": 48,
+                "order": 49,
                 "help": "developer debug visualization modes",
                 "menu": [
                     "off",
@@ -8818,7 +8829,7 @@
                 ],
                 "houdini_name": "metallic",
                 "houdini_label": "Metallic",
-                "order": 49,
+                "order": 50,
                 "bindable": true,
                 "help": "enables/disables metallic model (binary 0|1 for plausibility)"
             },
@@ -8828,7 +8839,7 @@
                 "default_value": [],
                 "houdini_name": "specular_lightset",
                 "houdini_label": "Specular Lightset",
-                "order": 50,
+                "order": 51,
                 "interface": "LightSet",
                 "help": "lightset to use for specular lobes"
             },
@@ -8840,7 +8851,7 @@
                 ],
                 "houdini_name": "show_specular",
                 "houdini_label": "Show Specular",
-                "order": 51,
+                "order": 52,
                 "aliases": [
                     "show specular"
                 ],
@@ -8854,7 +8865,7 @@
                 ],
                 "houdini_name": "specular_model",
                 "houdini_label": "Model",
-                "order": 52,
+                "order": 53,
                 "aliases": [
                     "specular model"
                 ],
@@ -8868,6 +8879,30 @@
                     "1"
                 ]
             },
+            "secondary_specular": {
+                "moonray_name": "secondary_specular",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.0
+                ],
+                "houdini_name": "secondary_specular",
+                "houdini_label": "Secondary Specular",
+                "order": 54,
+                "bindable": true,
+                "help": "the share of the specular reflection that uses the secondary roughness, for skin and other surfaces with a sharp and a broad highlight. 0 is off"
+            },
+            "secondary_roughness": {
+                "moonray_name": "secondary_roughness",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.5
+                ],
+                "houdini_name": "secondary_roughness",
+                "houdini_label": "Secondary Roughness",
+                "order": 55,
+                "bindable": true,
+                "help": "the roughness of the secondary specular reflection"
+            },
             "refractive_index": {
                 "moonray_name": "refractive_index",
                 "moonray_type": "Float",
@@ -8876,7 +8911,7 @@
                 ],
                 "houdini_name": "refractive_index",
                 "houdini_label": "Refractive Index",
-                "order": 53,
+                "order": 56,
                 "aliases": [
                     "refractive index"
                 ],
@@ -8892,7 +8927,7 @@
                 ],
                 "houdini_name": "metallic_color",
                 "houdini_label": "Metallic Color",
-                "order": 54,
+                "order": 57,
                 "aliases": [
                     "metallic color"
                 ],
@@ -8909,7 +8944,7 @@
                 ],
                 "houdini_name": "metallic_edge_color",
                 "houdini_label": "Metallic Edge Color",
-                "order": 55,
+                "order": 58,
                 "aliases": [
                     "metallic edge color"
                 ],
@@ -8924,7 +8959,7 @@
                 ],
                 "houdini_name": "roughness",
                 "houdini_label": "Roughness",
-                "order": 56,
+                "order": 59,
                 "bindable": true,
                 "help": "the roughness of the surface (currently only affects reflection)"
             },
@@ -8936,7 +8971,7 @@
                 ],
                 "houdini_name": "anisotropy",
                 "houdini_label": "Anisotropy",
-                "order": 57,
+                "order": 60,
                 "bindable": true,
                 "help": "controls the shape of the primary reflection"
             },
@@ -8949,7 +8984,7 @@
                 ],
                 "houdini_name": "shading_tangent",
                 "houdini_label": "Shading Tangent",
-                "order": 58,
+                "order": 61,
                 "aliases": [
                     "shading tangent"
                 ],
@@ -8964,7 +8999,7 @@
                 ],
                 "houdini_name": "iridescence",
                 "houdini_label": "Iridescence",
-                "order": 59,
+                "order": 62,
                 "bindable": true,
                 "help": "controls the strength of the iridescence effect"
             },
@@ -8976,7 +9011,7 @@
                 ],
                 "houdini_name": "iridescence_apply_to",
                 "houdini_label": "Apply To",
-                "order": 60,
+                "order": 63,
                 "help": "Apply iridescence to primary specular lobe or clearcoat/moisture lobe",
                 "menu": [
                     "primary specular",
@@ -8995,7 +9030,7 @@
                 ],
                 "houdini_name": "iridescence_color_control",
                 "houdini_label": "Color Control",
-                "order": 61,
+                "order": 64,
                 "help": "use hue interpolation: automatically cycles through hue wheel, use ramp: user specified color ramp",
                 "menu": [
                     "use hue interpolation",
@@ -9016,7 +9051,7 @@
                 ],
                 "houdini_name": "iridescence_primary_color",
                 "houdini_label": "Primary Color",
-                "order": 62,
+                "order": 65,
                 "aliases": [
                     "iridescence primary color"
                 ],
@@ -9033,7 +9068,7 @@
                 ],
                 "houdini_name": "iridescence_secondary_color",
                 "houdini_label": "Secondary Color",
-                "order": 63,
+                "order": 66,
                 "aliases": [
                     "iridescence secondary color"
                 ],
@@ -9048,7 +9083,7 @@
                 ],
                 "houdini_name": "iridescence_flip_hue_direction",
                 "houdini_label": "Flip Hue Direction",
-                "order": 64,
+                "order": 67,
                 "aliases": [
                     "iridescence flip hue direction"
                 ],
@@ -9062,7 +9097,7 @@
                 ],
                 "houdini_name": "iridescence_ramp_interpolation_mode",
                 "houdini_label": "Ramp Interpolation Mode",
-                "order": 65,
+                "order": 68,
                 "help": "RGB: lerp in RGB space which matches UI preview but can lose saturation, HSV: lerp in HSV space which preserves saturation",
                 "menu": [
                     "RGB",
@@ -9087,7 +9122,7 @@
                 ],
                 "houdini_name": "iridescence_positions",
                 "houdini_label": "Positions",
-                "order": 66,
+                "order": 69,
                 "help": "ramp positions",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -9135,7 +9170,7 @@
                 ],
                 "houdini_name": "iridescence_colors",
                 "houdini_label": "Colors",
-                "order": 67,
+                "order": 70,
                 "help": "List of colors on the ramp",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -9155,7 +9190,7 @@
                 ],
                 "houdini_name": "iridescence_interpolations",
                 "houdini_label": "Interpolations",
-                "order": 68,
+                "order": 71,
                 "help": "None: 0 | Linear: 1 | Exponential Up: 2 | Exponential Down: 3 |\n\t\t\tSmooth: 4 | Catmull Rom: 5 | Monotone Cubic: 6",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -9169,7 +9204,7 @@
                 ],
                 "houdini_name": "iridescence_thickness",
                 "houdini_label": "Thickness",
-                "order": 69,
+                "order": 72,
                 "aliases": [
                     "iridescence thickness"
                 ],
@@ -9184,7 +9219,7 @@
                 ],
                 "houdini_name": "iridescence_exponent",
                 "houdini_label": "Exponent",
-                "order": 70,
+                "order": 73,
                 "aliases": [
                     "iridescence exponent"
                 ],
@@ -9199,7 +9234,7 @@
                 ],
                 "houdini_name": "iridescence_at_0_incidence",
                 "houdini_label": "At 0 Incidence",
-                "order": 71,
+                "order": 74,
                 "aliases": [
                     "iridescence at 0 incidence"
                 ],
@@ -9214,7 +9249,7 @@
                 ],
                 "houdini_name": "iridescence_at_90_incidence",
                 "houdini_label": "At 90 Incidence",
-                "order": 72,
+                "order": 75,
                 "aliases": [
                     "iridescence at 90 incidence"
                 ],
@@ -9227,7 +9262,7 @@
                 "default_value": [],
                 "houdini_name": "diffuse_lightset",
                 "houdini_label": "Diffuse Lightset",
-                "order": 73,
+                "order": 76,
                 "interface": "LightSet",
                 "help": "lightset to use for diffuse lobes"
             },
@@ -9239,7 +9274,7 @@
                 ],
                 "houdini_name": "show_diffuse",
                 "houdini_label": "Show Diffuse",
-                "order": 74,
+                "order": 77,
                 "aliases": [
                     "show diffuse"
                 ],
@@ -9255,7 +9290,7 @@
                 ],
                 "houdini_name": "albedo",
                 "houdini_label": "Albedo",
-                "order": 75,
+                "order": 78,
                 "bindable": true,
                 "help": "the overall surface color as seen from a distance (ie. diffuse color)"
             },
@@ -9267,7 +9302,7 @@
                 ],
                 "houdini_name": "diffuse_roughness",
                 "houdini_label": "Roughness",
-                "order": 76,
+                "order": 79,
                 "bindable": true,
                 "help": "Roughness of the diffuse shading.  If the value is zero a Lambertian model is used.  If it's above zero the Oren Nayar model is used.   Not compatible with subsurface scattering."
             },
@@ -9279,7 +9314,7 @@
                 ],
                 "houdini_name": "bssrdf",
                 "houdini_label": "Bssrdf",
-                "order": 77,
+                "order": 80,
                 "help": "0 for NormalizedDiffuse, 1 for Dipole, 2 for random walk",
                 "menu": [
                     "normalized diffusion",
@@ -9302,7 +9337,7 @@
                 ],
                 "houdini_name": "scattering_color",
                 "houdini_label": "Scattering Color",
-                "order": 78,
+                "order": 81,
                 "aliases": [
                     "scattering color"
                 ],
@@ -9317,7 +9352,7 @@
                 ],
                 "houdini_name": "scattering_radius",
                 "houdini_label": "Scattering Radius",
-                "order": 79,
+                "order": 82,
                 "aliases": [
                     "scattering radius"
                 ],
@@ -9332,7 +9367,7 @@
                 ],
                 "houdini_name": "crease_attenuation",
                 "houdini_label": "Crease Attenuation",
-                "order": 80,
+                "order": 83,
                 "bindable": true,
                 "help": "This mitigates the over-brightening around creases which random walk SSS can cause."
             },
@@ -9344,7 +9379,7 @@
                 ],
                 "houdini_name": "enable_sss_input_normal",
                 "houdini_label": "Enable Sss Input Normal",
-                "order": 81,
+                "order": 84,
                 "aliases": [
                     "enable sss input normal"
                 ],
@@ -9358,7 +9393,7 @@
                 ],
                 "houdini_name": "resolve_self_intersections",
                 "houdini_label": "Resolve Self Intersections",
-                "order": 82,
+                "order": 85,
                 "help": "tries to resolve self-intersecting geometry automatically by only evaluating 'exiting' intersections for subsurface evaluations"
             },
             "diffuse_transmission": {
@@ -9369,7 +9404,7 @@
                 ],
                 "houdini_name": "diffuse_transmission",
                 "houdini_label": "Transmission",
-                "order": 83,
+                "order": 86,
                 "bindable": true,
                 "help": "multiplier on the amount of light that is transmitted through the surface."
             },
@@ -9383,7 +9418,7 @@
                 ],
                 "houdini_name": "diffuse_transmission_color",
                 "houdini_label": "Transmission Color",
-                "order": 84,
+                "order": 87,
                 "aliases": [
                     "translucent_diffuse",
                     "translucent diffuse"
@@ -9399,7 +9434,7 @@
                 ],
                 "houdini_name": "diffuse_transmission_blending_behavior",
                 "houdini_label": "Transmission Blending Behavior",
-                "order": 85,
+                "order": 88,
                 "aliases": [
                     "translucent_diffuse_blending_behavior"
                 ],
@@ -9421,7 +9456,7 @@
                 ],
                 "houdini_name": "transmission",
                 "houdini_label": "Transmission",
-                "order": 86,
+                "order": 89,
                 "bindable": true,
                 "help": "enables/disables refractive solid model (binary 0|1 for plausibility)"
             },
@@ -9433,7 +9468,7 @@
                 ],
                 "houdini_name": "show_transmission",
                 "houdini_label": "Show Transmission",
-                "order": 87,
+                "order": 90,
                 "aliases": [
                     "show transmission"
                 ],
@@ -9449,7 +9484,7 @@
                 ],
                 "houdini_name": "transmission_color",
                 "houdini_label": "Color",
-                "order": 88,
+                "order": 91,
                 "aliases": [
                     "transmission color"
                 ],
@@ -9464,7 +9499,7 @@
                 ],
                 "houdini_name": "use_independent_transmission_refractive_index",
                 "houdini_label": "Use Independent Transmission Refractive Index",
-                "order": 89,
+                "order": 92,
                 "aliases": [
                     "use independent transmission refractive index"
                 ],
@@ -9478,7 +9513,7 @@
                 ],
                 "houdini_name": "independent_transmission_refractive_index",
                 "houdini_label": "Independent Transmission Refractive Index",
-                "order": 90,
+                "order": 93,
                 "aliases": [
                     "independent transmission refractive index"
                 ],
@@ -9492,7 +9527,7 @@
                 ],
                 "houdini_name": "use_independent_transmission_roughness",
                 "houdini_label": "Use Independent Transmission Roughness",
-                "order": 91,
+                "order": 94,
                 "help": "use a separate roughness for transmission"
             },
             "independent_transmission_roughness": {
@@ -9503,7 +9538,7 @@
                 ],
                 "houdini_name": "independent_transmission_roughness",
                 "houdini_label": "Independent Transmission Roughness",
-                "order": 92,
+                "order": 95,
                 "bindable": true,
                 "help": "separate roughness for transmission"
             },
@@ -9515,7 +9550,7 @@
                 ],
                 "houdini_name": "use_dispersion",
                 "houdini_label": "Use Dispersion",
-                "order": 93,
+                "order": 96,
                 "help": "use dispersion effects in transmission"
             },
             "dispersion_abbe_number": {
@@ -9526,7 +9561,7 @@
                 ],
                 "houdini_name": "dispersion_abbe_number",
                 "houdini_label": "Dispersion Abbe Number",
-                "order": 94,
+                "order": 97,
                 "help": "The amount of dispersion/chromatic-aberration via refractions. Lower this number to increase the effect. A value of 0 turns off dispersion. Around [25-80] makes sense for realistic glass. Lower values may look better on gemstones."
             },
             "show_emission": {
@@ -9537,7 +9572,7 @@
                 ],
                 "houdini_name": "show_emission",
                 "houdini_label": "Show Emission",
-                "order": 95,
+                "order": 98,
                 "aliases": [
                     "show emission"
                 ],
@@ -9553,7 +9588,7 @@
                 ],
                 "houdini_name": "emission",
                 "houdini_label": "Emission",
-                "order": 96,
+                "order": 99,
                 "aliases": [
                     "emission color",
                     "emission_color"
@@ -9567,7 +9602,7 @@
                 "default_value": [],
                 "houdini_name": "input_normal",
                 "houdini_label": "Input Normal",
-                "order": 97,
+                "order": 100,
                 "interface": "NormalMap",
                 "aliases": [
                     "input normal"
@@ -9583,7 +9618,7 @@
                 ],
                 "houdini_name": "input_normal_dial",
                 "houdini_label": "Input Normal Dial",
-                "order": 98,
+                "order": 101,
                 "aliases": [
                     "input normal dial"
                 ],
@@ -9598,7 +9633,7 @@
                 ],
                 "houdini_name": "normal_AA_strategy",
                 "houdini_label": "Normal AA Strategy",
-                "order": 99,
+                "order": 102,
                 "help": "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping.",
                 "menu": [
                     "none",
@@ -9617,7 +9652,7 @@
                 ],
                 "houdini_name": "normal_AA_dial",
                 "houdini_label": "Normal AA Dial",
-                "order": 100,
+                "order": 103,
                 "help": "Controls the amount roughness compensation from the normal map AA strategy."
             },
             "presence": {
@@ -9628,7 +9663,7 @@
                 ],
                 "houdini_name": "presence",
                 "houdini_label": "Presence",
-                "order": 101,
+                "order": 104,
                 "bindable": true,
                 "help": "controls the visibility of this object. Useful for fading an object in/out, or to specify a cut-out mask on thin single-sided geometry (eg. a complex leaf texture on a simple card)."
             },
@@ -9640,7 +9675,7 @@
                 ],
                 "houdini_name": "thin_geometry",
                 "houdini_label": "Thin Geometry",
-                "order": 102,
+                "order": 105,
                 "aliases": [
                     "thin geometry"
                 ],
@@ -9654,7 +9689,7 @@
                 ],
                 "houdini_name": "casts_caustics",
                 "houdini_label": "Casts Caustics",
-                "order": 103,
+                "order": 106,
                 "aliases": [
                     "casts caustics"
                 ],
@@ -9668,7 +9703,7 @@
                 ],
                 "houdini_name": "specular",
                 "houdini_label": "Specular",
-                "order": 104,
+                "order": 107,
                 "bindable": true,
                 "help": "enables/disables specular reflections (binary 0|1 for plausibility)"
             },
@@ -9678,7 +9713,7 @@
                 "default_value": [],
                 "houdini_name": "sss_trace_set",
                 "houdini_label": "Sss Trace Set",
-                "order": 105,
+                "order": 108,
                 "interface": "TraceSet",
                 "aliases": [
                     "sss trace set"
@@ -9711,6 +9746,7 @@
                 "clearcoat_model",
                 "clearcoat_refractive_index",
                 "clearcoat_roughness",
+                "clearcoat_roughening",
                 "clearcoat_thickness",
                 "clearcoat_attenuation_color",
                 "clearcoat_bending",
@@ -9806,6 +9842,8 @@
                 "specular_lightset",
                 "show_specular",
                 "specular_model",
+                "secondary_specular",
+                "secondary_roughness",
                 "refractive_index",
                 "metallic_color",
                 "metallic_edge_color",
@@ -11715,6 +11753,17 @@
                 "bindable": true,
                 "help": "the roughness of the clearcoat lobe"
             },
+            "clearcoat_roughening": {
+                "moonray_name": "clearcoat_roughening",
+                "moonray_type": "Bool",
+                "default_value": [
+                    false
+                ],
+                "houdini_name": "clearcoat_roughening",
+                "houdini_label": "Roughening",
+                "order": 17,
+                "help": "a rough clearcoat also blurs the specular reflections below it"
+            },
             "clearcoat_thickness": {
                 "moonray_name": "clearcoat_thickness",
                 "moonray_type": "Float",
@@ -11723,7 +11772,7 @@
                 ],
                 "houdini_name": "clearcoat_thickness",
                 "houdini_label": "Thickness",
-                "order": 17,
+                "order": 18,
                 "aliases": [
                     "clearcoat thickness"
                 ],
@@ -11740,7 +11789,7 @@
                 ],
                 "houdini_name": "clearcoat_attenuation_color",
                 "houdini_label": "Attenuation Color",
-                "order": 18,
+                "order": 19,
                 "aliases": [
                     "clearcoat attenuation color"
                 ],
@@ -11755,7 +11804,7 @@
                 ],
                 "houdini_name": "clearcoat_bending",
                 "houdini_label": "Bending",
-                "order": 19,
+                "order": 20,
                 "aliases": [
                     "clearcoat bending"
                 ],
@@ -11769,7 +11818,7 @@
                 ],
                 "houdini_name": "use_independent_clearcoat_normal",
                 "houdini_label": "Use Independent Clearcoat Normal",
-                "order": 20,
+                "order": 21,
                 "aliases": [
                     "use independent clearcoat normal"
                 ],
@@ -11781,7 +11830,7 @@
                 "default_value": [],
                 "houdini_name": "independent_clearcoat_normal",
                 "houdini_label": "Independent Clearcoat Normal",
-                "order": 21,
+                "order": 22,
                 "interface": "NormalMap",
                 "aliases": [
                     "independent clearcoat normal"
@@ -11797,7 +11846,7 @@
                 ],
                 "houdini_name": "clearcoat_normal_dial",
                 "houdini_label": "Normal Dial",
-                "order": 22,
+                "order": 23,
                 "aliases": [
                     "clearcoat normal dial"
                 ],
@@ -11812,7 +11861,7 @@
                 ],
                 "houdini_name": "show_glitter",
                 "houdini_label": "Show Glitter",
-                "order": 23,
+                "order": 24,
                 "help": "Enables/disables glitter lobes"
             },
             "glitter": {
@@ -11823,7 +11872,7 @@
                 ],
                 "houdini_name": "glitter",
                 "houdini_label": "Glitter",
-                "order": 24,
+                "order": 25,
                 "bindable": true,
                 "help": "enables/disables glitter model (binary 0|1 for plausibility)"
             },
@@ -11835,7 +11884,7 @@
                 ],
                 "houdini_name": "glitter_seed",
                 "houdini_label": "Seed",
-                "order": 25,
+                "order": 26,
                 "help": "The seed for the glitter random number generator"
             },
             "glitter_space": {
@@ -11846,7 +11895,7 @@
                 ],
                 "houdini_name": "glitter_space",
                 "houdini_label": "Space",
-                "order": 26,
+                "order": 27,
                 "help": "The space to calculate the worley noise in, defaults to reference space",
                 "menu": [
                     "object",
@@ -11865,7 +11914,7 @@
                 ],
                 "houdini_name": "glitter_density",
                 "houdini_label": "Density",
-                "order": 27,
+                "order": 28,
                 "bindable": true,
                 "help": "controls the number of flakes per unit length; larger density packs more flakes into same space"
             },
@@ -11877,7 +11926,7 @@
                 ],
                 "houdini_name": "glitter_randomness",
                 "houdini_label": "Randomness",
-                "order": 28,
+                "order": 29,
                 "help": "randomness of flake orientation"
             },
             "glitter_layering_mode": {
@@ -11888,7 +11937,7 @@
                 ],
                 "houdini_name": "glitter_layering_mode",
                 "houdini_label": "Layering Mode",
-                "order": 29,
+                "order": 30,
                 "help": "layering mode for glitter on top of the under material. physical: conserves energy and glitter attenuates under material, additive: breaks energy conservation but glitter is never darker than the under material (eg. use case: snow)",
                 "menu": [
                     "physical",
@@ -11907,7 +11956,7 @@
                 ],
                 "houdini_name": "glitter_style_A_frequency",
                 "houdini_label": "Style A Frequency",
-                "order": 30,
+                "order": 31,
                 "bindable": true,
                 "help": "0 implies none of this style, 1 implies all the flakes will get this style"
             },
@@ -11919,7 +11968,7 @@
                 ],
                 "houdini_name": "glitter_size_A",
                 "houdini_label": "Size A",
-                "order": 31,
+                "order": 32,
                 "bindable": true,
                 "help": "size of the flakes.  Apparent flake size may vary based on how much the flake spheres intersect the surface"
             },
@@ -11931,7 +11980,7 @@
                 ],
                 "houdini_name": "glitter_roughness_A",
                 "houdini_label": "Roughness A",
-                "order": 32,
+                "order": 33,
                 "help": "specular roughness of individual flakes (0 makes flakes mirror-like)"
             },
             "glitter_color_A": {
@@ -11944,7 +11993,7 @@
                 ],
                 "houdini_name": "glitter_color_A",
                 "houdini_label": "Color A",
-                "order": 33,
+                "order": 34,
                 "bindable": true,
                 "help": "base flake color (use physical metallic color values)"
             },
@@ -11956,7 +12005,7 @@
                 ],
                 "houdini_name": "glitter_texture_A",
                 "houdini_label": "Texture A",
-                "order": 34,
+                "order": 35,
                 "is_filepath": true,
                 "help": "filename that points to a texture .exr or .tx file (must be mip-mapped and tiled with maketx)."
             },
@@ -11968,7 +12017,7 @@
                 ],
                 "houdini_name": "glitter_style_B_frequency",
                 "houdini_label": "Style B Frequency",
-                "order": 35,
+                "order": 36,
                 "bindable": true,
                 "help": "0 implies none of this style, 1 implies all the flakes will get this style"
             },
@@ -11980,7 +12029,7 @@
                 ],
                 "houdini_name": "glitter_size_B",
                 "houdini_label": "Size B",
-                "order": 36,
+                "order": 37,
                 "bindable": true,
                 "help": "size of the flakes.  Apparent flake size may vary based on how much the flake spheres intersect the surface"
             },
@@ -11992,7 +12041,7 @@
                 ],
                 "houdini_name": "glitter_roughness_B",
                 "houdini_label": "Roughness B",
-                "order": 37,
+                "order": 38,
                 "help": "specular roughness of individual flakes (0 makes flakes mirror-like)"
             },
             "glitter_color_B": {
@@ -12005,7 +12054,7 @@
                 ],
                 "houdini_name": "glitter_color_B",
                 "houdini_label": "Color B",
-                "order": 38,
+                "order": 39,
                 "bindable": true,
                 "help": "base flake color (use physical metallic color values)"
             },
@@ -12017,7 +12066,7 @@
                 ],
                 "houdini_name": "glitter_texture_B",
                 "houdini_label": "Texture B",
-                "order": 39,
+                "order": 40,
                 "is_filepath": true,
                 "help": "filename that points to a texture .exr or .tx file (must be mip-mapped and tiled with maketx)."
             },
@@ -12029,7 +12078,7 @@
                 ],
                 "houdini_name": "glitter_texture_orientation_randomness",
                 "houdini_label": "Texture Orientation Randomness",
-                "order": 40,
+                "order": 41,
                 "help": "randomly orient each texture"
             },
             "glitter_color_hue_variation": {
@@ -12040,7 +12089,7 @@
                 ],
                 "houdini_name": "glitter_color_hue_variation",
                 "houdini_label": "Color Hue Variation",
-                "order": 41,
+                "order": 42,
                 "aliases": [
                     "flake color hue variation"
                 ],
@@ -12055,7 +12104,7 @@
                 ],
                 "houdini_name": "glitter_color_saturation_variation",
                 "houdini_label": "Color Saturation Variation",
-                "order": 42,
+                "order": 43,
                 "aliases": [
                     "flake color saturation variation"
                 ],
@@ -12070,7 +12119,7 @@
                 ],
                 "houdini_name": "glitter_color_value_variation",
                 "houdini_label": "Color Value Variation",
-                "order": 43,
+                "order": 44,
                 "bindable": true,
                 "help": "introduce value variation in flake color centered at the base flake color's value"
             },
@@ -12082,7 +12131,7 @@
                 ],
                 "houdini_name": "glitter_jitter",
                 "houdini_label": "Jitter",
-                "order": 44,
+                "order": 45,
                 "bindable": true,
                 "help": "Controls how much the flakes are randomly offset from a regular grid"
             },
@@ -12094,7 +12143,7 @@
                 ],
                 "houdini_name": "glitter_compensate_reference_space_deformation",
                 "houdini_label": "Compensate Reference Space Deformation",
-                "order": 45,
+                "order": 46,
                 "help": "(In ReferenceSpace) Compensates for stretch/compression/shear in glitter shapes resulting from animation etc"
             },
             "glitter_approximate_for_secondary_rays": {
@@ -12105,7 +12154,7 @@
                 ],
                 "houdini_name": "glitter_approximate_for_secondary_rays",
                 "houdini_label": "Approximate For Secondary Rays",
-                "order": 46,
+                "order": 47,
                 "help": "use an approximation to shade glitter for non-mirror secondary rays"
             },
             "glitter_LOD_quality": {
@@ -12116,7 +12165,7 @@
                 ],
                 "houdini_name": "glitter_LOD_quality",
                 "houdini_label": "LOD Quality",
-                "order": 47,
+                "order": 48,
                 "aliases": [
                     "dense glitter LOD quality"
                 ],
@@ -12130,7 +12179,7 @@
                 ],
                 "houdini_name": "glitter_debug_mode",
                 "houdini_label": "Debug Mode",
-                "order": 48,
+                "order": 49,
                 "help": "developer debug visualization modes",
                 "menu": [
                     "off",
@@ -12157,7 +12206,7 @@
                 ],
                 "houdini_name": "show_specular",
                 "houdini_label": "Show Specular",
-                "order": 49,
+                "order": 50,
                 "aliases": [
                     "show specular"
                 ],
@@ -12171,7 +12220,7 @@
                 ],
                 "houdini_name": "specular_model",
                 "houdini_label": "Model",
-                "order": 50,
+                "order": 51,
                 "aliases": [
                     "specular model"
                 ],
@@ -12185,6 +12234,30 @@
                     "1"
                 ]
             },
+            "secondary_specular": {
+                "moonray_name": "secondary_specular",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.0
+                ],
+                "houdini_name": "secondary_specular",
+                "houdini_label": "Secondary Specular",
+                "order": 52,
+                "bindable": true,
+                "help": "the share of the specular reflection that uses the secondary roughness, for skin and other surfaces with a sharp and a broad highlight. 0 is off"
+            },
+            "secondary_roughness": {
+                "moonray_name": "secondary_roughness",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.5
+                ],
+                "houdini_name": "secondary_roughness",
+                "houdini_label": "Secondary Roughness",
+                "order": 53,
+                "bindable": true,
+                "help": "the roughness of the secondary specular reflection"
+            },
             "metallic_color": {
                 "moonray_name": "metallic_color",
                 "moonray_type": "Rgb",
@@ -12195,7 +12268,7 @@
                 ],
                 "houdini_name": "metallic_color",
                 "houdini_label": "Metallic Color",
-                "order": 51,
+                "order": 54,
                 "aliases": [
                     "metallic color"
                 ],
@@ -12212,7 +12285,7 @@
                 ],
                 "houdini_name": "metallic_edge_color",
                 "houdini_label": "Metallic Edge Color",
-                "order": 52,
+                "order": 55,
                 "aliases": [
                     "metallic edge color"
                 ],
@@ -12227,7 +12300,7 @@
                 ],
                 "houdini_name": "roughness",
                 "houdini_label": "Roughness",
-                "order": 53,
+                "order": 56,
                 "bindable": true,
                 "help": "the roughness of the surface (currently only affects reflection)"
             },
@@ -12239,7 +12312,7 @@
                 ],
                 "houdini_name": "anisotropy",
                 "houdini_label": "Anisotropy",
-                "order": 54,
+                "order": 57,
                 "bindable": true,
                 "help": "controls the shape of the primary reflection"
             },
@@ -12252,7 +12325,7 @@
                 ],
                 "houdini_name": "shading_tangent",
                 "houdini_label": "Shading Tangent",
-                "order": 55,
+                "order": 58,
                 "aliases": [
                     "shading tangent"
                 ],
@@ -12267,7 +12340,7 @@
                 ],
                 "houdini_name": "iridescence",
                 "houdini_label": "Iridescence",
-                "order": 56,
+                "order": 59,
                 "bindable": true,
                 "help": "controls the strength of the iridescence effect"
             },
@@ -12279,7 +12352,7 @@
                 ],
                 "houdini_name": "iridescence_apply_to",
                 "houdini_label": "Apply To",
-                "order": 57,
+                "order": 60,
                 "help": "Apply iridescence to primary specular lobe or clearcoat/moisture lobe",
                 "menu": [
                     "primary specular",
@@ -12298,7 +12371,7 @@
                 ],
                 "houdini_name": "iridescence_color_control",
                 "houdini_label": "Color Control",
-                "order": 58,
+                "order": 61,
                 "help": "use hue interpolation: automatically cycles through hue wheel, use ramp: user specified color ramp",
                 "menu": [
                     "use hue interpolation",
@@ -12319,7 +12392,7 @@
                 ],
                 "houdini_name": "iridescence_primary_color",
                 "houdini_label": "Primary Color",
-                "order": 59,
+                "order": 62,
                 "aliases": [
                     "iridescence primary color"
                 ],
@@ -12336,7 +12409,7 @@
                 ],
                 "houdini_name": "iridescence_secondary_color",
                 "houdini_label": "Secondary Color",
-                "order": 60,
+                "order": 63,
                 "aliases": [
                     "iridescence secondary color"
                 ],
@@ -12351,7 +12424,7 @@
                 ],
                 "houdini_name": "iridescence_flip_hue_direction",
                 "houdini_label": "Flip Hue Direction",
-                "order": 61,
+                "order": 64,
                 "aliases": [
                     "iridescence flip hue direction"
                 ],
@@ -12365,7 +12438,7 @@
                 ],
                 "houdini_name": "iridescence_ramp_interpolation_mode",
                 "houdini_label": "Ramp Interpolation Mode",
-                "order": 62,
+                "order": 65,
                 "help": "RGB: lerp in RGB space which matches UI preview but can lose saturation, HSV: lerp in HSV space which preserves saturation",
                 "menu": [
                     "RGB",
@@ -12390,7 +12463,7 @@
                 ],
                 "houdini_name": "iridescence_positions",
                 "houdini_label": "Positions",
-                "order": 63,
+                "order": 66,
                 "help": "ramp positions",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -12438,7 +12511,7 @@
                 ],
                 "houdini_name": "iridescence_colors",
                 "houdini_label": "Colors",
-                "order": 64,
+                "order": 67,
                 "help": "List of colors on the ramp",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -12458,7 +12531,7 @@
                 ],
                 "houdini_name": "iridescence_interpolations",
                 "houdini_label": "Interpolations",
-                "order": 65,
+                "order": 68,
                 "help": "None: 0 | Linear: 1 | Exponential Up: 2 | Exponential Down: 3 |\n\t\t\tSmooth: 4 | Catmull Rom: 5 | Monotone Cubic: 6",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -12472,7 +12545,7 @@
                 ],
                 "houdini_name": "iridescence_thickness",
                 "houdini_label": "Thickness",
-                "order": 66,
+                "order": 69,
                 "aliases": [
                     "iridescence thickness"
                 ],
@@ -12487,7 +12560,7 @@
                 ],
                 "houdini_name": "iridescence_exponent",
                 "houdini_label": "Exponent",
-                "order": 67,
+                "order": 70,
                 "aliases": [
                     "iridescence exponent"
                 ],
@@ -12502,7 +12575,7 @@
                 ],
                 "houdini_name": "iridescence_at_0_incidence",
                 "houdini_label": "At 0 Incidence",
-                "order": 68,
+                "order": 71,
                 "aliases": [
                     "iridescence at 0 incidence"
                 ],
@@ -12517,7 +12590,7 @@
                 ],
                 "houdini_name": "iridescence_at_90_incidence",
                 "houdini_label": "At 90 Incidence",
-                "order": 69,
+                "order": 72,
                 "aliases": [
                     "iridescence at 90 incidence"
                 ],
@@ -12532,7 +12605,7 @@
                 ],
                 "houdini_name": "show_emission",
                 "houdini_label": "Show Emission",
-                "order": 70,
+                "order": 73,
                 "aliases": [
                     "show emission"
                 ],
@@ -12548,7 +12621,7 @@
                 ],
                 "houdini_name": "emission",
                 "houdini_label": "Emission",
-                "order": 71,
+                "order": 74,
                 "aliases": [
                     "emission color",
                     "emission_color"
@@ -12562,7 +12635,7 @@
                 "default_value": [],
                 "houdini_name": "input_normal",
                 "houdini_label": "Input Normal",
-                "order": 72,
+                "order": 75,
                 "interface": "NormalMap",
                 "aliases": [
                     "input normal"
@@ -12578,7 +12651,7 @@
                 ],
                 "houdini_name": "input_normal_dial",
                 "houdini_label": "Input Normal Dial",
-                "order": 73,
+                "order": 76,
                 "aliases": [
                     "input normal dial"
                 ],
@@ -12593,7 +12666,7 @@
                 ],
                 "houdini_name": "normal_AA_strategy",
                 "houdini_label": "Normal AA Strategy",
-                "order": 74,
+                "order": 77,
                 "help": "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping.",
                 "menu": [
                     "none",
@@ -12612,7 +12685,7 @@
                 ],
                 "houdini_name": "normal_AA_dial",
                 "houdini_label": "Normal AA Dial",
-                "order": 75,
+                "order": 78,
                 "help": "Controls the amount roughness compensation from the normal map AA strategy."
             },
             "presence": {
@@ -12623,7 +12696,7 @@
                 ],
                 "houdini_name": "presence",
                 "houdini_label": "Presence",
-                "order": 76,
+                "order": 79,
                 "bindable": true,
                 "help": "controls the visibility of this object. Useful for fading an object in/out, or to specify a cut-out mask on thin single-sided geometry (eg. a complex leaf texture on a simple card)."
             },
@@ -12635,7 +12708,7 @@
                 ],
                 "houdini_name": "thin_geometry",
                 "houdini_label": "Thin Geometry",
-                "order": 77,
+                "order": 80,
                 "aliases": [
                     "thin geometry"
                 ],
@@ -12649,7 +12722,7 @@
                 ],
                 "houdini_name": "casts_caustics",
                 "houdini_label": "Casts Caustics",
-                "order": 78,
+                "order": 81,
                 "aliases": [
                     "casts caustics"
                 ],
@@ -12663,7 +12736,7 @@
                 ],
                 "houdini_name": "specular",
                 "houdini_label": "Specular",
-                "order": 79,
+                "order": 82,
                 "bindable": true,
                 "help": "enables/disables specular reflections (binary 0|1 for plausibility)"
             }
@@ -12690,6 +12763,7 @@
                 "clearcoat_model",
                 "clearcoat_refractive_index",
                 "clearcoat_roughness",
+                "clearcoat_roughening",
                 "clearcoat_thickness",
                 "clearcoat_attenuation_color",
                 "clearcoat_bending",
@@ -12768,6 +12842,8 @@
             "Specular": [
                 "show_specular",
                 "specular_model",
+                "secondary_specular",
+                "secondary_roughness",
                 "metallic_color",
                 "metallic_edge_color",
                 "roughness",
@@ -14127,6 +14203,17 @@
                 "bindable": true,
                 "help": "the roughness of the clearcoat lobe"
             },
+            "clearcoat_roughening": {
+                "moonray_name": "clearcoat_roughening",
+                "moonray_type": "Bool",
+                "default_value": [
+                    false
+                ],
+                "houdini_name": "clearcoat_roughening",
+                "houdini_label": "Roughening",
+                "order": 17,
+                "help": "a rough clearcoat also blurs the specular reflections below it"
+            },
             "clearcoat_thickness": {
                 "moonray_name": "clearcoat_thickness",
                 "moonray_type": "Float",
@@ -14135,7 +14222,7 @@
                 ],
                 "houdini_name": "clearcoat_thickness",
                 "houdini_label": "Thickness",
-                "order": 17,
+                "order": 18,
                 "aliases": [
                     "clearcoat thickness"
                 ],
@@ -14152,7 +14239,7 @@
                 ],
                 "houdini_name": "clearcoat_attenuation_color",
                 "houdini_label": "Attenuation Color",
-                "order": 18,
+                "order": 19,
                 "aliases": [
                     "clearcoat attenuation color"
                 ],
@@ -14167,7 +14254,7 @@
                 ],
                 "houdini_name": "clearcoat_bending",
                 "houdini_label": "Bending",
-                "order": 19,
+                "order": 20,
                 "aliases": [
                     "clearcoat bending"
                 ],
@@ -14181,7 +14268,7 @@
                 ],
                 "houdini_name": "use_independent_clearcoat_normal",
                 "houdini_label": "Use Independent Clearcoat Normal",
-                "order": 20,
+                "order": 21,
                 "aliases": [
                     "use independent clearcoat normal"
                 ],
@@ -14193,7 +14280,7 @@
                 "default_value": [],
                 "houdini_name": "independent_clearcoat_normal",
                 "houdini_label": "Independent Clearcoat Normal",
-                "order": 21,
+                "order": 22,
                 "interface": "NormalMap",
                 "aliases": [
                     "independent clearcoat normal"
@@ -14209,7 +14296,7 @@
                 ],
                 "houdini_name": "clearcoat_normal_dial",
                 "houdini_label": "Normal Dial",
-                "order": 22,
+                "order": 23,
                 "aliases": [
                     "clearcoat normal dial"
                 ],
@@ -14222,7 +14309,7 @@
                 "default_value": [],
                 "houdini_name": "specular_lightset",
                 "houdini_label": "Specular Lightset",
-                "order": 23,
+                "order": 24,
                 "interface": "LightSet",
                 "help": "lightset to use for specular lobes"
             },
@@ -14234,7 +14321,7 @@
                 ],
                 "houdini_name": "show_specular",
                 "houdini_label": "Show Specular",
-                "order": 24,
+                "order": 25,
                 "aliases": [
                     "show specular"
                 ],
@@ -14248,7 +14335,7 @@
                 ],
                 "houdini_name": "specular_model",
                 "houdini_label": "Model",
-                "order": 25,
+                "order": 26,
                 "aliases": [
                     "specular model"
                 ],
@@ -14270,7 +14357,7 @@
                 ],
                 "houdini_name": "refractive_index",
                 "houdini_label": "Refractive Index",
-                "order": 26,
+                "order": 27,
                 "aliases": [
                     "refractive index"
                 ],
@@ -14284,7 +14371,7 @@
                 ],
                 "houdini_name": "roughness",
                 "houdini_label": "Roughness",
-                "order": 27,
+                "order": 28,
                 "bindable": true,
                 "help": "the roughness of the surface (currently only affects reflection)"
             },
@@ -14296,7 +14383,7 @@
                 ],
                 "houdini_name": "anisotropy",
                 "houdini_label": "Anisotropy",
-                "order": 28,
+                "order": 29,
                 "bindable": true,
                 "help": "controls the shape of the primary reflection"
             },
@@ -14309,7 +14396,7 @@
                 ],
                 "houdini_name": "shading_tangent",
                 "houdini_label": "Shading Tangent",
-                "order": 29,
+                "order": 30,
                 "aliases": [
                     "shading tangent"
                 ],
@@ -14324,7 +14411,7 @@
                 ],
                 "houdini_name": "iridescence",
                 "houdini_label": "Iridescence",
-                "order": 30,
+                "order": 31,
                 "bindable": true,
                 "help": "controls the strength of the iridescence effect"
             },
@@ -14336,7 +14423,7 @@
                 ],
                 "houdini_name": "iridescence_apply_to",
                 "houdini_label": "Apply To",
-                "order": 31,
+                "order": 32,
                 "help": "Apply iridescence to primary specular lobe or clearcoat/moisture lobe",
                 "menu": [
                     "primary specular",
@@ -14355,7 +14442,7 @@
                 ],
                 "houdini_name": "iridescence_color_control",
                 "houdini_label": "Color Control",
-                "order": 32,
+                "order": 33,
                 "help": "use hue interpolation: automatically cycles through hue wheel, use ramp: user specified color ramp",
                 "menu": [
                     "use hue interpolation",
@@ -14376,7 +14463,7 @@
                 ],
                 "houdini_name": "iridescence_primary_color",
                 "houdini_label": "Primary Color",
-                "order": 33,
+                "order": 34,
                 "aliases": [
                     "iridescence primary color"
                 ],
@@ -14393,7 +14480,7 @@
                 ],
                 "houdini_name": "iridescence_secondary_color",
                 "houdini_label": "Secondary Color",
-                "order": 34,
+                "order": 35,
                 "aliases": [
                     "iridescence secondary color"
                 ],
@@ -14408,7 +14495,7 @@
                 ],
                 "houdini_name": "iridescence_flip_hue_direction",
                 "houdini_label": "Flip Hue Direction",
-                "order": 35,
+                "order": 36,
                 "aliases": [
                     "iridescence flip hue direction"
                 ],
@@ -14422,7 +14509,7 @@
                 ],
                 "houdini_name": "iridescence_ramp_interpolation_mode",
                 "houdini_label": "Ramp Interpolation Mode",
-                "order": 36,
+                "order": 37,
                 "help": "RGB: lerp in RGB space which matches UI preview but can lose saturation, HSV: lerp in HSV space which preserves saturation",
                 "menu": [
                     "RGB",
@@ -14447,7 +14534,7 @@
                 ],
                 "houdini_name": "iridescence_positions",
                 "houdini_label": "Positions",
-                "order": 37,
+                "order": 38,
                 "help": "ramp positions",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -14495,7 +14582,7 @@
                 ],
                 "houdini_name": "iridescence_colors",
                 "houdini_label": "Colors",
-                "order": 38,
+                "order": 39,
                 "help": "List of colors on the ramp",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -14515,7 +14602,7 @@
                 ],
                 "houdini_name": "iridescence_interpolations",
                 "houdini_label": "Interpolations",
-                "order": 39,
+                "order": 40,
                 "help": "None: 0 | Linear: 1 | Exponential Up: 2 | Exponential Down: 3 |\n\t\t\tSmooth: 4 | Catmull Rom: 5 | Monotone Cubic: 6",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -14529,7 +14616,7 @@
                 ],
                 "houdini_name": "iridescence_thickness",
                 "houdini_label": "Thickness",
-                "order": 40,
+                "order": 41,
                 "aliases": [
                     "iridescence thickness"
                 ],
@@ -14544,7 +14631,7 @@
                 ],
                 "houdini_name": "iridescence_exponent",
                 "houdini_label": "Exponent",
-                "order": 41,
+                "order": 42,
                 "aliases": [
                     "iridescence exponent"
                 ],
@@ -14559,7 +14646,7 @@
                 ],
                 "houdini_name": "iridescence_at_0_incidence",
                 "houdini_label": "At 0 Incidence",
-                "order": 42,
+                "order": 43,
                 "aliases": [
                     "iridescence at 0 incidence"
                 ],
@@ -14574,7 +14661,7 @@
                 ],
                 "houdini_name": "iridescence_at_90_incidence",
                 "houdini_label": "At 90 Incidence",
-                "order": 43,
+                "order": 44,
                 "aliases": [
                     "iridescence at 90 incidence"
                 ],
@@ -14589,7 +14676,7 @@
                 ],
                 "houdini_name": "show_transmission",
                 "houdini_label": "Show Transmission",
-                "order": 44,
+                "order": 45,
                 "aliases": [
                     "show transmission"
                 ],
@@ -14605,7 +14692,7 @@
                 ],
                 "houdini_name": "transmission_color",
                 "houdini_label": "Color",
-                "order": 45,
+                "order": 46,
                 "aliases": [
                     "transmission color"
                 ],
@@ -14620,7 +14707,7 @@
                 ],
                 "houdini_name": "use_independent_transmission_refractive_index",
                 "houdini_label": "Use Independent Transmission Refractive Index",
-                "order": 46,
+                "order": 47,
                 "aliases": [
                     "use independent transmission refractive index"
                 ],
@@ -14634,7 +14721,7 @@
                 ],
                 "houdini_name": "independent_transmission_refractive_index",
                 "houdini_label": "Independent Transmission Refractive Index",
-                "order": 47,
+                "order": 48,
                 "aliases": [
                     "independent transmission refractive index"
                 ],
@@ -14648,7 +14735,7 @@
                 ],
                 "houdini_name": "use_independent_transmission_roughness",
                 "houdini_label": "Use Independent Transmission Roughness",
-                "order": 48,
+                "order": 49,
                 "help": "use a separate roughness for transmission"
             },
             "independent_transmission_roughness": {
@@ -14659,7 +14746,7 @@
                 ],
                 "houdini_name": "independent_transmission_roughness",
                 "houdini_label": "Independent Transmission Roughness",
-                "order": 49,
+                "order": 50,
                 "bindable": true,
                 "help": "separate roughness for transmission"
             },
@@ -14671,7 +14758,7 @@
                 ],
                 "houdini_name": "use_dispersion",
                 "houdini_label": "Use Dispersion",
-                "order": 50,
+                "order": 51,
                 "help": "use dispersion effects in transmission"
             },
             "dispersion_abbe_number": {
@@ -14682,7 +14769,7 @@
                 ],
                 "houdini_name": "dispersion_abbe_number",
                 "houdini_label": "Dispersion Abbe Number",
-                "order": 51,
+                "order": 52,
                 "help": "The amount of dispersion/chromatic-aberration via refractions. Lower this number to increase the effect. A value of 0 turns off dispersion. Around [25-80] makes sense for realistic glass. Lower values may look better on gemstones."
             },
             "show_emission": {
@@ -14693,7 +14780,7 @@
                 ],
                 "houdini_name": "show_emission",
                 "houdini_label": "Show Emission",
-                "order": 52,
+                "order": 53,
                 "aliases": [
                     "show emission"
                 ],
@@ -14709,7 +14796,7 @@
                 ],
                 "houdini_name": "emission",
                 "houdini_label": "Emission",
-                "order": 53,
+                "order": 54,
                 "aliases": [
                     "emission color",
                     "emission_color"
@@ -14723,7 +14810,7 @@
                 "default_value": [],
                 "houdini_name": "input_normal",
                 "houdini_label": "Input Normal",
-                "order": 54,
+                "order": 55,
                 "interface": "NormalMap",
                 "aliases": [
                     "input normal"
@@ -14739,7 +14826,7 @@
                 ],
                 "houdini_name": "input_normal_dial",
                 "houdini_label": "Input Normal Dial",
-                "order": 55,
+                "order": 56,
                 "aliases": [
                     "input normal dial"
                 ],
@@ -14754,7 +14841,7 @@
                 ],
                 "houdini_name": "normal_AA_strategy",
                 "houdini_label": "Normal AA Strategy",
-                "order": 56,
+                "order": 57,
                 "help": "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping.",
                 "menu": [
                     "none",
@@ -14773,7 +14860,7 @@
                 ],
                 "houdini_name": "normal_AA_dial",
                 "houdini_label": "Normal AA Dial",
-                "order": 57,
+                "order": 58,
                 "help": "Controls the amount roughness compensation from the normal map AA strategy."
             },
             "presence": {
@@ -14784,7 +14871,7 @@
                 ],
                 "houdini_name": "presence",
                 "houdini_label": "Presence",
-                "order": 58,
+                "order": 59,
                 "bindable": true,
                 "help": "controls the visibility of this object. Useful for fading an object in/out, or to specify a cut-out mask on thin single-sided geometry (eg. a complex leaf texture on a simple card)."
             },
@@ -14796,7 +14883,7 @@
                 ],
                 "houdini_name": "thin_geometry",
                 "houdini_label": "Thin Geometry",
-                "order": 59,
+                "order": 60,
                 "aliases": [
                     "thin geometry"
                 ],
@@ -14810,7 +14897,7 @@
                 ],
                 "houdini_name": "casts_caustics",
                 "houdini_label": "Casts Caustics",
-                "order": 60,
+                "order": 61,
                 "aliases": [
                     "casts caustics"
                 ],
@@ -14822,7 +14909,7 @@
                 "default_value": [],
                 "houdini_name": "diffuse_lightset",
                 "houdini_label": "Diffuse Lightset",
-                "order": 61,
+                "order": 62,
                 "interface": "LightSet",
                 "help": "lightset to use for diffuse lobes"
             },
@@ -14834,7 +14921,7 @@
                 ],
                 "houdini_name": "specular",
                 "houdini_label": "Specular",
-                "order": 62,
+                "order": 63,
                 "bindable": true,
                 "help": "enables/disables specular reflections (binary 0|1 for plausibility)"
             }
@@ -14862,6 +14949,7 @@
                 "clearcoat_model",
                 "clearcoat_refractive_index",
                 "clearcoat_roughness",
+                "clearcoat_roughening",
                 "clearcoat_thickness",
                 "clearcoat_attenuation_color",
                 "clearcoat_bending",
@@ -15602,6 +15690,30 @@
                     "1"
                 ]
             },
+            "secondary_specular": {
+                "moonray_name": "secondary_specular",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.0
+                ],
+                "houdini_name": "secondary_specular",
+                "houdini_label": "Secondary Specular",
+                "order": 49,
+                "bindable": true,
+                "help": "the share of the specular reflection that uses the secondary roughness, for skin and other surfaces with a sharp and a broad highlight. 0 is off"
+            },
+            "secondary_roughness": {
+                "moonray_name": "secondary_roughness",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.5
+                ],
+                "houdini_name": "secondary_roughness",
+                "houdini_label": "Secondary Roughness",
+                "order": 50,
+                "bindable": true,
+                "help": "the roughness of the secondary specular reflection"
+            },
             "refractive_index": {
                 "moonray_name": "refractive_index",
                 "moonray_type": "Float",
@@ -15610,7 +15722,7 @@
                 ],
                 "houdini_name": "refractive_index",
                 "houdini_label": "Refractive Index",
-                "order": 49,
+                "order": 51,
                 "aliases": [
                     "refractive index"
                 ],
@@ -15624,7 +15736,7 @@
                 ],
                 "houdini_name": "roughness",
                 "houdini_label": "Roughness",
-                "order": 50,
+                "order": 52,
                 "bindable": true,
                 "help": "the roughness of the surface (currently only affects reflection)"
             },
@@ -15636,7 +15748,7 @@
                 ],
                 "houdini_name": "anisotropy",
                 "houdini_label": "Anisotropy",
-                "order": 51,
+                "order": 53,
                 "bindable": true,
                 "help": "controls the shape of the primary reflection"
             },
@@ -15649,7 +15761,7 @@
                 ],
                 "houdini_name": "shading_tangent",
                 "houdini_label": "Shading Tangent",
-                "order": 52,
+                "order": 54,
                 "aliases": [
                     "shading tangent"
                 ],
@@ -15664,7 +15776,7 @@
                 ],
                 "houdini_name": "iridescence",
                 "houdini_label": "Iridescence",
-                "order": 53,
+                "order": 55,
                 "bindable": true,
                 "help": "controls the strength of the iridescence effect"
             },
@@ -15676,7 +15788,7 @@
                 ],
                 "houdini_name": "iridescence_apply_to",
                 "houdini_label": "Apply To",
-                "order": 54,
+                "order": 56,
                 "help": "Apply iridescence to primary specular lobe or clearcoat/moisture lobe",
                 "menu": [
                     "primary specular",
@@ -15695,7 +15807,7 @@
                 ],
                 "houdini_name": "iridescence_color_control",
                 "houdini_label": "Color Control",
-                "order": 55,
+                "order": 57,
                 "help": "use hue interpolation: automatically cycles through hue wheel, use ramp: user specified color ramp",
                 "menu": [
                     "use hue interpolation",
@@ -15716,7 +15828,7 @@
                 ],
                 "houdini_name": "iridescence_primary_color",
                 "houdini_label": "Primary Color",
-                "order": 56,
+                "order": 58,
                 "aliases": [
                     "iridescence primary color"
                 ],
@@ -15733,7 +15845,7 @@
                 ],
                 "houdini_name": "iridescence_secondary_color",
                 "houdini_label": "Secondary Color",
-                "order": 57,
+                "order": 59,
                 "aliases": [
                     "iridescence secondary color"
                 ],
@@ -15748,7 +15860,7 @@
                 ],
                 "houdini_name": "iridescence_flip_hue_direction",
                 "houdini_label": "Flip Hue Direction",
-                "order": 58,
+                "order": 60,
                 "aliases": [
                     "iridescence flip hue direction"
                 ],
@@ -15762,7 +15874,7 @@
                 ],
                 "houdini_name": "iridescence_ramp_interpolation_mode",
                 "houdini_label": "Ramp Interpolation Mode",
-                "order": 59,
+                "order": 61,
                 "help": "RGB: lerp in RGB space which matches UI preview but can lose saturation, HSV: lerp in HSV space which preserves saturation",
                 "menu": [
                     "RGB",
@@ -15787,7 +15899,7 @@
                 ],
                 "houdini_name": "iridescence_positions",
                 "houdini_label": "Positions",
-                "order": 60,
+                "order": 62,
                 "help": "ramp positions",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -15835,7 +15947,7 @@
                 ],
                 "houdini_name": "iridescence_colors",
                 "houdini_label": "Colors",
-                "order": 61,
+                "order": 63,
                 "help": "List of colors on the ramp",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -15855,7 +15967,7 @@
                 ],
                 "houdini_name": "iridescence_interpolations",
                 "houdini_label": "Interpolations",
-                "order": 62,
+                "order": 64,
                 "help": "None: 0 | Linear: 1 | Exponential Up: 2 | Exponential Down: 3 |\n\t\t\tSmooth: 4 | Catmull Rom: 5 | Monotone Cubic: 6",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -15869,7 +15981,7 @@
                 ],
                 "houdini_name": "iridescence_thickness",
                 "houdini_label": "Thickness",
-                "order": 63,
+                "order": 65,
                 "aliases": [
                     "iridescence thickness"
                 ],
@@ -15884,7 +15996,7 @@
                 ],
                 "houdini_name": "iridescence_exponent",
                 "houdini_label": "Exponent",
-                "order": 64,
+                "order": 66,
                 "aliases": [
                     "iridescence exponent"
                 ],
@@ -15899,7 +16011,7 @@
                 ],
                 "houdini_name": "iridescence_at_0_incidence",
                 "houdini_label": "At 0 Incidence",
-                "order": 65,
+                "order": 67,
                 "aliases": [
                     "iridescence at 0 incidence"
                 ],
@@ -15914,7 +16026,7 @@
                 ],
                 "houdini_name": "iridescence_at_90_incidence",
                 "houdini_label": "At 90 Incidence",
-                "order": 66,
+                "order": 68,
                 "aliases": [
                     "iridescence at 90 incidence"
                 ],
@@ -15927,7 +16039,7 @@
                 "default_value": [],
                 "houdini_name": "diffuse_lightset",
                 "houdini_label": "Diffuse Lightset",
-                "order": 67,
+                "order": 69,
                 "interface": "LightSet",
                 "help": "lightset to use for diffuse lobes"
             },
@@ -15939,7 +16051,7 @@
                 ],
                 "houdini_name": "show_diffuse",
                 "houdini_label": "Show Diffuse",
-                "order": 68,
+                "order": 70,
                 "aliases": [
                     "show diffuse"
                 ],
@@ -15955,7 +16067,7 @@
                 ],
                 "houdini_name": "albedo",
                 "houdini_label": "Albedo",
-                "order": 69,
+                "order": 71,
                 "bindable": true,
                 "help": "the overall surface color as seen from a distance (ie. diffuse color)"
             },
@@ -15967,7 +16079,7 @@
                 ],
                 "houdini_name": "diffuse_roughness",
                 "houdini_label": "Roughness",
-                "order": 70,
+                "order": 72,
                 "bindable": true,
                 "help": "Roughness of the diffuse shading.  If the value is zero a Lambertian model is used.  If it's above zero the Oren Nayar model is used.   Not compatible with subsurface scattering."
             },
@@ -15979,7 +16091,7 @@
                 ],
                 "houdini_name": "bssrdf",
                 "houdini_label": "Bssrdf",
-                "order": 71,
+                "order": 73,
                 "help": "0 for NormalizedDiffuse, 1 for Dipole, 2 for random walk",
                 "menu": [
                     "normalized diffusion",
@@ -16002,7 +16114,7 @@
                 ],
                 "houdini_name": "scattering_color",
                 "houdini_label": "Scattering Color",
-                "order": 72,
+                "order": 74,
                 "aliases": [
                     "scattering color"
                 ],
@@ -16017,7 +16129,7 @@
                 ],
                 "houdini_name": "scattering_radius",
                 "houdini_label": "Scattering Radius",
-                "order": 73,
+                "order": 75,
                 "aliases": [
                     "scattering radius"
                 ],
@@ -16032,7 +16144,7 @@
                 ],
                 "houdini_name": "crease_attenuation",
                 "houdini_label": "Crease Attenuation",
-                "order": 74,
+                "order": 76,
                 "bindable": true,
                 "help": "This mitigates the over-brightening around creases which random walk SSS can cause."
             },
@@ -16044,7 +16156,7 @@
                 ],
                 "houdini_name": "enable_sss_input_normal",
                 "houdini_label": "Enable Sss Input Normal",
-                "order": 75,
+                "order": 77,
                 "aliases": [
                     "enable sss input normal"
                 ],
@@ -16058,7 +16170,7 @@
                 ],
                 "houdini_name": "resolve_self_intersections",
                 "houdini_label": "Resolve Self Intersections",
-                "order": 76,
+                "order": 78,
                 "help": "tries to resolve self-intersecting geometry automatically by only evaluating 'exiting' intersections for subsurface evaluations"
             },
             "diffuse_transmission": {
@@ -16069,7 +16181,7 @@
                 ],
                 "houdini_name": "diffuse_transmission",
                 "houdini_label": "Transmission",
-                "order": 77,
+                "order": 79,
                 "bindable": true,
                 "help": "multiplier on the amount of light that is transmitted through the surface."
             },
@@ -16083,7 +16195,7 @@
                 ],
                 "houdini_name": "diffuse_transmission_color",
                 "houdini_label": "Transmission Color",
-                "order": 78,
+                "order": 80,
                 "aliases": [
                     "translucent_diffuse",
                     "translucent diffuse"
@@ -16099,7 +16211,7 @@
                 ],
                 "houdini_name": "diffuse_transmission_blending_behavior",
                 "houdini_label": "Transmission Blending Behavior",
-                "order": 79,
+                "order": 81,
                 "aliases": [
                     "translucent_diffuse_blending_behavior"
                 ],
@@ -16121,7 +16233,7 @@
                 ],
                 "houdini_name": "show_emission",
                 "houdini_label": "Show Emission",
-                "order": 80,
+                "order": 82,
                 "aliases": [
                     "show emission"
                 ],
@@ -16137,7 +16249,7 @@
                 ],
                 "houdini_name": "emission",
                 "houdini_label": "Emission",
-                "order": 81,
+                "order": 83,
                 "aliases": [
                     "emission color",
                     "emission_color"
@@ -16151,7 +16263,7 @@
                 "default_value": [],
                 "houdini_name": "input_normal",
                 "houdini_label": "Input Normal",
-                "order": 82,
+                "order": 84,
                 "interface": "NormalMap",
                 "aliases": [
                     "input normal"
@@ -16167,7 +16279,7 @@
                 ],
                 "houdini_name": "input_normal_dial",
                 "houdini_label": "Input Normal Dial",
-                "order": 83,
+                "order": 85,
                 "aliases": [
                     "input normal dial"
                 ],
@@ -16182,7 +16294,7 @@
                 ],
                 "houdini_name": "normal_AA_strategy",
                 "houdini_label": "Normal AA Strategy",
-                "order": 84,
+                "order": 86,
                 "help": "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping.",
                 "menu": [
                     "none",
@@ -16201,7 +16313,7 @@
                 ],
                 "houdini_name": "normal_AA_dial",
                 "houdini_label": "Normal AA Dial",
-                "order": 85,
+                "order": 87,
                 "help": "Controls the amount roughness compensation from the normal map AA strategy."
             },
             "presence": {
@@ -16212,7 +16324,7 @@
                 ],
                 "houdini_name": "presence",
                 "houdini_label": "Presence",
-                "order": 86,
+                "order": 88,
                 "bindable": true,
                 "help": "controls the visibility of this object. Useful for fading an object in/out, or to specify a cut-out mask on thin single-sided geometry (eg. a complex leaf texture on a simple card)."
             },
@@ -16224,7 +16336,7 @@
                 ],
                 "houdini_name": "thin_geometry",
                 "houdini_label": "Thin Geometry",
-                "order": 87,
+                "order": 89,
                 "aliases": [
                     "thin geometry"
                 ],
@@ -16238,7 +16350,7 @@
                 ],
                 "houdini_name": "casts_caustics",
                 "houdini_label": "Casts Caustics",
-                "order": 88,
+                "order": 90,
                 "aliases": [
                     "casts caustics"
                 ],
@@ -16252,7 +16364,7 @@
                 ],
                 "houdini_name": "specular",
                 "houdini_label": "Specular",
-                "order": 89,
+                "order": 91,
                 "bindable": true,
                 "help": "enables/disables specular reflections (binary 0|1 for plausibility)"
             },
@@ -16262,7 +16374,7 @@
                 "default_value": [],
                 "houdini_name": "sss_trace_set",
                 "houdini_label": "Sss Trace Set",
-                "order": 90,
+                "order": 92,
                 "interface": "TraceSet",
                 "aliases": [
                     "sss trace set"
@@ -16385,6 +16497,8 @@
                 "specular_lightset",
                 "show_specular",
                 "specular_model",
+                "secondary_specular",
+                "secondary_roughness",
                 "refractive_index",
                 "roughness",
                 "anisotropy",
@@ -16624,6 +16738,17 @@
                 "bindable": true,
                 "help": "the roughness of the clearcoat lobe"
             },
+            "clearcoat_roughening": {
+                "moonray_name": "clearcoat_roughening",
+                "moonray_type": "Bool",
+                "default_value": [
+                    false
+                ],
+                "houdini_name": "clearcoat_roughening",
+                "houdini_label": "Roughening",
+                "order": 17,
+                "help": "a rough clearcoat also blurs the specular reflections below it"
+            },
             "clearcoat_thickness": {
                 "moonray_name": "clearcoat_thickness",
                 "moonray_type": "Float",
@@ -16632,7 +16757,7 @@
                 ],
                 "houdini_name": "clearcoat_thickness",
                 "houdini_label": "Thickness",
-                "order": 17,
+                "order": 18,
                 "aliases": [
                     "clearcoat thickness"
                 ],
@@ -16649,7 +16774,7 @@
                 ],
                 "houdini_name": "clearcoat_attenuation_color",
                 "houdini_label": "Attenuation Color",
-                "order": 18,
+                "order": 19,
                 "aliases": [
                     "clearcoat attenuation color"
                 ],
@@ -16664,7 +16789,7 @@
                 ],
                 "houdini_name": "clearcoat_bending",
                 "houdini_label": "Bending",
-                "order": 19,
+                "order": 20,
                 "aliases": [
                     "clearcoat bending"
                 ],
@@ -16678,7 +16803,7 @@
                 ],
                 "houdini_name": "use_independent_clearcoat_normal",
                 "houdini_label": "Use Independent Clearcoat Normal",
-                "order": 20,
+                "order": 21,
                 "aliases": [
                     "use independent clearcoat normal"
                 ],
@@ -16690,7 +16815,7 @@
                 "default_value": [],
                 "houdini_name": "independent_clearcoat_normal",
                 "houdini_label": "Independent Clearcoat Normal",
-                "order": 21,
+                "order": 22,
                 "interface": "NormalMap",
                 "aliases": [
                     "independent clearcoat normal"
@@ -16706,7 +16831,7 @@
                 ],
                 "houdini_name": "clearcoat_normal_dial",
                 "houdini_label": "Normal Dial",
-                "order": 22,
+                "order": 23,
                 "aliases": [
                     "clearcoat normal dial"
                 ],
@@ -16721,7 +16846,7 @@
                 ],
                 "houdini_name": "show_glitter",
                 "houdini_label": "Show Glitter",
-                "order": 23,
+                "order": 24,
                 "help": "Enables/disables glitter lobes"
             },
             "glitter": {
@@ -16732,7 +16857,7 @@
                 ],
                 "houdini_name": "glitter",
                 "houdini_label": "Glitter",
-                "order": 24,
+                "order": 25,
                 "bindable": true,
                 "help": "enables/disables glitter model (binary 0|1 for plausibility)"
             },
@@ -16744,7 +16869,7 @@
                 ],
                 "houdini_name": "glitter_seed",
                 "houdini_label": "Seed",
-                "order": 25,
+                "order": 26,
                 "help": "The seed for the glitter random number generator"
             },
             "glitter_space": {
@@ -16755,7 +16880,7 @@
                 ],
                 "houdini_name": "glitter_space",
                 "houdini_label": "Space",
-                "order": 26,
+                "order": 27,
                 "help": "The space to calculate the worley noise in, defaults to reference space",
                 "menu": [
                     "object",
@@ -16774,7 +16899,7 @@
                 ],
                 "houdini_name": "glitter_density",
                 "houdini_label": "Density",
-                "order": 27,
+                "order": 28,
                 "bindable": true,
                 "help": "controls the number of flakes per unit length; larger density packs more flakes into same space"
             },
@@ -16786,7 +16911,7 @@
                 ],
                 "houdini_name": "glitter_randomness",
                 "houdini_label": "Randomness",
-                "order": 28,
+                "order": 29,
                 "help": "randomness of flake orientation"
             },
             "glitter_layering_mode": {
@@ -16797,7 +16922,7 @@
                 ],
                 "houdini_name": "glitter_layering_mode",
                 "houdini_label": "Layering Mode",
-                "order": 29,
+                "order": 30,
                 "help": "layering mode for glitter on top of the under material. physical: conserves energy and glitter attenuates under material, additive: breaks energy conservation but glitter is never darker than the under material (eg. use case: snow)",
                 "menu": [
                     "physical",
@@ -16816,7 +16941,7 @@
                 ],
                 "houdini_name": "glitter_style_A_frequency",
                 "houdini_label": "Style A Frequency",
-                "order": 30,
+                "order": 31,
                 "bindable": true,
                 "help": "0 implies none of this style, 1 implies all the flakes will get this style"
             },
@@ -16828,7 +16953,7 @@
                 ],
                 "houdini_name": "glitter_size_A",
                 "houdini_label": "Size A",
-                "order": 31,
+                "order": 32,
                 "bindable": true,
                 "help": "size of the flakes.  Apparent flake size may vary based on how much the flake spheres intersect the surface"
             },
@@ -16840,7 +16965,7 @@
                 ],
                 "houdini_name": "glitter_roughness_A",
                 "houdini_label": "Roughness A",
-                "order": 32,
+                "order": 33,
                 "help": "specular roughness of individual flakes (0 makes flakes mirror-like)"
             },
             "glitter_color_A": {
@@ -16853,7 +16978,7 @@
                 ],
                 "houdini_name": "glitter_color_A",
                 "houdini_label": "Color A",
-                "order": 33,
+                "order": 34,
                 "bindable": true,
                 "help": "base flake color (use physical metallic color values)"
             },
@@ -16865,7 +16990,7 @@
                 ],
                 "houdini_name": "glitter_texture_A",
                 "houdini_label": "Texture A",
-                "order": 34,
+                "order": 35,
                 "is_filepath": true,
                 "help": "filename that points to a texture .exr or .tx file (must be mip-mapped and tiled with maketx)."
             },
@@ -16877,7 +17002,7 @@
                 ],
                 "houdini_name": "glitter_style_B_frequency",
                 "houdini_label": "Style B Frequency",
-                "order": 35,
+                "order": 36,
                 "bindable": true,
                 "help": "0 implies none of this style, 1 implies all the flakes will get this style"
             },
@@ -16889,7 +17014,7 @@
                 ],
                 "houdini_name": "glitter_size_B",
                 "houdini_label": "Size B",
-                "order": 36,
+                "order": 37,
                 "bindable": true,
                 "help": "size of the flakes.  Apparent flake size may vary based on how much the flake spheres intersect the surface"
             },
@@ -16901,7 +17026,7 @@
                 ],
                 "houdini_name": "glitter_roughness_B",
                 "houdini_label": "Roughness B",
-                "order": 37,
+                "order": 38,
                 "help": "specular roughness of individual flakes (0 makes flakes mirror-like)"
             },
             "glitter_color_B": {
@@ -16914,7 +17039,7 @@
                 ],
                 "houdini_name": "glitter_color_B",
                 "houdini_label": "Color B",
-                "order": 38,
+                "order": 39,
                 "bindable": true,
                 "help": "base flake color (use physical metallic color values)"
             },
@@ -16926,7 +17051,7 @@
                 ],
                 "houdini_name": "glitter_texture_B",
                 "houdini_label": "Texture B",
-                "order": 39,
+                "order": 40,
                 "is_filepath": true,
                 "help": "filename that points to a texture .exr or .tx file (must be mip-mapped and tiled with maketx)."
             },
@@ -16938,7 +17063,7 @@
                 ],
                 "houdini_name": "glitter_texture_orientation_randomness",
                 "houdini_label": "Texture Orientation Randomness",
-                "order": 40,
+                "order": 41,
                 "help": "randomly orient each texture"
             },
             "glitter_color_hue_variation": {
@@ -16949,7 +17074,7 @@
                 ],
                 "houdini_name": "glitter_color_hue_variation",
                 "houdini_label": "Color Hue Variation",
-                "order": 41,
+                "order": 42,
                 "aliases": [
                     "flake color hue variation"
                 ],
@@ -16964,7 +17089,7 @@
                 ],
                 "houdini_name": "glitter_color_saturation_variation",
                 "houdini_label": "Color Saturation Variation",
-                "order": 42,
+                "order": 43,
                 "aliases": [
                     "flake color saturation variation"
                 ],
@@ -16979,7 +17104,7 @@
                 ],
                 "houdini_name": "glitter_color_value_variation",
                 "houdini_label": "Color Value Variation",
-                "order": 43,
+                "order": 44,
                 "bindable": true,
                 "help": "introduce value variation in flake color centered at the base flake color's value"
             },
@@ -16991,7 +17116,7 @@
                 ],
                 "houdini_name": "glitter_jitter",
                 "houdini_label": "Jitter",
-                "order": 44,
+                "order": 45,
                 "bindable": true,
                 "help": "Controls how much the flakes are randomly offset from a regular grid"
             },
@@ -17003,7 +17128,7 @@
                 ],
                 "houdini_name": "glitter_compensate_reference_space_deformation",
                 "houdini_label": "Compensate Reference Space Deformation",
-                "order": 45,
+                "order": 46,
                 "help": "(In ReferenceSpace) Compensates for stretch/compression/shear in glitter shapes resulting from animation etc"
             },
             "glitter_approximate_for_secondary_rays": {
@@ -17014,7 +17139,7 @@
                 ],
                 "houdini_name": "glitter_approximate_for_secondary_rays",
                 "houdini_label": "Approximate For Secondary Rays",
-                "order": 46,
+                "order": 47,
                 "help": "use an approximation to shade glitter for non-mirror secondary rays"
             },
             "glitter_LOD_quality": {
@@ -17025,7 +17150,7 @@
                 ],
                 "houdini_name": "glitter_LOD_quality",
                 "houdini_label": "LOD Quality",
-                "order": 47,
+                "order": 48,
                 "aliases": [
                     "dense glitter LOD quality"
                 ],
@@ -17039,7 +17164,7 @@
                 ],
                 "houdini_name": "glitter_debug_mode",
                 "houdini_label": "Debug Mode",
-                "order": 48,
+                "order": 49,
                 "help": "developer debug visualization modes",
                 "menu": [
                     "off",
@@ -17066,7 +17191,7 @@
                 ],
                 "houdini_name": "show_specular",
                 "houdini_label": "Show Specular",
-                "order": 49,
+                "order": 50,
                 "aliases": [
                     "show specular"
                 ],
@@ -17080,7 +17205,7 @@
                 ],
                 "houdini_name": "specular_model",
                 "houdini_label": "Model",
-                "order": 50,
+                "order": 51,
                 "aliases": [
                     "specular model"
                 ],
@@ -17094,6 +17219,30 @@
                     "1"
                 ]
             },
+            "secondary_specular": {
+                "moonray_name": "secondary_specular",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.0
+                ],
+                "houdini_name": "secondary_specular",
+                "houdini_label": "Secondary Specular",
+                "order": 52,
+                "bindable": true,
+                "help": "the share of the specular reflection that uses the secondary roughness, for skin and other surfaces with a sharp and a broad highlight. 0 is off"
+            },
+            "secondary_roughness": {
+                "moonray_name": "secondary_roughness",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.5
+                ],
+                "houdini_name": "secondary_roughness",
+                "houdini_label": "Secondary Roughness",
+                "order": 53,
+                "bindable": true,
+                "help": "the roughness of the secondary specular reflection"
+            },
             "refractive_index": {
                 "moonray_name": "refractive_index",
                 "moonray_type": "Float",
@@ -17102,7 +17251,7 @@
                 ],
                 "houdini_name": "refractive_index",
                 "houdini_label": "Refractive Index",
-                "order": 51,
+                "order": 54,
                 "aliases": [
                     "refractive index"
                 ],
@@ -17116,7 +17265,7 @@
                 ],
                 "houdini_name": "roughness",
                 "houdini_label": "Roughness",
-                "order": 52,
+                "order": 55,
                 "bindable": true,
                 "help": "the roughness of the surface (currently only affects reflection)"
             },
@@ -17128,7 +17277,7 @@
                 ],
                 "houdini_name": "anisotropy",
                 "houdini_label": "Anisotropy",
-                "order": 53,
+                "order": 56,
                 "bindable": true,
                 "help": "controls the shape of the primary reflection"
             },
@@ -17141,7 +17290,7 @@
                 ],
                 "houdini_name": "shading_tangent",
                 "houdini_label": "Shading Tangent",
-                "order": 54,
+                "order": 57,
                 "aliases": [
                     "shading tangent"
                 ],
@@ -17156,7 +17305,7 @@
                 ],
                 "houdini_name": "iridescence",
                 "houdini_label": "Iridescence",
-                "order": 55,
+                "order": 58,
                 "bindable": true,
                 "help": "controls the strength of the iridescence effect"
             },
@@ -17168,7 +17317,7 @@
                 ],
                 "houdini_name": "iridescence_apply_to",
                 "houdini_label": "Apply To",
-                "order": 56,
+                "order": 59,
                 "help": "Apply iridescence to primary specular lobe or clearcoat/moisture lobe",
                 "menu": [
                     "primary specular",
@@ -17187,7 +17336,7 @@
                 ],
                 "houdini_name": "iridescence_color_control",
                 "houdini_label": "Color Control",
-                "order": 57,
+                "order": 60,
                 "help": "use hue interpolation: automatically cycles through hue wheel, use ramp: user specified color ramp",
                 "menu": [
                     "use hue interpolation",
@@ -17208,7 +17357,7 @@
                 ],
                 "houdini_name": "iridescence_primary_color",
                 "houdini_label": "Primary Color",
-                "order": 58,
+                "order": 61,
                 "aliases": [
                     "iridescence primary color"
                 ],
@@ -17225,7 +17374,7 @@
                 ],
                 "houdini_name": "iridescence_secondary_color",
                 "houdini_label": "Secondary Color",
-                "order": 59,
+                "order": 62,
                 "aliases": [
                     "iridescence secondary color"
                 ],
@@ -17240,7 +17389,7 @@
                 ],
                 "houdini_name": "iridescence_flip_hue_direction",
                 "houdini_label": "Flip Hue Direction",
-                "order": 60,
+                "order": 63,
                 "aliases": [
                     "iridescence flip hue direction"
                 ],
@@ -17254,7 +17403,7 @@
                 ],
                 "houdini_name": "iridescence_ramp_interpolation_mode",
                 "houdini_label": "Ramp Interpolation Mode",
-                "order": 61,
+                "order": 64,
                 "help": "RGB: lerp in RGB space which matches UI preview but can lose saturation, HSV: lerp in HSV space which preserves saturation",
                 "menu": [
                     "RGB",
@@ -17279,7 +17428,7 @@
                 ],
                 "houdini_name": "iridescence_positions",
                 "houdini_label": "Positions",
-                "order": 62,
+                "order": 65,
                 "help": "ramp positions",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -17327,7 +17476,7 @@
                 ],
                 "houdini_name": "iridescence_colors",
                 "houdini_label": "Colors",
-                "order": 63,
+                "order": 66,
                 "help": "List of colors on the ramp",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -17347,7 +17496,7 @@
                 ],
                 "houdini_name": "iridescence_interpolations",
                 "houdini_label": "Interpolations",
-                "order": 64,
+                "order": 67,
                 "help": "None: 0 | Linear: 1 | Exponential Up: 2 | Exponential Down: 3 |\n\t\t\tSmooth: 4 | Catmull Rom: 5 | Monotone Cubic: 6",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -17361,7 +17510,7 @@
                 ],
                 "houdini_name": "iridescence_thickness",
                 "houdini_label": "Thickness",
-                "order": 65,
+                "order": 68,
                 "aliases": [
                     "iridescence thickness"
                 ],
@@ -17376,7 +17525,7 @@
                 ],
                 "houdini_name": "iridescence_exponent",
                 "houdini_label": "Exponent",
-                "order": 66,
+                "order": 69,
                 "aliases": [
                     "iridescence exponent"
                 ],
@@ -17391,7 +17540,7 @@
                 ],
                 "houdini_name": "iridescence_at_0_incidence",
                 "houdini_label": "At 0 Incidence",
-                "order": 67,
+                "order": 70,
                 "aliases": [
                     "iridescence at 0 incidence"
                 ],
@@ -17406,7 +17555,7 @@
                 ],
                 "houdini_name": "iridescence_at_90_incidence",
                 "houdini_label": "At 90 Incidence",
-                "order": 68,
+                "order": 71,
                 "aliases": [
                     "iridescence at 90 incidence"
                 ],
@@ -17421,7 +17570,7 @@
                 ],
                 "houdini_name": "show_diffuse",
                 "houdini_label": "Show Diffuse",
-                "order": 69,
+                "order": 72,
                 "aliases": [
                     "show diffuse"
                 ],
@@ -17437,7 +17586,7 @@
                 ],
                 "houdini_name": "albedo",
                 "houdini_label": "Albedo",
-                "order": 70,
+                "order": 73,
                 "bindable": true,
                 "help": "the overall surface color as seen from a distance (ie. diffuse color)"
             },
@@ -17449,7 +17598,7 @@
                 ],
                 "houdini_name": "diffuse_roughness",
                 "houdini_label": "Roughness",
-                "order": 71,
+                "order": 74,
                 "bindable": true,
                 "help": "Roughness of the diffuse shading.  If the value is zero a Lambertian model is used.  If it's above zero the Oren Nayar model is used.   Not compatible with subsurface scattering."
             },
@@ -17461,7 +17610,7 @@
                 ],
                 "houdini_name": "bssrdf",
                 "houdini_label": "Bssrdf",
-                "order": 72,
+                "order": 75,
                 "help": "0 for NormalizedDiffuse, 1 for Dipole, 2 for random walk",
                 "menu": [
                     "normalized diffusion",
@@ -17484,7 +17633,7 @@
                 ],
                 "houdini_name": "scattering_color",
                 "houdini_label": "Scattering Color",
-                "order": 73,
+                "order": 76,
                 "aliases": [
                     "scattering color"
                 ],
@@ -17499,7 +17648,7 @@
                 ],
                 "houdini_name": "scattering_radius",
                 "houdini_label": "Scattering Radius",
-                "order": 74,
+                "order": 77,
                 "aliases": [
                     "scattering radius"
                 ],
@@ -17514,7 +17663,7 @@
                 ],
                 "houdini_name": "crease_attenuation",
                 "houdini_label": "Crease Attenuation",
-                "order": 75,
+                "order": 78,
                 "bindable": true,
                 "help": "This mitigates the over-brightening around creases which random walk SSS can cause."
             },
@@ -17526,7 +17675,7 @@
                 ],
                 "houdini_name": "enable_sss_input_normal",
                 "houdini_label": "Enable Sss Input Normal",
-                "order": 76,
+                "order": 79,
                 "aliases": [
                     "enable sss input normal"
                 ],
@@ -17540,7 +17689,7 @@
                 ],
                 "houdini_name": "resolve_self_intersections",
                 "houdini_label": "Resolve Self Intersections",
-                "order": 77,
+                "order": 80,
                 "help": "tries to resolve self-intersecting geometry automatically by only evaluating 'exiting' intersections for subsurface evaluations"
             },
             "diffuse_transmission": {
@@ -17551,7 +17700,7 @@
                 ],
                 "houdini_name": "diffuse_transmission",
                 "houdini_label": "Transmission",
-                "order": 78,
+                "order": 81,
                 "bindable": true,
                 "help": "multiplier on the amount of light that is transmitted through the surface."
             },
@@ -17565,7 +17714,7 @@
                 ],
                 "houdini_name": "diffuse_transmission_color",
                 "houdini_label": "Transmission Color",
-                "order": 79,
+                "order": 82,
                 "aliases": [
                     "translucent_diffuse",
                     "translucent diffuse"
@@ -17581,7 +17730,7 @@
                 ],
                 "houdini_name": "diffuse_transmission_blending_behavior",
                 "houdini_label": "Transmission Blending Behavior",
-                "order": 80,
+                "order": 83,
                 "aliases": [
                     "translucent_diffuse_blending_behavior"
                 ],
@@ -17603,7 +17752,7 @@
                 ],
                 "houdini_name": "show_emission",
                 "houdini_label": "Show Emission",
-                "order": 81,
+                "order": 84,
                 "aliases": [
                     "show emission"
                 ],
@@ -17619,7 +17768,7 @@
                 ],
                 "houdini_name": "emission",
                 "houdini_label": "Emission",
-                "order": 82,
+                "order": 85,
                 "aliases": [
                     "emission color",
                     "emission_color"
@@ -17633,7 +17782,7 @@
                 "default_value": [],
                 "houdini_name": "input_normal",
                 "houdini_label": "Input Normal",
-                "order": 83,
+                "order": 86,
                 "interface": "NormalMap",
                 "aliases": [
                     "input normal"
@@ -17649,7 +17798,7 @@
                 ],
                 "houdini_name": "input_normal_dial",
                 "houdini_label": "Input Normal Dial",
-                "order": 84,
+                "order": 87,
                 "aliases": [
                     "input normal dial"
                 ],
@@ -17664,7 +17813,7 @@
                 ],
                 "houdini_name": "normal_AA_strategy",
                 "houdini_label": "Normal AA Strategy",
-                "order": 85,
+                "order": 88,
                 "help": "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping.",
                 "menu": [
                     "none",
@@ -17683,7 +17832,7 @@
                 ],
                 "houdini_name": "normal_AA_dial",
                 "houdini_label": "Normal AA Dial",
-                "order": 86,
+                "order": 89,
                 "help": "Controls the amount roughness compensation from the normal map AA strategy."
             },
             "presence": {
@@ -17694,7 +17843,7 @@
                 ],
                 "houdini_name": "presence",
                 "houdini_label": "Presence",
-                "order": 87,
+                "order": 90,
                 "bindable": true,
                 "help": "controls the visibility of this object. Useful for fading an object in/out, or to specify a cut-out mask on thin single-sided geometry (eg. a complex leaf texture on a simple card)."
             },
@@ -17706,7 +17855,7 @@
                 ],
                 "houdini_name": "thin_geometry",
                 "houdini_label": "Thin Geometry",
-                "order": 88,
+                "order": 91,
                 "aliases": [
                     "thin geometry"
                 ],
@@ -17720,7 +17869,7 @@
                 ],
                 "houdini_name": "casts_caustics",
                 "houdini_label": "Casts Caustics",
-                "order": 89,
+                "order": 92,
                 "aliases": [
                     "casts caustics"
                 ],
@@ -17734,7 +17883,7 @@
                 ],
                 "houdini_name": "specular",
                 "houdini_label": "Specular",
-                "order": 90,
+                "order": 93,
                 "bindable": true,
                 "help": "enables/disables specular reflections (binary 0|1 for plausibility)"
             },
@@ -17744,7 +17893,7 @@
                 "default_value": [],
                 "houdini_name": "sss_trace_set",
                 "houdini_label": "Sss Trace Set",
-                "order": 91,
+                "order": 94,
                 "interface": "TraceSet",
                 "aliases": [
                     "sss trace set"
@@ -17776,6 +17925,7 @@
                 "clearcoat_model",
                 "clearcoat_refractive_index",
                 "clearcoat_roughness",
+                "clearcoat_roughening",
                 "clearcoat_thickness",
                 "clearcoat_attenuation_color",
                 "clearcoat_bending",
@@ -17868,6 +18018,8 @@
             "Specular": [
                 "show_specular",
                 "specular_model",
+                "secondary_specular",
+                "secondary_roughness",
                 "refractive_index",
                 "roughness",
                 "anisotropy",
@@ -18933,6 +19085,17 @@
                 "bindable": true,
                 "help": "the roughness of the clearcoat lobe"
             },
+            "clearcoat_roughening": {
+                "moonray_name": "clearcoat_roughening",
+                "moonray_type": "Bool",
+                "default_value": [
+                    false
+                ],
+                "houdini_name": "clearcoat_roughening",
+                "houdini_label": "Roughening",
+                "order": 17,
+                "help": "a rough clearcoat also blurs the specular reflections below it"
+            },
             "clearcoat_thickness": {
                 "moonray_name": "clearcoat_thickness",
                 "moonray_type": "Float",
@@ -18941,7 +19104,7 @@
                 ],
                 "houdini_name": "clearcoat_thickness",
                 "houdini_label": "Thickness",
-                "order": 17,
+                "order": 18,
                 "aliases": [
                     "clearcoat thickness"
                 ],
@@ -18958,7 +19121,7 @@
                 ],
                 "houdini_name": "clearcoat_attenuation_color",
                 "houdini_label": "Attenuation Color",
-                "order": 18,
+                "order": 19,
                 "aliases": [
                     "clearcoat attenuation color"
                 ],
@@ -18973,7 +19136,7 @@
                 ],
                 "houdini_name": "clearcoat_bending",
                 "houdini_label": "Bending",
-                "order": 19,
+                "order": 20,
                 "aliases": [
                     "clearcoat bending"
                 ],
@@ -18987,7 +19150,7 @@
                 ],
                 "houdini_name": "use_independent_clearcoat_normal",
                 "houdini_label": "Use Independent Clearcoat Normal",
-                "order": 20,
+                "order": 21,
                 "aliases": [
                     "use independent clearcoat normal"
                 ],
@@ -18999,7 +19162,7 @@
                 "default_value": [],
                 "houdini_name": "independent_clearcoat_normal",
                 "houdini_label": "Independent Clearcoat Normal",
-                "order": 21,
+                "order": 22,
                 "interface": "NormalMap",
                 "aliases": [
                     "independent clearcoat normal"
@@ -19015,7 +19178,7 @@
                 ],
                 "houdini_name": "clearcoat_normal_dial",
                 "houdini_label": "Normal Dial",
-                "order": 22,
+                "order": 23,
                 "aliases": [
                     "clearcoat normal dial"
                 ],
@@ -19030,7 +19193,7 @@
                 ],
                 "houdini_name": "show_glitter",
                 "houdini_label": "Show Glitter",
-                "order": 23,
+                "order": 24,
                 "help": "Enables/disables glitter lobes"
             },
             "glitter": {
@@ -19041,7 +19204,7 @@
                 ],
                 "houdini_name": "glitter",
                 "houdini_label": "Glitter",
-                "order": 24,
+                "order": 25,
                 "bindable": true,
                 "help": "enables/disables glitter model (binary 0|1 for plausibility)"
             },
@@ -19053,7 +19216,7 @@
                 ],
                 "houdini_name": "glitter_seed",
                 "houdini_label": "Seed",
-                "order": 25,
+                "order": 26,
                 "help": "The seed for the glitter random number generator"
             },
             "glitter_space": {
@@ -19064,7 +19227,7 @@
                 ],
                 "houdini_name": "glitter_space",
                 "houdini_label": "Space",
-                "order": 26,
+                "order": 27,
                 "help": "The space to calculate the worley noise in, defaults to reference space",
                 "menu": [
                     "object",
@@ -19083,7 +19246,7 @@
                 ],
                 "houdini_name": "glitter_density",
                 "houdini_label": "Density",
-                "order": 27,
+                "order": 28,
                 "bindable": true,
                 "help": "controls the number of flakes per unit length; larger density packs more flakes into same space"
             },
@@ -19095,7 +19258,7 @@
                 ],
                 "houdini_name": "glitter_randomness",
                 "houdini_label": "Randomness",
-                "order": 28,
+                "order": 29,
                 "help": "randomness of flake orientation"
             },
             "glitter_layering_mode": {
@@ -19106,7 +19269,7 @@
                 ],
                 "houdini_name": "glitter_layering_mode",
                 "houdini_label": "Layering Mode",
-                "order": 29,
+                "order": 30,
                 "help": "layering mode for glitter on top of the under material. physical: conserves energy and glitter attenuates under material, additive: breaks energy conservation but glitter is never darker than the under material (eg. use case: snow)",
                 "menu": [
                     "physical",
@@ -19125,7 +19288,7 @@
                 ],
                 "houdini_name": "glitter_style_A_frequency",
                 "houdini_label": "Style A Frequency",
-                "order": 30,
+                "order": 31,
                 "bindable": true,
                 "help": "0 implies none of this style, 1 implies all the flakes will get this style"
             },
@@ -19137,7 +19300,7 @@
                 ],
                 "houdini_name": "glitter_size_A",
                 "houdini_label": "Size A",
-                "order": 31,
+                "order": 32,
                 "bindable": true,
                 "help": "size of the flakes.  Apparent flake size may vary based on how much the flake spheres intersect the surface"
             },
@@ -19149,7 +19312,7 @@
                 ],
                 "houdini_name": "glitter_roughness_A",
                 "houdini_label": "Roughness A",
-                "order": 32,
+                "order": 33,
                 "help": "specular roughness of individual flakes (0 makes flakes mirror-like)"
             },
             "glitter_color_A": {
@@ -19162,7 +19325,7 @@
                 ],
                 "houdini_name": "glitter_color_A",
                 "houdini_label": "Color A",
-                "order": 33,
+                "order": 34,
                 "bindable": true,
                 "help": "base flake color (use physical metallic color values)"
             },
@@ -19174,7 +19337,7 @@
                 ],
                 "houdini_name": "glitter_texture_A",
                 "houdini_label": "Texture A",
-                "order": 34,
+                "order": 35,
                 "is_filepath": true,
                 "help": "filename that points to a texture .exr or .tx file (must be mip-mapped and tiled with maketx)."
             },
@@ -19186,7 +19349,7 @@
                 ],
                 "houdini_name": "glitter_style_B_frequency",
                 "houdini_label": "Style B Frequency",
-                "order": 35,
+                "order": 36,
                 "bindable": true,
                 "help": "0 implies none of this style, 1 implies all the flakes will get this style"
             },
@@ -19198,7 +19361,7 @@
                 ],
                 "houdini_name": "glitter_size_B",
                 "houdini_label": "Size B",
-                "order": 36,
+                "order": 37,
                 "bindable": true,
                 "help": "size of the flakes.  Apparent flake size may vary based on how much the flake spheres intersect the surface"
             },
@@ -19210,7 +19373,7 @@
                 ],
                 "houdini_name": "glitter_roughness_B",
                 "houdini_label": "Roughness B",
-                "order": 37,
+                "order": 38,
                 "help": "specular roughness of individual flakes (0 makes flakes mirror-like)"
             },
             "glitter_color_B": {
@@ -19223,7 +19386,7 @@
                 ],
                 "houdini_name": "glitter_color_B",
                 "houdini_label": "Color B",
-                "order": 38,
+                "order": 39,
                 "bindable": true,
                 "help": "base flake color (use physical metallic color values)"
             },
@@ -19235,7 +19398,7 @@
                 ],
                 "houdini_name": "glitter_texture_B",
                 "houdini_label": "Texture B",
-                "order": 39,
+                "order": 40,
                 "is_filepath": true,
                 "help": "filename that points to a texture .exr or .tx file (must be mip-mapped and tiled with maketx)."
             },
@@ -19247,7 +19410,7 @@
                 ],
                 "houdini_name": "glitter_texture_orientation_randomness",
                 "houdini_label": "Texture Orientation Randomness",
-                "order": 40,
+                "order": 41,
                 "help": "randomly orient each texture"
             },
             "glitter_color_hue_variation": {
@@ -19258,7 +19421,7 @@
                 ],
                 "houdini_name": "glitter_color_hue_variation",
                 "houdini_label": "Color Hue Variation",
-                "order": 41,
+                "order": 42,
                 "aliases": [
                     "flake color hue variation"
                 ],
@@ -19273,7 +19436,7 @@
                 ],
                 "houdini_name": "glitter_color_saturation_variation",
                 "houdini_label": "Color Saturation Variation",
-                "order": 42,
+                "order": 43,
                 "aliases": [
                     "flake color saturation variation"
                 ],
@@ -19288,7 +19451,7 @@
                 ],
                 "houdini_name": "glitter_color_value_variation",
                 "houdini_label": "Color Value Variation",
-                "order": 43,
+                "order": 44,
                 "bindable": true,
                 "help": "introduce value variation in flake color centered at the base flake color's value"
             },
@@ -19300,7 +19463,7 @@
                 ],
                 "houdini_name": "glitter_jitter",
                 "houdini_label": "Jitter",
-                "order": 44,
+                "order": 45,
                 "bindable": true,
                 "help": "Controls how much the flakes are randomly offset from a regular grid"
             },
@@ -19312,7 +19475,7 @@
                 ],
                 "houdini_name": "glitter_compensate_reference_space_deformation",
                 "houdini_label": "Compensate Reference Space Deformation",
-                "order": 45,
+                "order": 46,
                 "help": "(In ReferenceSpace) Compensates for stretch/compression/shear in glitter shapes resulting from animation etc"
             },
             "glitter_approximate_for_secondary_rays": {
@@ -19323,7 +19486,7 @@
                 ],
                 "houdini_name": "glitter_approximate_for_secondary_rays",
                 "houdini_label": "Approximate For Secondary Rays",
-                "order": 46,
+                "order": 47,
                 "help": "use an approximation to shade glitter for non-mirror secondary rays"
             },
             "glitter_LOD_quality": {
@@ -19334,7 +19497,7 @@
                 ],
                 "houdini_name": "glitter_LOD_quality",
                 "houdini_label": "LOD Quality",
-                "order": 47,
+                "order": 48,
                 "aliases": [
                     "dense glitter LOD quality"
                 ],
@@ -19348,7 +19511,7 @@
                 ],
                 "houdini_name": "glitter_debug_mode",
                 "houdini_label": "Debug Mode",
-                "order": 48,
+                "order": 49,
                 "help": "developer debug visualization modes",
                 "menu": [
                     "off",
@@ -19375,7 +19538,7 @@
                 ],
                 "houdini_name": "show_specular",
                 "houdini_label": "Show Specular",
-                "order": 49,
+                "order": 50,
                 "aliases": [
                     "show specular"
                 ],
@@ -19389,7 +19552,7 @@
                 ],
                 "houdini_name": "specular_model",
                 "houdini_label": "Model",
-                "order": 50,
+                "order": 51,
                 "aliases": [
                     "specular model"
                 ],
@@ -19413,7 +19576,7 @@
                 ],
                 "houdini_name": "roughness",
                 "houdini_label": "Roughness",
-                "order": 51,
+                "order": 52,
                 "bindable": true,
                 "help": "the roughness of the surface"
             },
@@ -19425,7 +19588,7 @@
                 ],
                 "houdini_name": "refractive_index",
                 "houdini_label": "Refractive Index",
-                "order": 52,
+                "order": 53,
                 "aliases": [
                     "refractive index"
                 ],
@@ -19439,7 +19602,7 @@
                 ],
                 "houdini_name": "anisotropy",
                 "houdini_label": "Anisotropy",
-                "order": 53,
+                "order": 54,
                 "bindable": true,
                 "help": "controls the shape of the primary reflection"
             },
@@ -19452,7 +19615,7 @@
                 ],
                 "houdini_name": "shading_tangent",
                 "houdini_label": "Shading Tangent",
-                "order": 54,
+                "order": 55,
                 "aliases": [
                     "shading tangent"
                 ],
@@ -19467,7 +19630,7 @@
                 ],
                 "houdini_name": "metallic",
                 "houdini_label": "Metallic",
-                "order": 55,
+                "order": 56,
                 "bindable": true,
                 "help": "enables/disables metallic model (binary 0|1 for plausibility)"
             },
@@ -19481,7 +19644,7 @@
                 ],
                 "houdini_name": "metallic_color",
                 "houdini_label": "Metallic Color",
-                "order": 56,
+                "order": 57,
                 "aliases": [
                     "metallic color"
                 ],
@@ -19498,7 +19661,7 @@
                 ],
                 "houdini_name": "metallic_edge_color",
                 "houdini_label": "Metallic Edge Color",
-                "order": 57,
+                "order": 58,
                 "aliases": [
                     "metallic edge color"
                 ],
@@ -19513,7 +19676,7 @@
                 ],
                 "houdini_name": "toon_specular_intensity",
                 "houdini_label": "Toon Specular Intensity",
-                "order": 58,
+                "order": 59,
                 "bindable": true,
                 "help": "The overall intensity of the toon specular response"
             },
@@ -19525,7 +19688,7 @@
                 ],
                 "houdini_name": "toon_specular_fresnel_blend",
                 "houdini_label": "Toon Specular Fresnel Blend",
-                "order": 59,
+                "order": 60,
                 "bindable": true,
                 "help": "The amount of fresnel to use for the toon specular response"
             },
@@ -19539,7 +19702,7 @@
                 ],
                 "houdini_name": "toon_specular_tint",
                 "houdini_label": "Toon Specular Tint",
-                "order": 60,
+                "order": 61,
                 "bindable": true
             },
             "toon_specular_stretch_u": {
@@ -19550,7 +19713,7 @@
                 ],
                 "houdini_name": "toon_specular_stretch_u",
                 "houdini_label": "Toon Specular Stretch U",
-                "order": 61,
+                "order": 62,
                 "bindable": true,
                 "help": "Amount to stretch or compress the specular in the u direction "
             },
@@ -19562,7 +19725,7 @@
                 ],
                 "houdini_name": "toon_specular_stretch_v",
                 "houdini_label": "Toon Specular Stretch V",
-                "order": 62,
+                "order": 63,
                 "bindable": true,
                 "help": "Amount to stretch or compress the specular in the v direction "
             },
@@ -19574,7 +19737,7 @@
                 ],
                 "houdini_name": "toon_specular_use_input_vectors_for_stretch",
                 "houdini_label": "Toon Specular Use Input Vectors For Stretch",
-                "order": 63,
+                "order": 64,
                 "help": "when checked, use input_U and V. otherwise use geometry dPds/t"
             },
             "toon_specular_input_U": {
@@ -19587,7 +19750,7 @@
                 ],
                 "houdini_name": "toon_specular_input_U",
                 "houdini_label": "Toon Specular Input U",
-                "order": 64,
+                "order": 65,
                 "bindable": true,
                 "help": "input U / tangent for specular stretch"
             },
@@ -19601,7 +19764,7 @@
                 ],
                 "houdini_name": "toon_specular_input_V",
                 "houdini_label": "Toon Specular Input V",
-                "order": 65,
+                "order": 66,
                 "bindable": true,
                 "help": "input V / bitangent for specular stretch"
             },
@@ -19613,7 +19776,7 @@
                 ],
                 "houdini_name": "toon_specular_ramp_input_scale",
                 "houdini_label": "Toon Specular Ramp Input Scale",
-                "order": 66,
+                "order": 67,
                 "bindable": true,
                 "help": "Scales the input value x to the ramp lookup y, where x is based on the angle between the sample direction and normal.  This has the effect of squashing or stretching the ramp point positions towards/away from 0."
             },
@@ -19628,7 +19791,7 @@
                 ],
                 "houdini_name": "toon_specular_positions",
                 "houdini_label": "Toon Specular Positions",
-                "order": 67,
+                "order": 68,
                 "help": "ramp positions, maximum 10 allowed",
                 "ramp_parm_name": "toon_specular_ramp",
                 "ramp_parm_type": "positions"
@@ -19644,7 +19807,7 @@
                 ],
                 "houdini_name": "toon_specular_values",
                 "houdini_label": "Toon Specular Values",
-                "order": 68,
+                "order": 69,
                 "help": "List of colors on the ramp",
                 "ramp_parm_name": "toon_specular_ramp",
                 "ramp_parm_type": "values"
@@ -19660,7 +19823,7 @@
                 ],
                 "houdini_name": "toon_specular_interpolations",
                 "houdini_label": "Toon Specular Interpolations",
-                "order": 69,
+                "order": 70,
                 "help": "None: 0 | Linear: 1 | Exponential Up: 2 | Exponential Down: 3 |\n\t\t\tSmooth: 4 | Catmull Rom: 5 | Monotone Cubic: 6",
                 "ramp_parm_name": "toon_specular_ramp",
                 "ramp_parm_type": "interpolation_types"
@@ -19673,7 +19836,7 @@
                 ],
                 "houdini_name": "toon_specular_mult0",
                 "houdini_label": "Toon Specular Mult0",
-                "order": 70,
+                "order": 71,
                 "bindable": true,
                 "help": "Bindable multiplier on the toon specular ramp value"
             },
@@ -19685,7 +19848,7 @@
                 ],
                 "houdini_name": "toon_specular_mult1",
                 "houdini_label": "Toon Specular Mult1",
-                "order": 71,
+                "order": 72,
                 "bindable": true,
                 "help": "Bindable multiplier on the toon specular ramp value"
             },
@@ -19697,7 +19860,7 @@
                 ],
                 "houdini_name": "toon_specular_mult2",
                 "houdini_label": "Toon Specular Mult2",
-                "order": 72,
+                "order": 73,
                 "bindable": true,
                 "help": "Bindable multiplier on the toon specular ramp value"
             },
@@ -19709,7 +19872,7 @@
                 ],
                 "houdini_name": "toon_specular_mult3",
                 "houdini_label": "Toon Specular Mult3",
-                "order": 73,
+                "order": 74,
                 "bindable": true,
                 "help": "Bindable multiplier on the toon specular ramp value"
             },
@@ -19721,7 +19884,7 @@
                 ],
                 "houdini_name": "toon_specular_mult4",
                 "houdini_label": "Toon Specular Mult4",
-                "order": 74,
+                "order": 75,
                 "bindable": true,
                 "help": "Bindable multiplier on the toon specular ramp value"
             },
@@ -19733,7 +19896,7 @@
                 ],
                 "houdini_name": "toon_specular_mult5",
                 "houdini_label": "Toon Specular Mult5",
-                "order": 75,
+                "order": 76,
                 "bindable": true,
                 "help": "Bindable multiplier on the toon specular ramp value"
             },
@@ -19745,7 +19908,7 @@
                 ],
                 "houdini_name": "toon_specular_mult6",
                 "houdini_label": "Toon Specular Mult6",
-                "order": 76,
+                "order": 77,
                 "bindable": true,
                 "help": "Bindable multiplier on the toon specular ramp value"
             },
@@ -19757,7 +19920,7 @@
                 ],
                 "houdini_name": "toon_specular_mult7",
                 "houdini_label": "Toon Specular Mult7",
-                "order": 77,
+                "order": 78,
                 "bindable": true,
                 "help": "Bindable multiplier on the toon specular ramp value"
             },
@@ -19769,7 +19932,7 @@
                 ],
                 "houdini_name": "toon_specular_mult8",
                 "houdini_label": "Toon Specular Mult8",
-                "order": 78,
+                "order": 79,
                 "bindable": true,
                 "help": "Bindable multiplier on the toon specular ramp value"
             },
@@ -19781,7 +19944,7 @@
                 ],
                 "houdini_name": "toon_specular_mult9",
                 "houdini_label": "Toon Specular Mult9",
-                "order": 79,
+                "order": 80,
                 "bindable": true,
                 "help": "Bindable multiplier on the toon specular ramp value"
             },
@@ -19793,7 +19956,7 @@
                 ],
                 "houdini_name": "toon_specular_offset0",
                 "houdini_label": "Toon Specular Offset0",
-                "order": 80,
+                "order": 81,
                 "bindable": true,
                 "help": "Bindable offset to the toon specular ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -19805,7 +19968,7 @@
                 ],
                 "houdini_name": "toon_specular_offset1",
                 "houdini_label": "Toon Specular Offset1",
-                "order": 81,
+                "order": 82,
                 "bindable": true,
                 "help": "Bindable offset to the toon specular ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -19817,7 +19980,7 @@
                 ],
                 "houdini_name": "toon_specular_offset2",
                 "houdini_label": "Toon Specular Offset2",
-                "order": 82,
+                "order": 83,
                 "bindable": true,
                 "help": "Bindable offset to the toon specular ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -19829,7 +19992,7 @@
                 ],
                 "houdini_name": "toon_specular_offset3",
                 "houdini_label": "Toon Specular Offset3",
-                "order": 83,
+                "order": 84,
                 "bindable": true,
                 "help": "Bindable offset to the toon specular ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -19841,7 +20004,7 @@
                 ],
                 "houdini_name": "toon_specular_offset4",
                 "houdini_label": "Toon Specular Offset4",
-                "order": 84,
+                "order": 85,
                 "bindable": true,
                 "help": "Bindable offset to the toon specular ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -19853,7 +20016,7 @@
                 ],
                 "houdini_name": "toon_specular_offset5",
                 "houdini_label": "Toon Specular Offset5",
-                "order": 85,
+                "order": 86,
                 "bindable": true,
                 "help": "Bindable offset to the toon specular ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -19865,7 +20028,7 @@
                 ],
                 "houdini_name": "toon_specular_offset6",
                 "houdini_label": "Toon Specular Offset6",
-                "order": 86,
+                "order": 87,
                 "bindable": true,
                 "help": "Bindable offset to the toon specular ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -19877,7 +20040,7 @@
                 ],
                 "houdini_name": "toon_specular_offset7",
                 "houdini_label": "Toon Specular Offset7",
-                "order": 87,
+                "order": 88,
                 "bindable": true,
                 "help": "Bindable offset to the toon specular ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -19889,7 +20052,7 @@
                 ],
                 "houdini_name": "toon_specular_offset8",
                 "houdini_label": "Toon Specular Offset8",
-                "order": 88,
+                "order": 89,
                 "bindable": true,
                 "help": "Bindable offset to the toon specular ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -19901,7 +20064,7 @@
                 ],
                 "houdini_name": "toon_specular_offset9",
                 "houdini_label": "Toon Specular Offset9",
-                "order": 89,
+                "order": 90,
                 "bindable": true,
                 "help": "Bindable offset to the toon specular ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -19913,7 +20076,7 @@
                 ],
                 "houdini_name": "toon_specular_enable_input_normal",
                 "houdini_label": "Toon Specular Enable Input Normal",
-                "order": 90,
+                "order": 91,
                 "help": "enables sampling the normal map for toon toon specular"
             },
             "toon_specular_input_normal": {
@@ -19922,7 +20085,7 @@
                 "default_value": [],
                 "houdini_name": "toon_specular_input_normal",
                 "houdini_label": "Toon Specular Input Normal",
-                "order": 91,
+                "order": 92,
                 "interface": "NormalMap",
                 "help": "specifies an alternate shading normal for toon toon specular",
                 "fake_bind": true
@@ -19935,7 +20098,7 @@
                 ],
                 "houdini_name": "toon_specular_input_normal_dial",
                 "houdini_label": "Toon Specular Input Normal Dial",
-                "order": 92,
+                "order": 93,
                 "bindable": true,
                 "help": "controls influence of input normal versus hair normal for toon toon specular"
             },
@@ -19947,7 +20110,7 @@
                 ],
                 "houdini_name": "toon_specular_enable_indirect_reflections",
                 "houdini_label": "Toon Specular Enable Indirect Reflections",
-                "order": 93,
+                "order": 94,
                 "help": "enables indirect GGX reflections for toon specular model"
             },
             "toon_specular_indirect_reflections_intensity": {
@@ -19958,7 +20121,7 @@
                 ],
                 "houdini_name": "toon_specular_indirect_reflections_intensity",
                 "houdini_label": "Toon Specular Indirect Reflections Intensity",
-                "order": 94,
+                "order": 95,
                 "bindable": true,
                 "help": "the intensity for the indirect reflections of the toon specular model"
             },
@@ -19970,7 +20133,7 @@
                 ],
                 "houdini_name": "toon_specular_indirect_reflections_roughness",
                 "houdini_label": "Toon Specular Indirect Reflections Roughness",
-                "order": 95,
+                "order": 96,
                 "bindable": true,
                 "help": "the roughness for the indirect reflections of the toon specular model"
             },
@@ -19980,7 +20143,7 @@
                 "default_value": [],
                 "houdini_name": "specular_lightset",
                 "houdini_label": "Specular Lightset",
-                "order": 96,
+                "order": 97,
                 "interface": "LightSet",
                 "help": "lightset to use for specular lobes"
             },
@@ -19992,7 +20155,7 @@
                 ],
                 "houdini_name": "iridescence",
                 "houdini_label": "Iridescence",
-                "order": 97,
+                "order": 98,
                 "bindable": true,
                 "help": "controls the strength of the iridescence effect"
             },
@@ -20004,7 +20167,7 @@
                 ],
                 "houdini_name": "iridescence_apply_to",
                 "houdini_label": "Apply To",
-                "order": 98,
+                "order": 99,
                 "help": "Apply iridescence to primary specular lobe or clearcoat/moisture lobe",
                 "menu": [
                     "primary specular",
@@ -20023,7 +20186,7 @@
                 ],
                 "houdini_name": "iridescence_color_control",
                 "houdini_label": "Color Control",
-                "order": 99,
+                "order": 100,
                 "help": "use hue interpolation: automatically cycles through hue wheel, use ramp: user specified color ramp",
                 "menu": [
                     "use hue interpolation",
@@ -20044,7 +20207,7 @@
                 ],
                 "houdini_name": "iridescence_primary_color",
                 "houdini_label": "Primary Color",
-                "order": 100,
+                "order": 101,
                 "aliases": [
                     "iridescence primary color"
                 ],
@@ -20061,7 +20224,7 @@
                 ],
                 "houdini_name": "iridescence_secondary_color",
                 "houdini_label": "Secondary Color",
-                "order": 101,
+                "order": 102,
                 "aliases": [
                     "iridescence secondary color"
                 ],
@@ -20076,7 +20239,7 @@
                 ],
                 "houdini_name": "iridescence_flip_hue_direction",
                 "houdini_label": "Flip Hue Direction",
-                "order": 102,
+                "order": 103,
                 "aliases": [
                     "iridescence flip hue direction"
                 ],
@@ -20090,7 +20253,7 @@
                 ],
                 "houdini_name": "iridescence_ramp_interpolation_mode",
                 "houdini_label": "Ramp Interpolation Mode",
-                "order": 103,
+                "order": 104,
                 "help": "RGB: lerp in RGB space which matches UI preview but can lose saturation, HSV: lerp in HSV space which preserves saturation",
                 "menu": [
                     "RGB",
@@ -20115,7 +20278,7 @@
                 ],
                 "houdini_name": "iridescence_positions",
                 "houdini_label": "Positions",
-                "order": 104,
+                "order": 105,
                 "help": "ramp positions",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -20163,7 +20326,7 @@
                 ],
                 "houdini_name": "iridescence_colors",
                 "houdini_label": "Colors",
-                "order": 105,
+                "order": 106,
                 "help": "List of colors on the ramp",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -20183,7 +20346,7 @@
                 ],
                 "houdini_name": "iridescence_interpolations",
                 "houdini_label": "Interpolations",
-                "order": 106,
+                "order": 107,
                 "help": "None: 0 | Linear: 1 | Exponential Up: 2 | Exponential Down: 3 |\n\t\t\tSmooth: 4 | Catmull Rom: 5 | Monotone Cubic: 6",
                 "ramp_is_color": true,
                 "ramp_parm_name": "iridescence_ramp",
@@ -20197,7 +20360,7 @@
                 ],
                 "houdini_name": "iridescence_thickness",
                 "houdini_label": "Thickness",
-                "order": 107,
+                "order": 108,
                 "aliases": [
                     "iridescence thickness"
                 ],
@@ -20212,7 +20375,7 @@
                 ],
                 "houdini_name": "iridescence_exponent",
                 "houdini_label": "Exponent",
-                "order": 108,
+                "order": 109,
                 "aliases": [
                     "iridescence exponent"
                 ],
@@ -20227,7 +20390,7 @@
                 ],
                 "houdini_name": "iridescence_at_0_incidence",
                 "houdini_label": "At 0 Incidence",
-                "order": 109,
+                "order": 110,
                 "aliases": [
                     "iridescence at 0 incidence"
                 ],
@@ -20242,7 +20405,7 @@
                 ],
                 "houdini_name": "iridescence_at_90_incidence",
                 "houdini_label": "At 90 Incidence",
-                "order": 110,
+                "order": 111,
                 "aliases": [
                     "iridescence at 90 incidence"
                 ],
@@ -20255,7 +20418,7 @@
                 "default_value": [],
                 "houdini_name": "diffuse_lightset",
                 "houdini_label": "Diffuse Lightset",
-                "order": 111,
+                "order": 112,
                 "interface": "LightSet",
                 "help": "lightset to use for diffuse lobes"
             },
@@ -20267,7 +20430,7 @@
                 ],
                 "houdini_name": "show_diffuse",
                 "houdini_label": "Show Diffuse",
-                "order": 112,
+                "order": 113,
                 "aliases": [
                     "show diffuse"
                 ],
@@ -20281,15 +20444,17 @@
                 ],
                 "houdini_name": "diffuse_model",
                 "houdini_label": "Model",
-                "order": 113,
+                "order": 114,
                 "help": "The method used to render the diffuse response.",
                 "menu": [
                     "oren-nayar",
-                    "ramp"
+                    "ramp",
+                    "ramp_v2"
                 ],
                 "menu_values": [
                     "0",
-                    "1"
+                    "1",
+                    "2"
                 ]
             },
             "albedo": {
@@ -20302,7 +20467,7 @@
                 ],
                 "houdini_name": "albedo",
                 "houdini_label": "Albedo",
-                "order": 114,
+                "order": 115,
                 "bindable": true,
                 "help": "the overall surface color as seen from a distance (ie. diffuse color)"
             },
@@ -20314,7 +20479,7 @@
                 ],
                 "houdini_name": "diffuse_roughness",
                 "houdini_label": "Roughness",
-                "order": 115,
+                "order": 116,
                 "bindable": true,
                 "help": "Roughness of the diffuse shading.  If the value is zero a Lambertian model is used.  If it's above zero the Oren Nayar model is used.   Not compatible with subsurface scattering."
             },
@@ -20326,7 +20491,7 @@
                 ],
                 "houdini_name": "terminator_shift",
                 "houdini_label": "Terminator Shift",
-                "order": 116,
+                "order": 117,
                 "bindable": true,
                 "help": "Controls how the diffuse ligthing falls off.  Values greater than 0.0 shift the falloff point closer to the light source and values less than 0.0 shift the falloff point further away"
             },
@@ -20338,7 +20503,7 @@
                 ],
                 "houdini_name": "diffuse_flatness",
                 "houdini_label": "Flatness",
-                "order": 117,
+                "order": 118,
                 "bindable": true,
                 "help": "Flattens out the diffuse response by bending the normal towards the light direction"
             },
@@ -20350,7 +20515,7 @@
                 ],
                 "houdini_name": "diffuse_flatness_falloff",
                 "houdini_label": "Flatness Falloff",
-                "order": 118,
+                "order": 119,
                 "bindable": true,
                 "help": "Fades out flatness with respect to light direction"
             },
@@ -20362,7 +20527,7 @@
                 ],
                 "houdini_name": "extend_ramp",
                 "houdini_label": "Extend Ramp",
-                "order": 119,
+                "order": 120,
                 "help": "Extends the last ramp color to unlit portions. IMPORTANT: Only works in conjuction with prevent_light_culling ON and visible_shadows OFF"
             },
             "ramp_input_scale": {
@@ -20373,7 +20538,7 @@
                 ],
                 "houdini_name": "ramp_input_scale",
                 "houdini_label": "Ramp Input Scale",
-                "order": 120,
+                "order": 121,
                 "bindable": true,
                 "help": "Factor to apply to the input diffuse reflectance before using it as the input to the ramp"
             },
@@ -20388,7 +20553,7 @@
                 ],
                 "houdini_name": "positions",
                 "houdini_label": "Positions",
-                "order": 121,
+                "order": 122,
                 "help": "ramp positions, maximum 10 allowed",
                 "ramp_is_color": true,
                 "ramp_parm_name": "ramp",
@@ -20421,7 +20586,7 @@
                 ],
                 "houdini_name": "colors",
                 "houdini_label": "Colors",
-                "order": 122,
+                "order": 123,
                 "help": "List of colors on the ramp",
                 "ramp_is_color": true,
                 "ramp_parm_name": "ramp",
@@ -20438,7 +20603,7 @@
                 ],
                 "houdini_name": "interpolations",
                 "houdini_label": "Interpolations",
-                "order": 123,
+                "order": 124,
                 "help": "None: 0 | Linear: 1 | Exponential Up: 2 | Exponential Down: 3 |\n\t\t\tSmooth: 4 | Catmull Rom: 5 | Monotone Cubic: 6",
                 "ramp_is_color": true,
                 "ramp_parm_name": "ramp",
@@ -20454,7 +20619,7 @@
                 ],
                 "houdini_name": "ramp_color_multiplier0",
                 "houdini_label": "Ramp Color Multiplier0",
-                "order": 124,
+                "order": 125,
                 "bindable": true,
                 "help": "Bindable multiplier on the ramp color"
             },
@@ -20468,7 +20633,7 @@
                 ],
                 "houdini_name": "ramp_color_multiplier1",
                 "houdini_label": "Ramp Color Multiplier1",
-                "order": 125,
+                "order": 126,
                 "bindable": true,
                 "help": "Bindable multiplier on the ramp color"
             },
@@ -20482,7 +20647,7 @@
                 ],
                 "houdini_name": "ramp_color_multiplier2",
                 "houdini_label": "Ramp Color Multiplier2",
-                "order": 126,
+                "order": 127,
                 "bindable": true,
                 "help": "Bindable multiplier on the ramp color"
             },
@@ -20496,7 +20661,7 @@
                 ],
                 "houdini_name": "ramp_color_multiplier3",
                 "houdini_label": "Ramp Color Multiplier3",
-                "order": 127,
+                "order": 128,
                 "bindable": true,
                 "help": "Bindable multiplier on the ramp color"
             },
@@ -20510,7 +20675,7 @@
                 ],
                 "houdini_name": "ramp_color_multiplier4",
                 "houdini_label": "Ramp Color Multiplier4",
-                "order": 128,
+                "order": 129,
                 "bindable": true,
                 "help": "Bindable multiplier on the ramp color"
             },
@@ -20524,7 +20689,7 @@
                 ],
                 "houdini_name": "ramp_color_multiplier5",
                 "houdini_label": "Ramp Color Multiplier5",
-                "order": 129,
+                "order": 130,
                 "bindable": true,
                 "help": "Bindable multiplier on the ramp color"
             },
@@ -20538,7 +20703,7 @@
                 ],
                 "houdini_name": "ramp_color_multiplier6",
                 "houdini_label": "Ramp Color Multiplier6",
-                "order": 130,
+                "order": 131,
                 "bindable": true,
                 "help": "Bindable multiplier on the ramp color"
             },
@@ -20552,7 +20717,7 @@
                 ],
                 "houdini_name": "ramp_color_multiplier7",
                 "houdini_label": "Ramp Color Multiplier7",
-                "order": 131,
+                "order": 132,
                 "bindable": true,
                 "help": "Bindable multiplier on the ramp color"
             },
@@ -20566,7 +20731,7 @@
                 ],
                 "houdini_name": "ramp_color_multiplier8",
                 "houdini_label": "Ramp Color Multiplier8",
-                "order": 132,
+                "order": 133,
                 "bindable": true,
                 "help": "Bindable multiplier on the ramp color"
             },
@@ -20580,7 +20745,7 @@
                 ],
                 "houdini_name": "ramp_color_multiplier9",
                 "houdini_label": "Ramp Color Multiplier9",
-                "order": 133,
+                "order": 134,
                 "bindable": true,
                 "help": "Bindable multiplier on the ramp color"
             },
@@ -20592,7 +20757,7 @@
                 ],
                 "houdini_name": "ramp_position_offset0",
                 "houdini_label": "Ramp Position Offset0",
-                "order": 134,
+                "order": 135,
                 "bindable": true,
                 "help": "Bindable offset to the ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -20604,7 +20769,7 @@
                 ],
                 "houdini_name": "ramp_position_offset1",
                 "houdini_label": "Ramp Position Offset1",
-                "order": 135,
+                "order": 136,
                 "bindable": true,
                 "help": "Bindable offset to the ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -20616,7 +20781,7 @@
                 ],
                 "houdini_name": "ramp_position_offset2",
                 "houdini_label": "Ramp Position Offset2",
-                "order": 136,
+                "order": 137,
                 "bindable": true,
                 "help": "Bindable offset to the ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -20628,7 +20793,7 @@
                 ],
                 "houdini_name": "ramp_position_offset3",
                 "houdini_label": "Ramp Position Offset3",
-                "order": 137,
+                "order": 138,
                 "bindable": true,
                 "help": "Bindable offset to the ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -20640,7 +20805,7 @@
                 ],
                 "houdini_name": "ramp_position_offset4",
                 "houdini_label": "Ramp Position Offset4",
-                "order": 138,
+                "order": 139,
                 "bindable": true,
                 "help": "Bindable offset to the ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -20652,7 +20817,7 @@
                 ],
                 "houdini_name": "ramp_position_offset5",
                 "houdini_label": "Ramp Position Offset5",
-                "order": 139,
+                "order": 140,
                 "bindable": true,
                 "help": "Bindable offset to the ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -20664,7 +20829,7 @@
                 ],
                 "houdini_name": "ramp_position_offset6",
                 "houdini_label": "Ramp Position Offset6",
-                "order": 140,
+                "order": 141,
                 "bindable": true,
                 "help": "Bindable offset to the ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -20676,7 +20841,7 @@
                 ],
                 "houdini_name": "ramp_position_offset7",
                 "houdini_label": "Ramp Position Offset7",
-                "order": 141,
+                "order": 142,
                 "bindable": true,
                 "help": "Bindable offset to the ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -20688,7 +20853,7 @@
                 ],
                 "houdini_name": "ramp_position_offset8",
                 "houdini_label": "Ramp Position Offset8",
-                "order": 142,
+                "order": 143,
                 "bindable": true,
                 "help": "Bindable offset to the ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -20700,7 +20865,7 @@
                 ],
                 "houdini_name": "ramp_position_offset9",
                 "houdini_label": "Ramp Position Offset9",
-                "order": 143,
+                "order": 144,
                 "bindable": true,
                 "help": "Bindable offset to the ramp-position, add a small variation using noise etc for art-directable ramp thresholds"
             },
@@ -20712,7 +20877,7 @@
                 ],
                 "houdini_name": "bssrdf",
                 "houdini_label": "Bssrdf",
-                "order": 144,
+                "order": 145,
                 "help": "0 for NormalizedDiffuse, 1 for Dipole, 2 for random walk",
                 "menu": [
                     "normalized diffusion",
@@ -20735,7 +20900,7 @@
                 ],
                 "houdini_name": "scattering_color",
                 "houdini_label": "Scattering Color",
-                "order": 145,
+                "order": 146,
                 "aliases": [
                     "scattering color"
                 ],
@@ -20750,7 +20915,7 @@
                 ],
                 "houdini_name": "scattering_radius",
                 "houdini_label": "Scattering Radius",
-                "order": 146,
+                "order": 147,
                 "aliases": [
                     "scattering radius"
                 ],
@@ -20765,7 +20930,7 @@
                 ],
                 "houdini_name": "crease_attenuation",
                 "houdini_label": "Crease Attenuation",
-                "order": 147,
+                "order": 148,
                 "bindable": true,
                 "help": "This mitigates the over-brightening around creases which random walk SSS can cause."
             },
@@ -20777,7 +20942,7 @@
                 ],
                 "houdini_name": "enable_sss_input_normal",
                 "houdini_label": "Enable Sss Input Normal",
-                "order": 148,
+                "order": 149,
                 "aliases": [
                     "enable sss input normal"
                 ],
@@ -20791,7 +20956,7 @@
                 ],
                 "houdini_name": "resolve_self_intersections",
                 "houdini_label": "Resolve Self Intersections",
-                "order": 149,
+                "order": 150,
                 "help": "tries to resolve self-intersecting geometry automatically by only evaluating 'exiting' intersections for subsurface evaluations"
             },
             "diffuse_transmission": {
@@ -20802,7 +20967,7 @@
                 ],
                 "houdini_name": "diffuse_transmission",
                 "houdini_label": "Transmission",
-                "order": 150,
+                "order": 151,
                 "bindable": true,
                 "help": "multiplier on the amount of light that is transmitted through the surface."
             },
@@ -20816,7 +20981,7 @@
                 ],
                 "houdini_name": "diffuse_transmission_color",
                 "houdini_label": "Transmission Color",
-                "order": 151,
+                "order": 152,
                 "aliases": [
                     "translucent_diffuse",
                     "translucent diffuse"
@@ -20832,7 +20997,7 @@
                 ],
                 "houdini_name": "diffuse_transmission_blending_behavior",
                 "houdini_label": "Transmission Blending Behavior",
-                "order": 152,
+                "order": 153,
                 "aliases": [
                     "translucent_diffuse_blending_behavior"
                 ],
@@ -20854,7 +21019,7 @@
                 ],
                 "houdini_name": "transmission",
                 "houdini_label": "Transmission",
-                "order": 153,
+                "order": 154,
                 "bindable": true,
                 "help": "enables/disables refractive solid model (binary 0|1 for plausibility)"
             },
@@ -20866,7 +21031,7 @@
                 ],
                 "houdini_name": "show_transmission",
                 "houdini_label": "Show Transmission",
-                "order": 154,
+                "order": 155,
                 "aliases": [
                     "show transmission"
                 ],
@@ -20882,7 +21047,7 @@
                 ],
                 "houdini_name": "transmission_color",
                 "houdini_label": "Color",
-                "order": 155,
+                "order": 156,
                 "aliases": [
                     "transmission color"
                 ],
@@ -20897,7 +21062,7 @@
                 ],
                 "houdini_name": "use_independent_transmission_refractive_index",
                 "houdini_label": "Use Independent Transmission Refractive Index",
-                "order": 156,
+                "order": 157,
                 "aliases": [
                     "use independent transmission refractive index"
                 ],
@@ -20911,7 +21076,7 @@
                 ],
                 "houdini_name": "independent_transmission_refractive_index",
                 "houdini_label": "Independent Transmission Refractive Index",
-                "order": 157,
+                "order": 158,
                 "aliases": [
                     "independent transmission refractive index"
                 ],
@@ -20925,7 +21090,7 @@
                 ],
                 "houdini_name": "use_independent_transmission_roughness",
                 "houdini_label": "Use Independent Transmission Roughness",
-                "order": 158,
+                "order": 159,
                 "help": "use a separate roughness for transmission"
             },
             "independent_transmission_roughness": {
@@ -20936,7 +21101,7 @@
                 ],
                 "houdini_name": "independent_transmission_roughness",
                 "houdini_label": "Independent Transmission Roughness",
-                "order": 159,
+                "order": 160,
                 "bindable": true,
                 "help": "separate roughness for transmission"
             },
@@ -20948,7 +21113,7 @@
                 ],
                 "houdini_name": "use_dispersion",
                 "houdini_label": "Use Dispersion",
-                "order": 160,
+                "order": 161,
                 "help": "use dispersion effects in transmission"
             },
             "dispersion_abbe_number": {
@@ -20959,7 +21124,7 @@
                 ],
                 "houdini_name": "dispersion_abbe_number",
                 "houdini_label": "Dispersion Abbe Number",
-                "order": 161,
+                "order": 162,
                 "help": "The amount of dispersion/chromatic-aberration via refractions. Lower this number to increase the effect. A value of 0 turns off dispersion. Around [25-80] makes sense for realistic glass. Lower values may look better on gemstones."
             },
             "show_emission": {
@@ -20970,7 +21135,7 @@
                 ],
                 "houdini_name": "show_emission",
                 "houdini_label": "Show Emission",
-                "order": 162,
+                "order": 163,
                 "aliases": [
                     "show emission"
                 ],
@@ -20986,7 +21151,7 @@
                 ],
                 "houdini_name": "emission",
                 "houdini_label": "Emission",
-                "order": 163,
+                "order": 164,
                 "aliases": [
                     "emission color",
                     "emission_color"
@@ -21000,7 +21165,7 @@
                 "default_value": [],
                 "houdini_name": "input_normal",
                 "houdini_label": "Input Normal",
-                "order": 164,
+                "order": 165,
                 "interface": "NormalMap",
                 "aliases": [
                     "input normal"
@@ -21016,7 +21181,7 @@
                 ],
                 "houdini_name": "input_normal_dial",
                 "houdini_label": "Input Normal Dial",
-                "order": 165,
+                "order": 166,
                 "aliases": [
                     "input normal dial"
                 ],
@@ -21031,7 +21196,7 @@
                 ],
                 "houdini_name": "normal_AA_strategy",
                 "houdini_label": "Normal AA Strategy",
-                "order": 166,
+                "order": 167,
                 "help": "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping.",
                 "menu": [
                     "none",
@@ -21050,7 +21215,7 @@
                 ],
                 "houdini_name": "normal_AA_dial",
                 "houdini_label": "Normal AA Dial",
-                "order": 167,
+                "order": 168,
                 "help": "Controls the amount roughness compensation from the normal map AA strategy."
             },
             "presence": {
@@ -21061,7 +21226,7 @@
                 ],
                 "houdini_name": "presence",
                 "houdini_label": "Presence",
-                "order": 168,
+                "order": 169,
                 "bindable": true,
                 "help": "controls the visibility of this object. Useful for fading an object in/out, or to specify a cut-out mask on thin single-sided geometry (eg. a complex leaf texture on a simple card)."
             },
@@ -21073,7 +21238,7 @@
                 ],
                 "houdini_name": "thin_geometry",
                 "houdini_label": "Thin Geometry",
-                "order": 169,
+                "order": 170,
                 "aliases": [
                     "thin geometry"
                 ],
@@ -21087,7 +21252,7 @@
                 ],
                 "houdini_name": "casts_caustics",
                 "houdini_label": "Casts Caustics",
-                "order": 170,
+                "order": 171,
                 "aliases": [
                     "casts caustics"
                 ],
@@ -21101,7 +21266,7 @@
                 ],
                 "houdini_name": "specular",
                 "houdini_label": "Specular",
-                "order": 171,
+                "order": 172,
                 "bindable": true,
                 "help": "enables/disables specular reflections (binary 0|1 for plausibility)"
             },
@@ -21113,7 +21278,7 @@
                 ],
                 "houdini_name": "prevent_light_culling",
                 "houdini_label": "Prevent Light Culling",
-                "order": 172,
+                "order": 173,
                 "help": "WARNING: Experimental and must be used with max_depth: 0 and only for non-photoreal looks. Prevents culling of lights so surfaces can be lit purely with respect to the shading normal irrespective of geometry"
             },
             "sss_trace_set": {
@@ -21122,7 +21287,7 @@
                 "default_value": [],
                 "houdini_name": "sss_trace_set",
                 "houdini_label": "Sss Trace Set",
-                "order": 173,
+                "order": 174,
                 "interface": "TraceSet",
                 "aliases": [
                     "sss trace set"
@@ -21156,6 +21321,7 @@
                 "clearcoat_model",
                 "clearcoat_refractive_index",
                 "clearcoat_roughness",
+                "clearcoat_roughening",
                 "clearcoat_thickness",
                 "clearcoat_attenuation_color",
                 "clearcoat_bending",
