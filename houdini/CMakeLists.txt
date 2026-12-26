@@ -22,3 +22,6 @@ install(DIRECTORY
         plugin/houdini
 )
 
+install(FILES ../scripts/build_moonray_rendervars.py
+    DESTINATION plugin/houdini/scripts)
+install(DIRECTORY docs DESTINATION plugin/houdini)
