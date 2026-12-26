@@ -46206,12 +46206,18 @@
                 "menu": [
                     "box",
                     "cubic b-spline",
-                    "quadratic b-spline"
+                    "quadratic b-spline",
+                    "triangle",
+                    "gaussian",
+                    "blackman-harris"
                 ],
                 "menu_values": [
                     "0",
                     "1",
-                    "2"
+                    "2",
+                    "3",
+                    "4",
+                    "5"
                 ]
             },
             "deep_format": {
