@@ -6,7 +6,9 @@ import voptoolutils
 
 MOONRAY_TAB_MASK = (
     "moonray parameter constant rampparm collect null subnet "
-    "subnetconnector suboutput subinput genericshader"
+    "subnetconnector suboutput subinput genericshader "
+    # MaterialX texture nodes that MoonRay renders directly
+    "mtlximage mtlxtiledimage mtlxhextiledimage mtlxhextilednormalmap"
 )
 
 
