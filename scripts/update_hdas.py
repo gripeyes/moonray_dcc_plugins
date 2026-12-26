@@ -680,7 +680,7 @@ class MoonrayParm(object):
             return "vector"
         if self.moonray_type in [VEC3F, VEC3D, VEC2F, RGB, MR_TYPE_NORMALMAP]:
             return "vector"
-        if self.moonray_type in [VEC4F]:
+        if self.moonray_type in [VEC4F, RGBA]:
             return "vector4"
         elif self.moonray_type in [FLOAT, DOUBLE]:
             return "float"
@@ -688,6 +688,8 @@ class MoonrayParm(object):
             return "int"
         elif self.moonray_type in [STRING, SCENEOBJECT]:
             return "string"
+        elif self.moonray_type == MAT3F:
+            return "matrix3"
         elif self.moonray_type in [MAT4F, MAT4D]:
             return "matrix"
         return None
@@ -789,12 +791,15 @@ class MoonrayParm(object):
                 return self._multiparm_template(pt)
             return pt
 
-        elif moonray_type in [VEC2F, VEC3F, VEC3D, MAT4D]:
+        elif moonray_type in [VEC2F, VEC3F, VEC3D, VEC4F, MAT3F, MAT4F, MAT4D]:
+            default_value = self.default_value
+            if moonray_type in [MAT3F, MAT4F, MAT4D] and default_value and isinstance(default_value[0], list):
+                default_value = [component for row in default_value for component in row]
             return hou.FloatParmTemplate(
                 name,
                 self.houdini_label,
-                len(self.default_value),
-                default_value=self.default_value,
+                len(default_value),
+                default_value=default_value,
                 help=self.help,
                 disable_when=self.disable_when,
                 tags=DEFAULT_MOONRAY_PARM_TAGS,
@@ -810,8 +815,8 @@ class MoonrayParm(object):
                 tags=DEFAULT_MOONRAY_PARM_TAGS,
             )
 
-        elif moonray_type in [RGB, RGBVECTOR]:
-            if moonray_type == RGBVECTOR and self.default_value and isinstance(self.default_value[0], list):
+        elif moonray_type in [RGB, RGBA, RGBVECTOR, RGBAVECTOR]:
+            if moonray_type in [RGBVECTOR, RGBAVECTOR] and self.default_value and isinstance(self.default_value[0], list):
                 def_value = self.default_value[0]
             else:
                 def_value = self.default_value
@@ -824,7 +829,7 @@ class MoonrayParm(object):
             pt = hou.FloatParmTemplate(
                 name,
                 self.houdini_label,
-                3,
+                4 if moonray_type in [RGBA, RGBAVECTOR] else 3,
                 default_value=def_value,
                 look=parm_look,
                 naming_scheme=naming_scheme,
@@ -855,6 +860,11 @@ class MoonrayParm(object):
                 is_hidden=self.fake_bind,
                 tags=DEFAULT_MOONRAY_PARM_TAGS,
             )
+            if self.moonray_name == "source_color_space":
+                pt.setMenuType(hou.menuType.StringReplace)
+                pt.setItemGeneratorScript(
+                    "import moonray_ocio\nreturn moonray_ocio.source_color_space_menu()")
+                pt.setItemGeneratorScriptLanguage(hou.scriptLanguage.Python)
             if self.is_multiparm and not skip_multiparm:
                 return self._multiparm_template(pt)
             return pt
@@ -916,9 +926,9 @@ class MoonrayClass(object):
         self.parms = []
         self.parms_dict = {}
         self.moonray_name = name
-        self.versionless_moonray_name = re.sub(r'_v[0-9]*$', '', name)
-        x = name.rfind('_v')
-        self.version = int(name[x + 2:]) if x >= 0 else 1
+        version_match = re.search(r'_v([0-9]+)$', name)
+        self.versionless_moonray_name = name[:version_match.start()] if version_match else name
+        self.version = int(version_match.group(1)) if version_match else 1
         self.moonray_type = mr_type
         self.folders_with_parms = {}
         self.folders_sorted = []
@@ -1128,10 +1138,21 @@ class MoonrayClass(object):
 
     def get_output_tag(self):
         shader = Sdr.Registry().GetShaderNodeByName(self.moonray_name)
-        if shader and shader.GetOutputNames():
-            outputname = shader.GetOutputNames()[0]
+        if shader:
+            if hasattr(shader, 'GetShaderOutputNames'):
+                output_names = shader.GetShaderOutputNames()
+            else:
+                output_names = shader.GetOutputNames()
+        else:
+            output_names = []
+        if output_names:
+            outputname = output_names[0]
             output = shader.GetShaderOutput(outputname)
-            outputtype = str(output.GetTypeAsSdfType()[0])
+            sdf_type = output.GetTypeAsSdfType()
+            if hasattr(sdf_type, 'GetSdfType'):
+                outputtype = str(sdf_type.GetSdfType())
+            else:
+                outputtype = str(sdf_type[0])
         elif self.moonray_type in HDAVopBuilder.OUTPUT_TAG_TYPE:
             outputname, outputtype = HDAVopBuilder.OUTPUT_TAG_TYPE[self.moonray_type]
         else:
@@ -1210,6 +1231,14 @@ class MoonrayClass(object):
 
 
 class HDABuilder(object):
+
+    # createDigitalAsset() can only turn network nodes into new assets.  Using
+    # a VOP subnet here produces a subnet HDA whose internal suboutput owns the
+    # public connectors, so the external-shader output declarations below are
+    # ignored.  DelayedReadArchive is a leaf VOP definition shipped by Houdini;
+    # copying its definition gives generated MoonRay shaders the correct leaf
+    # operator shape before their dialog script and parameters are replaced.
+    VOP_DEFINITION_TEMPLATE = 'DelayedReadArchive'
 
     _houdini_create_bindings = {
         MR_TYPE_DISPLACEMENT: ("/mat", "subnet"),
@@ -1298,6 +1327,48 @@ class HDABuilder(object):
         ensure_directory(directory)
         file_path = os.path.join(directory, moonray_class.houdini_name + '.hda')
         label = 'Moonray {0}'.format(moonray_class.versionless_moonray_name)
+
+        if moonray_class.houdini_context == 'Vop':
+            template_type = hou.vopNodeTypeCategory().nodeType(
+                cls.VOP_DEFINITION_TEMPLATE)
+            template = template_type.definition() if template_type else None
+            if template is None:
+                raise MoonrayBuildError(
+                    "Houdini leaf VOP template '{}' is unavailable.".format(
+                        cls.VOP_DEFINITION_TEMPLATE))
+
+            if os.path.isfile(file_path):
+                try:
+                    hou.hda.uninstallFile(file_path)
+                except hou.OperationFailed:
+                    pass
+                os.remove(file_path)
+
+            template.copyToHDAFile(
+                file_path, moonray_class.houdini_name, label)
+            hou.hda.installFile(file_path)
+            definitions = hou.hda.definitionsInFile(file_path)
+            hda = next(
+                (definition for definition in definitions
+                 if definition.nodeTypeName() == moonray_class.houdini_name),
+                None,
+            )
+            if hda is None:
+                raise MoonrayBuildError(
+                    "Failed to create leaf VOP HDA for '{}'.".format(
+                        moonray_class.moonray_name))
+            hda.setIsPreferred(True)
+            # Do not inherit parameters or help text from the Houdini template.
+            # The MoonRay builder supplies the complete public dialog below.
+            header = HDAVopBuilder(hda, moonray_class)._generate_header()
+            hda.sections()['DialogScript'].setContents(
+                '\n'.join(header + ['', '}']))
+            moonray_class.hda = hda
+            hda.setIcon(moonray_class.icon_name)
+            moonray_class.set_tab_menu()
+            moonray_class.add_parms_to_hda()
+            return hda
+
         parent_path, base = cls._houdini_create_bindings[moonray_class.moonray_type]
         parent_node = hou.node(parent_path)
         if parent_node is None:
@@ -2001,11 +2072,18 @@ class LopDialogScriptBuilder(object):
                                 parm_name_dict, skip_usd_attr,
                                 ft=hou.folderType.Tabs):
         for folder_name in moonray_class.folders_sorted:
-            if not group.findFolder(folder_name):
+            folder_name = self.__light_folder(folder_name, moonray_class)
+            if (moonray_class.moonray_name == 'SpotLight' and
+                    folder_name in ('SpotLight', 'Falloff')):
+                continue
+            folder_path = self.__light_folder_path(folder_name, moonray_class)
+            if not group.findFolder(folder_path):
                 folder = hou.FolderParmTemplate('folder', folder_name, folder_type=ft)
-                folder.setConditional(hou.parmCondType.HideWhen, folder_hidewhen_dict.get(folder_name))
+                hide_when = folder_hidewhen_dict.get(folder_name)
+                folder.setConditional(hou.parmCondType.HideWhen, hide_when)
                 group.append(folder)
-                group.hideFolder(folder_name, True)
+                folder_path = folder_name
+                group.hideFolder(folder_path, True)
 
         usd_attr_list = USD_ATTRIBUTE_MAP.get(moonray_class.moonray_name)
         for parm in moonray_class.parms:
@@ -2025,6 +2103,13 @@ class LopDialogScriptBuilder(object):
             pt = group.find(pt_name)
             if not pt:
                 hide_when = parm_hidewhen_dict.get(attr_name)
+                if (moonray_class.moonray_name == 'SpotLight' and
+                        parm.moonray_name in (
+                            'lens_radius', 'aspect_ratio',
+                            'focal_plane_distance', 'outer_cone_angle',
+                            'inner_cone_angle', 'angle_falloff_type',
+                            'black_level')):
+                    hide_when = self.__all_light_hidewhen()
                 control_pt = self.__create_control_parm(attr_name, attr_prefix, hide_when, parm.moonray_type)
                 if moonray_class.moonray_type == 'Camera':
                     pt = parm.houdini_parm_template(
@@ -2061,11 +2146,25 @@ class LopDialogScriptBuilder(object):
                 pt.setDisableWhen(disable_when)
                 if usdvaluetype:
                     pt.setTags({'usdvaluetype': usdvaluetype})
-                folder_name = moonray_class.folder_name_for_parameter(parm)
-                if folder_name and group.findFolder(folder_name):
-                    group.appendToFolder(folder_name, control_pt)
-                    group.appendToFolder(folder_name, pt)
-                    group.hideFolder(folder_name, False)
+                folder_name = self.__light_folder(
+                    moonray_class.folder_name_for_parameter(parm), moonray_class
+                )
+                folder_path = self.__light_folder_path(folder_name, moonray_class)
+                if (moonray_class.moonray_name == 'SpotLight' and
+                        folder_name in ('SpotLight', 'Falloff')):
+                    heading_name = 'native_spotlight_{}_heading'.format(
+                        folder_name.lower()
+                    )
+                    if not group.find(heading_name):
+                        heading = hou.LabelParmTemplate(
+                            heading_name, folder_name
+                        )
+                        heading.setLabelParmType(hou.labelParmType.Heading)
+                        group.appendToFolder('Native SpotLight', heading)
+                if folder_name and group.findFolder(folder_path):
+                    group.appendToFolder(folder_path, control_pt)
+                    group.appendToFolder(folder_path, pt)
+                    group.hideFolder(folder_path, False)
                 else:
                     group.append(control_pt)
                     group.append(pt)
@@ -2268,8 +2367,67 @@ class LopDialogScriptBuilder(object):
         with open(dest_file, 'w') as file_pointer:
             file_pointer.write(script)
 
+    @staticmethod
+    def __native_spotlight_toggle():
+        toggle = hou.ToggleParmTemplate(
+            'xn__moonraynative_spotlight_rqa',
+            'Enable Native MoonRay SpotLight',
+            False,
+        )
+        toggle.setHelp(
+            "Forces this Solaris light to render as MoonRay's native "
+            "SpotLight. Use this when you specifically want MoonRay "
+            "projector-style controls such as inner/outer cone angles, "
+            "lens radius, focal plane distance, aspect ratio, angle "
+            "falloff, and black level. The standard Solaris Shaping tab "
+            "remains the renderer-neutral USD ShapingAPI path."
+        )
+        toggle.setScriptCallback(
+            "node=kwargs['node']; enabled=bool(kwargs['parm'].eval()); "
+            "control=node.parm('xn__moonrayclass_control_o8a'); "
+            "klass=node.parm('xn__moonrayclass_nva'); "
+            "control.set('set' if enabled else 'none'); "
+            "klass.set('SpotLight') if enabled else None"
+        )
+        toggle.setScriptCallbackLanguage(hou.scriptLanguage.Python)
+        return toggle
+
+    @staticmethod
+    def __light_folder(folder_name, moonray_class):
+        if moonray_class.moonray_name == 'SpotLight' and folder_name == 'Cone':
+            return 'SpotLight'
+        return folder_name
+
+    @staticmethod
+    def __light_folder_path(folder_name, moonray_class):
+        if (moonray_class.moonray_name == 'SpotLight' and
+                folder_name in ('SpotLight', 'Falloff')):
+            return 'Native SpotLight'
+        return folder_name
+
+    @staticmethod
+    def __all_light_hidewhen():
+        lights = ('CylinderLight', 'DiskLight', 'DistantLight', 'DomeLight',
+                  'GeometryLight', 'PortalLight', 'RectLight', 'SphereLight')
+        return '{{ {} createprims == on }}'.format(
+            ' '.join('primtype != UsdLux' + light for light in lights)
+        )
+
+    def __native_spotlight_folder(self):
+        native = hou.FolderParmTemplate(
+            'native_spotlight', 'Native SpotLight',
+            folder_type=hou.folderType.Tabs,
+        )
+        native.setConditional(
+            hou.parmCondType.HideWhen, self.__all_light_hidewhen()
+        )
+        native.addParmTemplate(self.__native_spotlight_toggle())
+        return native
+
     def build_moonray_class(self, prefix, moonray_class):
         group = hou.ParmTemplateGroup()
+        if moonray_class.moonray_name == 'SpotLight':
+            group.append(self.__native_spotlight_folder())
         self.__build_parms_for_class(
             group,
             moonray_class,
@@ -2384,6 +2542,7 @@ class LopDialogScriptBuilder(object):
             if moonray_class.moonray_type == 'Light':
                 moonray_class_list.append(moonray_class)
         self.__add_light_type_parm(group)
+        group.append(self.__native_spotlight_folder())
         self.__build_parms_for_class_list(
             moonray_class_list,
             'moonray:',
