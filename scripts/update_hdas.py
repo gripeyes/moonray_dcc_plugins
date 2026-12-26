@@ -2039,8 +2039,9 @@ class LopDialogScriptBuilder(object):
         hide_when = ''
         prefix = 'moonray:'
         moonray_type = 'String'
+        # Without an authored class, hdMoonray picks the one that matches the USD light
         control_pt = self.__create_control_parm(parm_name, prefix, hide_when, moonray_type,
-                                                default_value='set', is_hidden=True)
+                                                default_value='none', is_hidden=True)
         control_pt_name = control_pt.name()
         pt = hou.StringParmTemplate('moonray:' + parm_name, parm_name, 1, is_hidden=True)
         extra_disable_when = '{{ {} == block }} {{ {} == none }}'.format(control_pt_name, control_pt_name)
@@ -2052,13 +2053,15 @@ class LopDialogScriptBuilder(object):
             label = parm.menuLabels()[value]
             if label == "Geometry":
                 label = "Mesh"
+            elif label == "Point":
+                label = "Sphere"
             elif label == "Rectangle":
                 label = "Rect"
             return label + "Light"
         else:
             parm = hou.parm("primtype")
             value = parm.eval()
-            if value == "UsdLuxDomeLight":
+            if value in ("UsdLuxDomeLight", "UsdLuxDomeLight_1"):
                 return "EnvLight"
         """
         pt.setDefaultExpression([expression])
@@ -2317,6 +2320,9 @@ class LopDialogScriptBuilder(object):
 
     def __get_hide_when_string(self, class_name, is_usd_type):
         if is_usd_type:
+            if class_name == 'EnvLight':
+                # Houdini's dome light creates the newer DomeLight_1 schema
+                return '{ primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 }'
             return '{{ primtype != UsdLux{} }}'.format(self.__get_usdclass_name(class_name))
         return '{{ primtype != {} }}'.format(class_name)
 
@@ -2387,6 +2393,7 @@ class LopDialogScriptBuilder(object):
             "control=node.parm('xn__moonrayclass_control_o8a'); "
             "klass=node.parm('xn__moonrayclass_nva'); "
             "control.set('set' if enabled else 'none'); "
+            "klass.deleteAllKeyframes(); "
             "klass.set('SpotLight') if enabled else None"
         )
         toggle.setScriptCallbackLanguage(hou.scriptLanguage.Python)
@@ -2407,8 +2414,11 @@ class LopDialogScriptBuilder(object):
 
     @staticmethod
     def __all_light_hidewhen():
+        # This rule is on the first tab. If it hides a light, Houdini does not write
+        # the settings on any of the tabs, even those that are visible.
         lights = ('CylinderLight', 'DiskLight', 'DistantLight', 'DomeLight',
-                  'GeometryLight', 'PortalLight', 'RectLight', 'SphereLight')
+                  'DomeLight_1', 'GeometryLight', 'PortalLight', 'RectLight',
+                  'SphereLight')
         return '{{ {} createprims == on }}'.format(
             ' '.join('primtype != UsdLux' + light for light in lights)
         )
