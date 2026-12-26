@@ -1299,6 +1299,9 @@
                 "box"                   "Box"
                 "cubic b-spline"        "Cubic B-Spline"
                 "quadratic b-spline"    "Quadratic B-Spline"
+                "triangle"              "Triangle"
+                "gaussian"              "Gaussian"
+                "blackman-harris"       "Blackman-Harris"
             }
             parmtag { "usdvaluetype" "token" }
         }
