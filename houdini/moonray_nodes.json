@@ -5345,7 +5345,7 @@
                 "moonray_name": "apply_scene_scale",
                 "moonray_type": "Bool",
                 "default_value": [
-                    true
+                    false
                 ],
                 "houdini_name": "apply_scene_scale",
                 "houdini_label": "Apply Scene Scale",
@@ -6621,7 +6621,7 @@
                 "moonray_name": "apply_scene_scale",
                 "moonray_type": "Bool",
                 "default_value": [
-                    true
+                    false
                 ],
                 "houdini_name": "apply_scene_scale",
                 "houdini_label": "Apply Scene Scale",
@@ -28849,7 +28849,7 @@
                 "moonray_name": "apply_scene_scale",
                 "moonray_type": "Bool",
                 "default_value": [
-                    true
+                    false
                 ],
                 "houdini_name": "apply_scene_scale",
                 "houdini_label": "Apply Scene Scale",
@@ -32686,7 +32686,7 @@
                 "moonray_name": "apply_scene_scale",
                 "moonray_type": "Bool",
                 "default_value": [
-                    true
+                    false
                 ],
                 "houdini_name": "apply_scene_scale",
                 "houdini_label": "Apply Scene Scale",
@@ -43446,7 +43446,7 @@
                 "moonray_name": "apply_scene_scale",
                 "moonray_type": "Bool",
                 "default_value": [
-                    true
+                    false
                 ],
                 "houdini_name": "apply_scene_scale",
                 "houdini_label": "Apply Scene Scale",
@@ -48180,7 +48180,7 @@
                 "moonray_name": "apply_scene_scale",
                 "moonray_type": "Bool",
                 "default_value": [
-                    true
+                    false
                 ],
                 "houdini_name": "apply_scene_scale",
                 "houdini_label": "Apply Scene Scale",
@@ -49019,7 +49019,7 @@
                 "moonray_name": "apply_scene_scale",
                 "moonray_type": "Bool",
                 "default_value": [
-                    true
+                    false
                 ],
                 "houdini_name": "apply_scene_scale",
                 "houdini_label": "Apply Scene Scale",
