@@ -369,7 +369,7 @@
             name    "xn__moonrayapply_scene_scale_6fb"
             label   "Apply Scene Scale"
             type    toggle
-            default { "1" }
+            default { "0" }
             help    "Whether to apply scene scale variable when normalized."
             disablewhen "{ xn__moonrayapply_scene_scale_control_7sb == block } { xn__moonrayapply_scene_scale_control_7sb == none }"
             parmtag { "usdvaluetype" "bool" }
