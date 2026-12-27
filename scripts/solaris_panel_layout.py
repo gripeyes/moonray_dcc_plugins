@@ -22,7 +22,7 @@ _SUBSURFACE_COPY = {
     'walk_exit_ior': ('Walk Exit IOR', 'Relative index of refraction at the exit boundary.'),
     'walk_exit_roughness': ('Walk Exit Roughness (0–1)', 'Roughness at the exit boundary.'),
     'walk_interior_color': ('Walk Interior Color', 'Map position-dependent pigment such as veins.'),
-    'walk_interior_density': ('Walk Interior Density (0–1)', 'Relative density. At 0.5 light travels twice as far between collisions.'),
+    'walk_interior_density': ('Walk Interior Density', 'Multiplies map density. The result is limited to 0–1, where 1 is the reference density.'),
     'film_target': ('Thin Film Interface', 'Select one optical interface for thin-film colour.'),
 }
 _SUBSURFACE_PARAMETERS = {
