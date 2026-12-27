@@ -851,6 +851,34 @@
             parmtag { "usdvaluetype" "float" }
         }
         parm {
+            name    "xn__moonrayfocus_tint_control_thb"
+            label   "moonray:focus_tint"
+            type    string
+            default { "none" }
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight createprims == on }"
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonrayfocus_tint_s3a"
+            label   "Focus Tint"
+            type    color
+            size    3
+            default { "0" "0" "0" }
+            help    "Off-axis multiplier with Use Shaping. Black keeps the focus falloff. White cancels focus."
+            disablewhen "{ xn__moonrayfocus_tint_control_thb == block } { xn__moonrayfocus_tint_control_thb == none }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight createprims == on }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "color3f" }
+        }
+        parm {
             name    "xn__moonraycone_softness_control_pmb"
             label   "moonray:cone_softness"
             type    string
