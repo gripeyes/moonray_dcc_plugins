@@ -526,33 +526,6 @@
             parmtag { "usdvaluetype" "bool" }
         }
         parm {
-            name    "xn__moonraysource_color_space_control_uub"
-            label   "moonray:source_color_space"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysource_color_space_thb"
-            label   "Source Color Space"
-            type    string
-            default { "auto" }
-            help    "Set an OCIO input color space for the light texture. Auto uses the legacy texture behavior. Use scene_linear for a texture in the render color space or raw to bypass conversion."
-            disablewhen "{ xn__moonraysource_color_space_control_uub == block } { xn__moonraysource_color_space_control_uub == none }"
-            menureplace {
-                [ "import moonray_ocio" ]
-                [ "return moonray_ocio.source_color_space_menu()" ]
-                language python
-            }
-            parmtag { "usdvaluetype" "string" }
-        }
-        parm {
             name    "xn__moonraytexture_filter_control_cob"
             label   "moonray:texture_filter"
             type    string
@@ -827,11 +800,11 @@
             parmtag { "usdvaluetype" "token" }
         }
         parm {
-            name    "xn__moonrayuse_shaping_control_gjb"
-            label   "moonray:use_shaping"
+            name    "xn__inputsmoonrayuse_ies_control_ombh"
+            label   "inputs:moonray:use_ies"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -841,21 +814,45 @@
             parmtag { "sidefx::look" "icon" }
         }
         parm {
-            name    "xn__moonrayuse_shaping_f5a"
-            label   "Use Shaping"
+            name    "xn__inputsmoonrayuse_ies_n8ah"
+            label   "Use Ies"
             type    toggle
             default { "0" }
-            help    "Use circular cone and emission focus instead of the square spread filter. Spread sets the half angle from 0 to 90 degrees."
-            disablewhen "{ xn__moonrayuse_shaping_control_gjb == block } { xn__moonrayuse_shaping_control_gjb == none }"
-            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight createprims == on }"
+            help    "Apply a directional photometric profile."
+            disablewhen "{ xn__inputsmoonrayuse_ies_control_ombh == block } { xn__inputsmoonrayuse_ies_control_ombh == none }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
             parmtag { "usdvaluetype" "bool" }
         }
         parm {
-            name    "xn__moonrayemission_focus_control_cob"
-            label   "moonray:emission_focus"
+            name    "xn__inputsmoonrayies_file_control_bobh"
+            label   "inputs:moonray:ies_file"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmoonrayies_file_99ah"
+            label   "Ies File"
+            type    file
+            default { "" }
+            help    "LM-63 photometry file."
+            disablewhen "{ xn__inputsmoonrayies_file_control_bobh == block } { xn__inputsmoonrayies_file_control_bobh == none }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            parmtag { "usdvaluetype" "asset" }
+        }
+        parm {
+            name    "xn__inputsmoonrayies_angle_scale_control_pzbh"
+            label   "inputs:moonray:ies_angle_scale"
+            type    string
+            default { "none" }
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -867,22 +864,70 @@
             parmtag { "sidefx::look" "icon" }
         }
         parm {
-            name    "xn__moonrayemission_focus_bbb"
-            label   "Emission Focus"
+            name    "xn__inputsmoonrayies_angle_scale_ombh"
+            label   "Ies Angle Scale"
             type    float
             default { "0" }
-            help    "Higher values focus the light along its normal. Zero keeps a broad beam."
-            disablewhen "{ xn__moonrayemission_focus_control_cob == block } { xn__moonrayemission_focus_control_cob == none }"
-            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight createprims == on }"
+            help    "Scale polar angles from the forward or reverse pole. Zero preserves the file."
+            disablewhen "{ xn__inputsmoonrayies_angle_scale_control_pzbh == block } { xn__inputsmoonrayies_angle_scale_control_pzbh == none }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
             range   { 0 10 }
             parmtag { "usdvaluetype" "float" }
         }
         parm {
-            name    "xn__moonrayfocus_tint_control_thb"
-            label   "moonray:focus_tint"
+            name    "xn__inputsmoonrayies_normalize_control_gwbh"
+            label   "inputs:moonray:ies_normalize"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmoonrayies_normalize_fjbh"
+            label   "Ies Normalize"
+            type    toggle
+            default { "0" }
+            help    "Normalize integrated directional intensity."
+            disablewhen "{ xn__inputsmoonrayies_normalize_control_gwbh == block } { xn__inputsmoonrayies_normalize_control_gwbh == none }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__inputsmoonrayuse_shaping_control_6sbh"
+            label   "inputs:moonray:use_shaping"
+            type    string
+            default { "none" }
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmoonrayuse_shaping_5fbh"
+            label   "Use Shaping"
+            type    toggle
+            default { "0" }
+            help    "Use circular cone and emission focus instead of the square spread filter. Spread sets the half angle from 0 to 90 degrees."
+            disablewhen "{ xn__inputsmoonrayuse_shaping_control_6sbh == block } { xn__inputsmoonrayuse_shaping_control_6sbh == none }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__inputsmoonrayemission_focus_control_2xbh"
+            label   "inputs:moonray:emission_focus"
+            type    string
+            default { "none" }
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -894,23 +939,50 @@
             parmtag { "sidefx::look" "icon" }
         }
         parm {
-            name    "xn__moonrayfocus_tint_s3a"
+            name    "xn__inputsmoonrayemission_focus_1kbh"
+            label   "Emission Focus"
+            type    float
+            default { "0" }
+            help    "Higher values focus the light along its normal. Zero keeps a broad beam."
+            disablewhen "{ xn__inputsmoonrayemission_focus_control_2xbh == block } { xn__inputsmoonrayemission_focus_control_2xbh == none }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__inputsmoonrayfocus_tint_control_krbh"
+            label   "inputs:moonray:focus_tint"
+            type    string
+            default { "none" }
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmoonrayfocus_tint_jebh"
             label   "Focus Tint"
             type    color
             size    3
             default { "0" "0" "0" }
             help    "Off-axis multiplier with Use Shaping. Black keeps the focus falloff. White cancels focus."
-            disablewhen "{ xn__moonrayfocus_tint_control_thb == block } { xn__moonrayfocus_tint_control_thb == none }"
-            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight createprims == on }"
+            disablewhen "{ xn__inputsmoonrayfocus_tint_control_krbh == block } { xn__inputsmoonrayfocus_tint_control_krbh == none }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
             range   { 0 10 }
             parmtag { "usdvaluetype" "color3f" }
         }
         parm {
-            name    "xn__moonraycone_softness_control_pmb"
-            label   "moonray:cone_softness"
+            name    "xn__inputsmoonraycone_softness_control_gwbh"
+            label   "inputs:moonray:cone_softness"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -922,13 +994,13 @@
             parmtag { "sidefx::look" "icon" }
         }
         parm {
-            name    "xn__moonraycone_softness_o8a"
+            name    "xn__inputsmoonraycone_softness_fjbh"
             label   "Cone Softness"
             type    float
             default { "0" }
             help    "Fraction of the cone softened at its edge, from zero to one."
-            disablewhen "{ xn__moonraycone_softness_control_pmb == block } { xn__moonraycone_softness_control_pmb == none }"
-            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight createprims == on }"
+            disablewhen "{ xn__inputsmoonraycone_softness_control_gwbh == block } { xn__inputsmoonraycone_softness_control_gwbh == none }"
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
             range   { 0 1 }
             parmtag { "usdvaluetype" "float" }
         }
@@ -1121,6 +1193,57 @@
             hidewhen "{ primtype != UsdLuxPortalLight primtype != UsdLuxRectLight createprims == on }"
             range   { 0 10 }
             parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__inputsmoonraycone_angle_control_krbh"
+            label   "inputs:moonray:cone_angle"
+            type    string
+            default { "none" }
+            hidewhen "{ primtype != UsdLuxSphereLight createprims == on }"
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmoonraycone_angle_jebh"
+            label   "Cone Angle"
+            type    float
+            default { "90" }
+            help    "Off-axis cutoff in degrees from 0 to 180."
+            disablewhen "{ xn__inputsmoonraycone_angle_control_krbh == block } { xn__inputsmoonraycone_angle_control_krbh == none }"
+            hidewhen "{ primtype != UsdLuxSphereLight createprims == on }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__inputsmoonrayphysical_temperature_control_u7bh"
+            label   "inputs:moonray:physical_temperature"
+            type    string
+            default { "none" }
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmoonrayphysical_temperature_tubh"
+            label   "Physical Color Temperature"
+            type    toggle
+            default { "0" }
+            help    "Use a blackbody tint when Enable Color Temperature is on."
+            disablewhen "{ xn__inputsmoonrayphysical_temperature_control_u7bh == block } { xn__inputsmoonrayphysical_temperature_control_u7bh == none }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+            parmtag { "usdvaluetype" "bool" }
         }
     }
 

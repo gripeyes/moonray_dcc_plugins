@@ -533,6 +533,97 @@
             parmtag { "usdvaluetype" "string" }
         }
         parm {
+            name    "xn__inputsmoonrayuse_ies_control_ombh"
+            label   "inputs:moonray:use_ies"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmoonrayuse_ies_n8ah"
+            label   "Use Ies"
+            type    toggle
+            default { "0" }
+            help    "Apply a directional photometric profile."
+            disablewhen "{ xn__inputsmoonrayuse_ies_control_ombh == block } { xn__inputsmoonrayuse_ies_control_ombh == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__inputsmoonrayies_file_control_bobh"
+            label   "inputs:moonray:ies_file"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmoonrayies_file_99ah"
+            label   "Ies File"
+            type    file
+            default { "" }
+            help    "LM-63 photometry file."
+            disablewhen "{ xn__inputsmoonrayies_file_control_bobh == block } { xn__inputsmoonrayies_file_control_bobh == none }"
+            parmtag { "usdvaluetype" "asset" }
+        }
+        parm {
+            name    "xn__inputsmoonrayies_angle_scale_control_pzbh"
+            label   "inputs:moonray:ies_angle_scale"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmoonrayies_angle_scale_ombh"
+            label   "Ies Angle Scale"
+            type    float
+            default { "0" }
+            help    "Scale polar angles from the forward or reverse pole. Zero preserves the file."
+            disablewhen "{ xn__inputsmoonrayies_angle_scale_control_pzbh == block } { xn__inputsmoonrayies_angle_scale_control_pzbh == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__inputsmoonrayies_normalize_control_gwbh"
+            label   "inputs:moonray:ies_normalize"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmoonrayies_normalize_fjbh"
+            label   "Ies Normalize"
+            type    toggle
+            default { "0" }
+            help    "Normalize integrated directional intensity."
+            disablewhen "{ xn__inputsmoonrayies_normalize_control_gwbh == block } { xn__inputsmoonrayies_normalize_control_gwbh == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
             name    "xn__moonraynormalized_control_thb"
             label   "moonray:normalized"
             type    string
