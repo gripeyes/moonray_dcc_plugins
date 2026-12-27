@@ -895,14 +895,24 @@
         }
         parm {
             name    "xn__moonrayspread_9wa"
-            label   "Spread"
+            label   "Spread (0–1)"
             type    float
             default { "1" }
-            help    "The directionality of light emission. 1 is completely diffuse hemisphere. 0 is parallel to normal of light."
+            help    "Half-angle from 0 to 90 degrees. Narrow beams emit less total light. Normalize compensates for light size. Use Shaping switches from a square filter to a circular cone on rectangles and disks. A native Spread value overrides the USD cone angle."
             disablewhen "{ xn__moonrayspread_control_bbb == block } { xn__moonrayspread_control_bbb == none }"
             hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight createprims == on }"
             range   { 0 1 }
             parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "moonray_drag_spread"
+            label   "Drag Spread in Viewport"
+            type    button
+            default { "0" }
+            help    "Drag the gold dot on a single area light. The outline shows the outer limit of emission. Press Esc to exit."
+            hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight createprims == on }"
+            parmtag { "script_callback" "import moonray_spread; moonray_spread.activate(kwargs['node'])" }
+            parmtag { "script_callback_language" "python" }
         }
         parm {
             name    "xn__moonrayangular_extent_control_cob"

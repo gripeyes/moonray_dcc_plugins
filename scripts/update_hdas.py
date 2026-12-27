@@ -2561,6 +2561,23 @@ class LopDialogScriptBuilder(object):
             True,
             True,
         )
+        spread = group.find(hou.text.encodeParm('moonray:spread'))
+        if spread:
+            spread.setLabel('Spread (0–1)')
+            spread.setHelp(
+                'Half-angle from 0 to 90 degrees. Narrow beams emit less total light. '
+                'Normalize compensates for light size. Use Shaping switches from a '
+                'square filter to a circular cone on rectangles and disks. '
+                'A native Spread value overrides the USD cone angle.'
+            )
+            group.replace(spread.name(), spread)
+            button = hou.ButtonParmTemplate('moonray_drag_spread', 'Drag Spread in Viewport')
+            button.setHelp('Drag the gold dot on a single area light. The outline shows '
+                           'the outer limit of emission. Press Esc to exit.')
+            button.setConditional(hou.parmCondType.HideWhen, spread.conditionals()[hou.parmCondType.HideWhen])
+            button.setScriptCallback("import moonray_spread; moonray_spread.activate(kwargs['node'])")
+            button.setScriptCallbackLanguage(hou.scriptLanguage.Python)
+            group.insertAfter(spread.name(), button)
         self.__save_ds_file(group, 'HdMoonrayRendererPlugin_Light.ds')
 
     def build_moonray_global(self):
