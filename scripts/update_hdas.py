@@ -147,6 +147,10 @@ IGNORE_CODE_MISMATCHES = (
 
 VAR_SKIP_MOONRAY_BUGS = 'DWA_SKIP_MOONRAY_BUILD_BUGS'
 VAR_CLASSES_JSON = 'MOONRAY_CLASSES_JSON'
+FIXTURE_LIGHT_INPUTS = {
+    'use_shaping', 'emission_focus', 'focus_tint', 'cone_softness', 'cone_angle',
+    'use_ies', 'ies_file', 'ies_angle_scale', 'ies_normalize',
+}
 
 VOP_TYPES = (
     MR_TYPE_DISPLACEMENT,
@@ -2095,6 +2099,10 @@ class LopDialogScriptBuilder(object):
                 continue
             attr_name = parm.moonray_name
             attr_prefix = prefix
+            if (prefix == 'moonray:' and moonray_class.moonray_type == 'Light' and
+                    attr_name in FIXTURE_LIGHT_INPUTS):
+                # UsdImaging invalidates the light's parameter data when inputs change.
+                attr_prefix = 'inputs:moonray:'
             skip_multiparm = usdvaluetype in ['string[]']
             if usd_attr_list and attr_name in usd_attr_list and attr_name not in ['inner_cone_angle']:
                 if skip_usd_attr:
@@ -2434,6 +2442,23 @@ class LopDialogScriptBuilder(object):
         native.addParmTemplate(self.__native_spotlight_toggle())
         return native
 
+    def __add_physical_temperature_parm(self, group):
+        name = 'physical_temperature'
+        prefix = 'inputs:moonray:'
+        hide_when = self.__all_light_hidewhen()
+        control = self.__create_control_parm(name, prefix, hide_when, BOOL)
+        toggle = hou.ToggleParmTemplate(
+            prefix + name,
+            'Physical Color Temperature',
+            default_value=False,
+            help='Use a blackbody tint when Enable Color Temperature is on.',
+        )
+        toggle.setTags({'usdvaluetype': 'bool'})
+        toggle.setConditional(hou.parmCondType.HideWhen, hide_when)
+        toggle.setDisableWhen('{{ {0} == block }} {{ {0} == none }}'.format(control.name()))
+        group.appendToFolder('Properties', control)
+        group.appendToFolder('Properties', toggle)
+
     def build_moonray_class(self, prefix, moonray_class):
         group = hou.ParmTemplateGroup()
         if moonray_class.moonray_name == 'SpotLight':
@@ -2561,6 +2586,7 @@ class LopDialogScriptBuilder(object):
             True,
             True,
         )
+        self.__add_physical_temperature_parm(group)
         spread = group.find(hou.text.encodeParm('moonray:spread'))
         if spread:
             spread.setLabel('Spread (0–1)')
