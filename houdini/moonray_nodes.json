@@ -3822,6 +3822,17 @@
                 ],
                 "help": "bound padding defines how much to extend the bounding box of the object. Keep this value as low as possible unless the geometry skips tessellation because control cage bounding box is out of camera frustum but the displacement stretch out of the original object bounding box (pre-displacement). Setting the bound padding too large will consume more memory and tessellation time."
             },
+            "autobump": {
+                "moonray_name": "autobump",
+                "moonray_type": "Bool",
+                "default_value": [
+                    false
+                ],
+                "houdini_name": "autobump",
+                "houdini_label": "Autobump",
+                "order": 1,
+                "help": "Shade the displacement detail that is finer than the mesh as bump. Costs three displacement evaluations per shaded point and 24 more bytes per vertex."
+            },
             "operation": {
                 "moonray_name": "operation",
                 "moonray_type": "Int",
@@ -3830,7 +3841,7 @@
                 ],
                 "houdini_name": "operation",
                 "houdini_label": "Operation",
-                "order": 1,
+                "order": 2,
                 "help": "The method used for combining the displacements",
                 "menu": [
                     "add",
@@ -3849,7 +3860,7 @@
                 "default_value": [],
                 "houdini_name": "input_1",
                 "houdini_label": "Input 1",
-                "order": 2,
+                "order": 3,
                 "interface": "Displacement",
                 "aliases": [
                     "input 1"
@@ -3865,7 +3876,7 @@
                 ],
                 "houdini_name": "scale_1",
                 "houdini_label": "Scale 1",
-                "order": 3,
+                "order": 4,
                 "aliases": [
                     "scale 1"
                 ],
@@ -3878,7 +3889,7 @@
                 "default_value": [],
                 "houdini_name": "input_2",
                 "houdini_label": "Input 2",
-                "order": 4,
+                "order": 5,
                 "interface": "Displacement",
                 "aliases": [
                     "input 2"
@@ -3894,7 +3905,7 @@
                 ],
                 "houdini_name": "scale_2",
                 "houdini_label": "Scale 2",
-                "order": 5,
+                "order": 6,
                 "aliases": [
                     "scale 2"
                 ],
@@ -30959,6 +30970,17 @@
                 ],
                 "help": "bound padding defines how much to extend the bounding box of the object. Keep this value as low as possible unless the geometry skips tessellation because control cage bounding box is out of camera frustum but the displacement stretch out of the original object bounding box (pre-displacement). Setting the bound padding too large will consume more memory and tessellation time."
             },
+            "autobump": {
+                "moonray_name": "autobump",
+                "moonray_type": "Bool",
+                "default_value": [
+                    false
+                ],
+                "houdini_name": "autobump",
+                "houdini_label": "Autobump",
+                "order": 1,
+                "help": "Shade the displacement detail that is finer than the mesh as bump. Costs three displacement evaluations per shaded point and 24 more bytes per vertex."
+            },
             "height": {
                 "moonray_name": "height",
                 "moonray_type": "Float",
@@ -30967,7 +30989,7 @@
                 ],
                 "houdini_name": "height",
                 "houdini_label": "Height",
-                "order": 1,
+                "order": 2,
                 "interface": "Map",
                 "bindable": true,
                 "help": "This parameter is used as the initial displacement before the zero_value and height_multiplier are applied."
@@ -30980,7 +31002,7 @@
                 ],
                 "houdini_name": "zero_value",
                 "houdini_label": "Zero Value",
-                "order": 2,
+                "order": 3,
                 "aliases": [
                     "zero value"
                 ],
@@ -30994,7 +31016,7 @@
                 ],
                 "houdini_name": "height_multiplier",
                 "houdini_label": "Height Multiplier",
-                "order": 3,
+                "order": 4,
                 "bindable": true,
                 "help": "Multiply the computed (post zero-value) height with this factor."
             }
@@ -50423,6 +50445,17 @@
                 ],
                 "help": "bound padding defines how much to extend the bounding box of the object. Keep this value as low as possible unless the geometry skips tessellation because control cage bounding box is out of camera frustum but the displacement stretch out of the original object bounding box (pre-displacement). Setting the bound padding too large will consume more memory and tessellation time."
             },
+            "autobump": {
+                "moonray_name": "autobump",
+                "moonray_type": "Bool",
+                "default_value": [
+                    false
+                ],
+                "houdini_name": "autobump",
+                "houdini_label": "Autobump",
+                "order": 1,
+                "help": "Shade the displacement detail that is finer than the mesh as bump. Costs three displacement evaluations per shaded point and 24 more bytes per vertex."
+            },
             "choice": {
                 "moonray_name": "choice",
                 "moonray_type": "Float",
@@ -50431,7 +50464,7 @@
                 ],
                 "houdini_name": "choice",
                 "houdini_label": "Choice",
-                "order": 1,
+                "order": 2,
                 "bindable": true,
                 "help": "Which of the 64 inputs (0 to 63) to use, values greater than 63 get cycled back to be in the [0,63] range"
             },
@@ -50441,7 +50474,7 @@
                 "default_value": [],
                 "houdini_name": "displacement0",
                 "houdini_label": "Displacement0",
-                "order": 2,
+                "order": 3,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50452,7 +50485,7 @@
                 "default_value": [],
                 "houdini_name": "displacement1",
                 "houdini_label": "Displacement1",
-                "order": 3,
+                "order": 4,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50463,7 +50496,7 @@
                 "default_value": [],
                 "houdini_name": "displacement2",
                 "houdini_label": "Displacement2",
-                "order": 4,
+                "order": 5,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50474,7 +50507,7 @@
                 "default_value": [],
                 "houdini_name": "displacement3",
                 "houdini_label": "Displacement3",
-                "order": 5,
+                "order": 6,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50485,7 +50518,7 @@
                 "default_value": [],
                 "houdini_name": "displacement4",
                 "houdini_label": "Displacement4",
-                "order": 6,
+                "order": 7,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50496,7 +50529,7 @@
                 "default_value": [],
                 "houdini_name": "displacement5",
                 "houdini_label": "Displacement5",
-                "order": 7,
+                "order": 8,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50507,7 +50540,7 @@
                 "default_value": [],
                 "houdini_name": "displacement6",
                 "houdini_label": "Displacement6",
-                "order": 8,
+                "order": 9,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50518,7 +50551,7 @@
                 "default_value": [],
                 "houdini_name": "displacement7",
                 "houdini_label": "Displacement7",
-                "order": 9,
+                "order": 10,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50529,7 +50562,7 @@
                 "default_value": [],
                 "houdini_name": "displacement8",
                 "houdini_label": "Displacement8",
-                "order": 10,
+                "order": 11,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50540,7 +50573,7 @@
                 "default_value": [],
                 "houdini_name": "displacement9",
                 "houdini_label": "Displacement9",
-                "order": 11,
+                "order": 12,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50551,7 +50584,7 @@
                 "default_value": [],
                 "houdini_name": "displacement10",
                 "houdini_label": "Displacement10",
-                "order": 12,
+                "order": 13,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50562,7 +50595,7 @@
                 "default_value": [],
                 "houdini_name": "displacement11",
                 "houdini_label": "Displacement11",
-                "order": 13,
+                "order": 14,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50573,7 +50606,7 @@
                 "default_value": [],
                 "houdini_name": "displacement12",
                 "houdini_label": "Displacement12",
-                "order": 14,
+                "order": 15,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50584,7 +50617,7 @@
                 "default_value": [],
                 "houdini_name": "displacement13",
                 "houdini_label": "Displacement13",
-                "order": 15,
+                "order": 16,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50595,7 +50628,7 @@
                 "default_value": [],
                 "houdini_name": "displacement14",
                 "houdini_label": "Displacement14",
-                "order": 16,
+                "order": 17,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50606,7 +50639,7 @@
                 "default_value": [],
                 "houdini_name": "displacement15",
                 "houdini_label": "Displacement15",
-                "order": 17,
+                "order": 18,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50617,7 +50650,7 @@
                 "default_value": [],
                 "houdini_name": "displacement16",
                 "houdini_label": "Displacement16",
-                "order": 18,
+                "order": 19,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50628,7 +50661,7 @@
                 "default_value": [],
                 "houdini_name": "displacement17",
                 "houdini_label": "Displacement17",
-                "order": 19,
+                "order": 20,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50639,7 +50672,7 @@
                 "default_value": [],
                 "houdini_name": "displacement18",
                 "houdini_label": "Displacement18",
-                "order": 20,
+                "order": 21,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50650,7 +50683,7 @@
                 "default_value": [],
                 "houdini_name": "displacement19",
                 "houdini_label": "Displacement19",
-                "order": 21,
+                "order": 22,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50661,7 +50694,7 @@
                 "default_value": [],
                 "houdini_name": "displacement20",
                 "houdini_label": "Displacement20",
-                "order": 22,
+                "order": 23,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50672,7 +50705,7 @@
                 "default_value": [],
                 "houdini_name": "displacement21",
                 "houdini_label": "Displacement21",
-                "order": 23,
+                "order": 24,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50683,7 +50716,7 @@
                 "default_value": [],
                 "houdini_name": "displacement22",
                 "houdini_label": "Displacement22",
-                "order": 24,
+                "order": 25,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50694,7 +50727,7 @@
                 "default_value": [],
                 "houdini_name": "displacement23",
                 "houdini_label": "Displacement23",
-                "order": 25,
+                "order": 26,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50705,7 +50738,7 @@
                 "default_value": [],
                 "houdini_name": "displacement24",
                 "houdini_label": "Displacement24",
-                "order": 26,
+                "order": 27,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50716,7 +50749,7 @@
                 "default_value": [],
                 "houdini_name": "displacement25",
                 "houdini_label": "Displacement25",
-                "order": 27,
+                "order": 28,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50727,7 +50760,7 @@
                 "default_value": [],
                 "houdini_name": "displacement26",
                 "houdini_label": "Displacement26",
-                "order": 28,
+                "order": 29,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50738,7 +50771,7 @@
                 "default_value": [],
                 "houdini_name": "displacement27",
                 "houdini_label": "Displacement27",
-                "order": 29,
+                "order": 30,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50749,7 +50782,7 @@
                 "default_value": [],
                 "houdini_name": "displacement28",
                 "houdini_label": "Displacement28",
-                "order": 30,
+                "order": 31,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50760,7 +50793,7 @@
                 "default_value": [],
                 "houdini_name": "displacement29",
                 "houdini_label": "Displacement29",
-                "order": 31,
+                "order": 32,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50771,7 +50804,7 @@
                 "default_value": [],
                 "houdini_name": "displacement30",
                 "houdini_label": "Displacement30",
-                "order": 32,
+                "order": 33,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50782,7 +50815,7 @@
                 "default_value": [],
                 "houdini_name": "displacement31",
                 "houdini_label": "Displacement31",
-                "order": 33,
+                "order": 34,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50793,7 +50826,7 @@
                 "default_value": [],
                 "houdini_name": "displacement32",
                 "houdini_label": "Displacement32",
-                "order": 34,
+                "order": 35,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50804,7 +50837,7 @@
                 "default_value": [],
                 "houdini_name": "displacement33",
                 "houdini_label": "Displacement33",
-                "order": 35,
+                "order": 36,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50815,7 +50848,7 @@
                 "default_value": [],
                 "houdini_name": "displacement34",
                 "houdini_label": "Displacement34",
-                "order": 36,
+                "order": 37,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50826,7 +50859,7 @@
                 "default_value": [],
                 "houdini_name": "displacement35",
                 "houdini_label": "Displacement35",
-                "order": 37,
+                "order": 38,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50837,7 +50870,7 @@
                 "default_value": [],
                 "houdini_name": "displacement36",
                 "houdini_label": "Displacement36",
-                "order": 38,
+                "order": 39,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50848,7 +50881,7 @@
                 "default_value": [],
                 "houdini_name": "displacement37",
                 "houdini_label": "Displacement37",
-                "order": 39,
+                "order": 40,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50859,7 +50892,7 @@
                 "default_value": [],
                 "houdini_name": "displacement38",
                 "houdini_label": "Displacement38",
-                "order": 40,
+                "order": 41,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50870,7 +50903,7 @@
                 "default_value": [],
                 "houdini_name": "displacement39",
                 "houdini_label": "Displacement39",
-                "order": 41,
+                "order": 42,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50881,7 +50914,7 @@
                 "default_value": [],
                 "houdini_name": "displacement40",
                 "houdini_label": "Displacement40",
-                "order": 42,
+                "order": 43,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50892,7 +50925,7 @@
                 "default_value": [],
                 "houdini_name": "displacement41",
                 "houdini_label": "Displacement41",
-                "order": 43,
+                "order": 44,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50903,7 +50936,7 @@
                 "default_value": [],
                 "houdini_name": "displacement42",
                 "houdini_label": "Displacement42",
-                "order": 44,
+                "order": 45,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50914,7 +50947,7 @@
                 "default_value": [],
                 "houdini_name": "displacement43",
                 "houdini_label": "Displacement43",
-                "order": 45,
+                "order": 46,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50925,7 +50958,7 @@
                 "default_value": [],
                 "houdini_name": "displacement44",
                 "houdini_label": "Displacement44",
-                "order": 46,
+                "order": 47,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50936,7 +50969,7 @@
                 "default_value": [],
                 "houdini_name": "displacement45",
                 "houdini_label": "Displacement45",
-                "order": 47,
+                "order": 48,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50947,7 +50980,7 @@
                 "default_value": [],
                 "houdini_name": "displacement46",
                 "houdini_label": "Displacement46",
-                "order": 48,
+                "order": 49,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50958,7 +50991,7 @@
                 "default_value": [],
                 "houdini_name": "displacement47",
                 "houdini_label": "Displacement47",
-                "order": 49,
+                "order": 50,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50969,7 +51002,7 @@
                 "default_value": [],
                 "houdini_name": "displacement48",
                 "houdini_label": "Displacement48",
-                "order": 50,
+                "order": 51,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50980,7 +51013,7 @@
                 "default_value": [],
                 "houdini_name": "displacement49",
                 "houdini_label": "Displacement49",
-                "order": 51,
+                "order": 52,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -50991,7 +51024,7 @@
                 "default_value": [],
                 "houdini_name": "displacement50",
                 "houdini_label": "Displacement50",
-                "order": 52,
+                "order": 53,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51002,7 +51035,7 @@
                 "default_value": [],
                 "houdini_name": "displacement51",
                 "houdini_label": "Displacement51",
-                "order": 53,
+                "order": 54,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51013,7 +51046,7 @@
                 "default_value": [],
                 "houdini_name": "displacement52",
                 "houdini_label": "Displacement52",
-                "order": 54,
+                "order": 55,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51024,7 +51057,7 @@
                 "default_value": [],
                 "houdini_name": "displacement53",
                 "houdini_label": "Displacement53",
-                "order": 55,
+                "order": 56,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51035,7 +51068,7 @@
                 "default_value": [],
                 "houdini_name": "displacement54",
                 "houdini_label": "Displacement54",
-                "order": 56,
+                "order": 57,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51046,7 +51079,7 @@
                 "default_value": [],
                 "houdini_name": "displacement55",
                 "houdini_label": "Displacement55",
-                "order": 57,
+                "order": 58,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51057,7 +51090,7 @@
                 "default_value": [],
                 "houdini_name": "displacement56",
                 "houdini_label": "Displacement56",
-                "order": 58,
+                "order": 59,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51068,7 +51101,7 @@
                 "default_value": [],
                 "houdini_name": "displacement57",
                 "houdini_label": "Displacement57",
-                "order": 59,
+                "order": 60,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51079,7 +51112,7 @@
                 "default_value": [],
                 "houdini_name": "displacement58",
                 "houdini_label": "Displacement58",
-                "order": 60,
+                "order": 61,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51090,7 +51123,7 @@
                 "default_value": [],
                 "houdini_name": "displacement59",
                 "houdini_label": "Displacement59",
-                "order": 61,
+                "order": 62,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51101,7 +51134,7 @@
                 "default_value": [],
                 "houdini_name": "displacement60",
                 "houdini_label": "Displacement60",
-                "order": 62,
+                "order": 63,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51112,7 +51145,7 @@
                 "default_value": [],
                 "houdini_name": "displacement61",
                 "houdini_label": "Displacement61",
-                "order": 63,
+                "order": 64,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51123,7 +51156,7 @@
                 "default_value": [],
                 "houdini_name": "displacement62",
                 "houdini_label": "Displacement62",
-                "order": 64,
+                "order": 65,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -51134,7 +51167,7 @@
                 "default_value": [],
                 "houdini_name": "displacement63",
                 "houdini_label": "Displacement63",
-                "order": 65,
+                "order": 66,
                 "interface": "Displacement",
                 "help": "A reference to a displacement scene object",
                 "fake_bind": true
@@ -56655,6 +56688,17 @@
                 ],
                 "help": "bound padding defines how much to extend the bounding box of the object. Keep this value as low as possible unless the geometry skips tessellation because control cage bounding box is out of camera frustum but the displacement stretch out of the original object bounding box (pre-displacement). Setting the bound padding too large will consume more memory and tessellation time."
             },
+            "autobump": {
+                "moonray_name": "autobump",
+                "moonray_type": "Bool",
+                "default_value": [
+                    false
+                ],
+                "houdini_name": "autobump",
+                "houdini_label": "Autobump",
+                "order": 1,
+                "help": "Shade the displacement detail that is finer than the mesh as bump. Costs three displacement evaluations per shaded point and 24 more bytes per vertex."
+            },
             "vector": {
                 "moonray_name": "vector",
                 "moonray_type": "Vec3f",
@@ -56665,7 +56709,7 @@
                 ],
                 "houdini_name": "vector",
                 "houdini_label": "Vector",
-                "order": 1,
+                "order": 2,
                 "interface": "Map",
                 "bindable": true,
                 "help": "The direction to apply the displacement.  Bind a map with tangent or object space vector values here."
@@ -56678,7 +56722,7 @@
                 ],
                 "houdini_name": "factor",
                 "houdini_label": "Factor",
-                "order": 2,
+                "order": 3,
                 "help": "A multiplier applied to the input vector"
             },
             "source_space": {
@@ -56689,7 +56733,7 @@
                 ],
                 "houdini_name": "source_space",
                 "houdini_label": "Source Space",
-                "order": 3,
+                "order": 4,
                 "aliases": [
                     "source space"
                 ],
@@ -56711,7 +56755,7 @@
                 ],
                 "houdini_name": "tangent_space_style",
                 "houdini_label": "Tangent Space Style",
-                "order": 4,
+                "order": 5,
                 "aliases": [
                     "tangent space style"
                 ],
