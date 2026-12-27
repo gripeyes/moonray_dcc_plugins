@@ -58,8 +58,10 @@ def read_light(node):
         raise ValueError('Choose a rectangle, disk or portal area light.')
     spread = native('spread', get('inputs:shaping:cone:angle', 90.) / 90.)
     matrix = UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(hou.frame())
-    transform = hou.Matrix4(tuple(v for row in matrix for v in row))
-    scale = transform.extractScales()
+    # Explicit indices avoid expensive out-of-bounds exceptions in the host iterators.
+    transform = hou.Matrix4(tuple(matrix[i, j] for i in range(4) for j in range(4)))
+    axes = transform.extractScales()
+    scale = (axes[0], axes[1], axes[2])
     if min(scale) <= 0 or max(scale) > 1.00001 * min(scale):
         raise ValueError('Use a positive uniform light scale to preview the beam.')
     side = native('sidedness', 'regular')
