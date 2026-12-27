@@ -149,3 +149,21 @@ def arrange_area_light_panel(group):
             groups.append(folder)
     properties.setParmTemplates([*groups, *other])
     group.replace(group.findIndicesForFolder('Properties'), properties)
+    put_light_properties_first(group)
+
+
+def put_light_properties_first(group):
+    properties_index = group.findIndicesForFolder('Properties')
+    spotlight_index = group.findIndicesForFolder('Native SpotLight')
+    if not properties_index or not spotlight_index or properties_index < spotlight_index:
+        return
+
+    properties = group.entryAtIndices(properties_index)
+    spotlight = group.entryAtIndices(spotlight_index)
+    # Houdini names a tab set after its first tab. Retain the names at both
+    # positions so saved nodes still use the same folder-set parameter.
+    properties_name = properties.name()
+    properties.setName(spotlight.name())
+    spotlight.setName(properties_name)
+    group.replace(spotlight_index, properties)
+    group.replace(properties_index, spotlight)
