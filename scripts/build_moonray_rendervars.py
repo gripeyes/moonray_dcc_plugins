@@ -95,6 +95,11 @@ def setup_preview(owner):
                         break
     return active
 
+def husk_metadata(prim, name, fmt):
+    prefix = 'driver:parameters:aov:husk:'
+    prim.CreateAttribute(prefix + 'name', Sdf.ValueTypeNames.String).Set(name)
+    prim.CreateAttribute(prefix + 'format', Sdf.ValueTypeNames.Token).Set(fmt)
+
 def builtin_metadata(lop, key, dtype):
     owner = lop.parent()
     prim = lop.editableStage().GetPrimAtPath(owner.evalParm('varsroot').rstrip('/') + '/' + key)
@@ -106,6 +111,7 @@ def builtin_metadata(lop, key, dtype):
                               ('multiSampled',Sdf.ValueTypeNames.Bool,False),
                               ('clearValue',Sdf.ValueTypeNames.Int,0)]:
         prim.CreateAttribute('driver:parameters:aov:' + name, typ).Set(value)
+    husk_metadata(prim, 'C' if key == 'beauty' else key, fmt)
 
 def custom_cook(lop):
     owner = lop.parent()
@@ -153,8 +159,9 @@ def custom_cook(lop):
         for key, value in attrs.items():
             prim.CreateAttribute('parameters:moonray:' + key, Sdf.ValueTypeNames.String).Set(value)
         prim.CreateAttribute('driver:parameters:aov:name', Sdf.ValueTypeNames.String).Set(name)
-        prim.CreateAttribute('driver:parameters:aov:format', Sdf.ValueTypeNames.Token).Set(
-            HALF_FORMAT[dtype] if owner.evalParm('custom_precision%d' % i) == 'half' else dtype)
+        fmt = HALF_FORMAT[dtype] if owner.evalParm('custom_precision%d' % i) == 'half' else dtype
+        prim.CreateAttribute('driver:parameters:aov:format', Sdf.ValueTypeNames.Token).Set(fmt)
+        husk_metadata(prim, name, fmt)
         prim.CreateAttribute('driver:parameters:aov:multiSampled', Sdf.ValueTypeNames.Bool).Set(False)
         prim.CreateAttribute('driver:parameters:aov:clearValue', Sdf.ValueTypeNames.Int).Set(0)
 '''
