@@ -1,6 +1,7 @@
 #include "$HFS/houdini/soho/parameters/CommonMacros.ds"
 {
     name	parameters
+    label	"parameters"
     parm {
         name    "xn__inputsbound_padding_control_1kb"
         label   "inputs:bound_padding"
@@ -25,6 +26,28 @@
         disablewhen "{ xn__inputsbound_padding_control_1kb == block } { xn__inputsbound_padding_control_1kb == none }"
         range   { 0 10 }
         parmtag { "usdvaluetype" "float" }
+    }
+    parm {
+        name    "xn__inputsautobump_control_wcb"
+        label   "inputs:autobump"
+        type    string
+        default { "none" }
+        menujoin {
+            "set"           "![BUTTONS_set_or_create]Set or Create"
+            "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+            "block"         "![BUTTONS_set_block]Block"
+            "none"          "![BUTTONS_set_nothing]Do Nothing"
+        }
+        parmtag { "sidefx::look" "icon" }
+    }
+    parm {
+        name    "xn__inputsautobump_vya"
+        label   "Autobump"
+        type    toggle
+        default { "0" }
+        help    "Shade the displacement detail that is finer than the mesh as bump. Costs three displacement evaluations per shaded point and 24 more bytes per vertex."
+        disablewhen "{ xn__inputsautobump_control_wcb == block } { xn__inputsautobump_control_wcb == none }"
+        parmtag { "usdvaluetype" "bool" }
     }
     parm {
         name    "xn__inputschoice_control_n8a"
