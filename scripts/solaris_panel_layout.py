@@ -1,0 +1,151 @@
+# Copyright 2026 DreamWorks Animation LLC and Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+"""Presentation for the Solaris material and area-light panels."""
+
+import re
+
+import hou
+
+
+_MATERIALS = {'DwaBaseMaterial', 'DwaFabricMaterial', 'DwaMetalMaterial'}
+_TABS = {
+    'Base': ('Diffuse',),
+    'Specular': ('Specular', 'Fabric', 'Threads', 'Metal Optics', 'Transmission'),
+    'Coat & Layers': ('Clearcoat', 'Physical Layers', 'Layer 1', 'Layer 2', 'Layer 3', 'Film', 'Iridescence'),
+    'Fuzz & Flakes': ('Fuzz', 'Glitter'),
+    'Normal': ('Normal', 'Anti-aliasing'),
+    'Emission': ('Emission',),
+    'Advanced': ('Common', 'Advanced'),
+}
+_INLINE = {'Diffuse', 'Specular', 'Physical Layers', 'Normal', 'Emission', 'Common', 'Advanced'}
+_ACRONYMS = re.compile(r'\b(Aovs?|Eon|Ggx|Ior|Ltc|Ocio|Rgb|Sss|Udim|Uv)\b')
+_MATERIAL_COPY = {
+    'use_ltc_sheen': ('Use LTC Sheen', 'Use LTC for the sheen lobe.'),
+    'use_eon': ('Use EON Diffuse', 'Use EON for rough diffuse shading.'),
+    'film_thickness_nm': ('Film Thickness (nm)', 'Thickness of the optical film in nanometres.'),
+    'film_ior': ('Film IOR', 'Index of refraction of the optical film.'),
+    'clearcoat_refractive_index': ('Clearcoat IOR', 'Index of refraction of the clearcoat.'),
+    'refractive_index': ('IOR', 'Index of refraction at the base surface.'),
+    'extra_aovs': ('Extra AOVs', None),
+}
+_LIGHT_COPY = {
+    'spread': ('Spread (0–1)', 'Beam half-angle from 0 to 90°. An authored Spread overrides the USD cone angle.'),
+    'use_shaping': ('Use Shaping', 'Use a circular beam and enable focus controls on area lights.'),
+    'emission_focus': ('Emission Focus', 'Concentrates emission along the light normal. Zero keeps a broad beam.'),
+    'focus_tint': ('Focus Tint', 'Off-axis color multiplier. Black keeps the falloff. White cancels it.'),
+    'cone_softness': ('Cone Softness (0–1)', 'Fraction of the beam edge that is softened.'),
+    'use_ies': ('Use IES', None),
+    'ies_file': ('IES File', 'LM-63 photometry profile.'),
+    'ies_angle_scale': ('IES Angle Scale', None),
+    'ies_normalize': ('Normalize IES', None),
+}
+
+
+def _key(template):
+    name = hou.text.decodeParm(template.name()).rsplit(':', 1)[-1]
+    return name.removesuffix('_control')
+
+
+def _copy(template, changes, acronyms=False):
+    if hou.text.decodeParm(template.name()).endswith('_control'):
+        return
+    name = _key(template)
+    if name in changes:
+        label, help_text = changes[name]
+        template.setLabel(label)
+        if help_text:
+            template.setHelp(help_text)
+    elif acronyms:
+        template.setLabel(_ACRONYMS.sub(lambda word: word[0].upper(), template.label()))
+    if isinstance(template, hou.FolderParmTemplate):
+        children = template.parmTemplates()
+        for child in children:
+            _copy(child, changes, acronyms)
+        template.setParmTemplates(children)
+
+
+def _section(label, entries):
+    name = '_ui_' + re.sub(r'[^a-z0-9]+', '_', label.lower()).strip('_')
+    return hou.FolderParmTemplate(name, label, entries, folder_type=hou.folderType.Collapsible)
+
+
+def arrange_material_panel(group, material):
+    if material not in _MATERIALS:
+        return group
+
+    sections = {}
+    hidden = []
+    for template in group.entries():
+        if isinstance(template, hou.FolderParmTemplate) and template.isActualFolder():
+            section = {'Normal Anti-aliasing': 'Anti-aliasing',
+                       'Physical layers': 'Physical Layers'}.get(template.label(), template.label())
+            entries = template.parmTemplates()
+        elif template.isHidden():
+            hidden.append(template)
+            continue
+        else:
+            section, entries = 'Advanced', (template,)
+        for entry in entries:
+            name = _key(entry)
+            destination = section
+            if section == 'Physical optics':
+                destination = 'Film' if name.startswith('film_') else 'Metal Optics'
+            elif material == 'DwaMetalMaterial' and name in ('metallic_color', 'metallic_edge_color'):
+                destination = 'Metal Color'
+            _copy(entry, _MATERIAL_COPY, acronyms=True)
+            sections.setdefault(destination, []).append(entry)
+
+    arranged = hou.ParmTemplateGroup()
+    arranged.setLabel(group.label())
+    for label, section_names in _TABS.items():
+        entries = []
+        if label == 'Base':
+            entries.extend(sections.pop('Metal Color', ()))
+        for name in section_names:
+            contents = sections.pop(name, ())
+            if contents and name not in _INLINE:
+                entries.append(_section(name, contents))
+            else:
+                entries.extend(contents)
+        if label == 'Advanced':
+            for name, contents in sections.items():
+                if contents:
+                    entries.append(_section(name, contents))
+        if entries:
+            # Keep the existing FolderSet tuple name so existing nodes retain it.
+            arranged.append(hou.FolderParmTemplate('folder', label, entries))
+    for template in hidden:
+        arranged.append(template)
+    return arranged
+
+
+def arrange_area_light_panel(group):
+    properties = group.findFolder('Properties')
+    if properties is None:
+        return
+    beam_names = ('spread', 'moonray_drag_spread', 'use_shaping', 'emission_focus', 'focus_tint', 'cone_softness')
+    ies_names = ('use_ies', 'ies_file', 'ies_angle_scale', 'ies_normalize')
+    clusters = {name: [] for name in beam_names + ies_names}
+    other = []
+    for template in properties.parmTemplates():
+        name = _key(template)
+        if name in clusters:
+            _copy(template, _LIGHT_COPY)
+            clusters[name].append(template)
+        else:
+            other.append(template)
+
+    groups = []
+    for label, names, extras in (
+        ('Beam', beam_names, ('DiskLight', 'PortalLight', 'RectLight', 'SphereLight')),
+        ('IES Profile', ies_names, ('DiskLight', 'RectLight', 'SphereLight')),
+    ):
+        entries = [parm for name in names for parm in clusters[name]]
+        if entries:
+            folder = _section(label, entries)
+            hide_when = '{ ' + ' '.join('primtype != UsdLux' + light for light in extras) + ' createprims == on }'
+            folder.setConditional(hou.parmCondType.HideWhen, hide_when)
+            groups.append(folder)
+    properties.setParmTemplates([*groups, *other])
+    group.replace(group.findIndicesForFolder('Properties'), properties)
