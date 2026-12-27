@@ -33,6 +33,8 @@ import shutil
 import subprocess
 
 import hou
+
+from solaris_panel_layout import arrange_area_light_panel, arrange_material_panel
 from pxr import Sdf, Sdr, Usd, UsdLux
 
 
@@ -1062,7 +1064,7 @@ class MoonrayClass(object):
                 else:
                     ptg.append(pt)
 
-        hda.setParmTemplateGroup(ptg)
+        hda.setParmTemplateGroup(arrange_material_panel(ptg, self.moonray_name))
         self.configure_output_tag(hda)
         self.tag_ramp_parms(hda, verbose=verbose)
         if node_cat == hou.vopNodeTypeCategory() and hda.extraInfo() != '* moonray':
@@ -2472,6 +2474,7 @@ class LopDialogScriptBuilder(object):
             {},
             False,
         )
+        group = arrange_material_panel(group, moonray_class.moonray_name)
         self.__save_ds_file(group, 'moonray_{0}.ds'.format(moonray_class.moonray_name))
 
     def build_moonray_override(self):
@@ -2604,6 +2607,7 @@ class LopDialogScriptBuilder(object):
             button.setScriptCallback("import moonray_spread; moonray_spread.activate(kwargs['node'])")
             button.setScriptCallbackLanguage(hou.scriptLanguage.Python)
             group.insertAfter(spread.name(), button)
+        arrange_area_light_panel(group)
         self.__save_ds_file(group, 'HdMoonrayRendererPlugin_Light.ds')
 
     def build_moonray_global(self):
