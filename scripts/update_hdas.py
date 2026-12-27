@@ -2625,6 +2625,31 @@ class LopDialogScriptBuilder(object):
             False,
             hou.folderType.Tabs,
         )
+        sampling_help = {
+            'sampling_mode': (
+                'On the active Render Settings node, choose Set or Create for this '
+                'property, then choose Adaptive. Uniform uses Pixel Samples. Adaptive '
+                'uses Min Adaptive Samples, Max Adaptive Samples and Target Adaptive Error.'
+            ),
+            'min_adaptive_samples': (
+                'Minimum samples per pixel before checking for convergence in Adaptive '
+                'mode. Increasing this can prevent early convergence in noisy areas.'
+            ),
+            'max_adaptive_samples': (
+                'Maximum samples per pixel in Adaptive mode, clamped to at least '
+                'Min Adaptive Samples. Sampling stops at this cap even if the target '
+                'error has not been reached.'
+            ),
+            'target_adaptive_error': (
+                'Error threshold for convergence in Adaptive mode. Lower values usually '
+                'reduce noise and take longer, up to Max Adaptive Samples.'
+            ),
+        }
+        for name, help_text in sampling_help.items():
+            parm = group.find(hou.text.encodeParm('moonray:sceneVariable:' + name))
+            if parm:
+                parm.setHelp(help_text)
+                group.replace(parm.name(), parm)
         self.__save_ds_file(group, 'HdMoonrayRendererPlugin_Global.ds')
 
     def build_moonray_renderVar(self):
