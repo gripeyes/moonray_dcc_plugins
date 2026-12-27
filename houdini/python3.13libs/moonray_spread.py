@@ -44,7 +44,7 @@ def read_light(node):
 
     kind = native('class', prim.GetTypeName())
     shaped = native('use_shaping', False) and kind != 'PortalLight'
-    if kind == 'DiskLight' and not native('class') and not shaped and any(
+    if kind == 'DiskLight' and not native('class') and not shaped and not native('use_ies') and any(
             get('inputs:shaping:cone:' + n) is not None for n in ('angle', 'softness')):
         raise ValueError('This disk renders as a spot. Enable Use Shaping for an area beam.')
     if kind == 'DiskLight':
