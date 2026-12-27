@@ -29,11 +29,23 @@ _SUBSURFACE_PARAMETERS = {
     'bssrdf', 'scattering_radius', 'scattering_color', 'crease_attenuation',
     'sss_trace_set', 'enable_sss_input_normal', 'resolve_self_intersections',
 }
+_LAYER_COPY = {}
+_RANGES = {'film_thickness_nm': (0.0, 2000.0), 'film_ior': (1.0, 3.0)}
 for _layer in range(1, 4):
-    _SUBSURFACE_COPY.update({
+    _LAYER_COPY.update({
+        f'layer_{_layer}_mask': ('Coverage', 'Zero removes the layer. One covers the base.'),
+        f'layer_{_layer}_ior': ('IOR', 'Use matching indices to remove reflection at the interface.'),
+        f'layer_{_layer}_roughness': ('Roughness', 'Zero is polished. One gives maximum blur.'),
         f'layer_{_layer}_thickness_mm': ('Thickness (mm)', 'Physical thickness in millimetres.'),
         f'layer_{_layer}_absorption': ('Transmission at 1 mm', 'Fraction transmitted per channel after 1 mm. White is clear.'),
+        f'layer_{_layer}_phase': ('Scatter Direction', 'Negative values scatter back. Positive values scatter forward.'),
         f'layer_{_layer}_scattering': ('Scattering (per mm)', 'Scattering coefficient per millimetre. Zero is clear.'),
+    })
+    _RANGES.update({
+        f'layer_{_layer}_mask': (0.0, 1.0),
+        f'layer_{_layer}_roughness': (0.0, 1.0),
+        f'layer_{_layer}_ior': (1.0, 3.0),
+        f'layer_{_layer}_phase': (-0.95, 0.95),
     })
 _TABS = {
     'Base': ('Diffuse',),
@@ -78,6 +90,10 @@ def _copy(template, changes, acronyms=False):
     if hou.text.decodeParm(template.name()).endswith('_control'):
         return
     name = _key(template)
+    if isinstance(template, hou.FloatParmTemplate) and name in _RANGES:
+        minimum, maximum = _RANGES[name]
+        template.setMinValue(minimum)
+        template.setMaxValue(maximum)
     if name in changes:
         label, help_text = changes[name]
         template.setLabel(label)
@@ -103,6 +119,8 @@ def arrange_material_panel(group, material):
 
     has_subsurface_layout = material in _SUBSURFACE_MATERIALS
     copy = _MATERIAL_COPY | _SUBSURFACE_COPY if has_subsurface_layout else _MATERIAL_COPY
+    if material == 'DwaBaseMaterial':
+        copy = copy | _LAYER_COPY
     sections = {}
     hidden = []
     for template in group.entries():

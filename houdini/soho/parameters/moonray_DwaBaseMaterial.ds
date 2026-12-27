@@ -1611,12 +1611,12 @@
             }
             parm {
                 name    "xn__inputslayer_1_mask_e5a"
-                label   "Layer 1 Mask"
+                label   "Coverage"
                 type    float
                 default { "0" }
-                help    "Zero removes this slot, one covers the base."
+                help    "Zero removes the layer. One covers the base."
                 disablewhen "{ xn__inputslayer_1_mask_control_fjb == block } { xn__inputslayer_1_mask_control_fjb == none }"
-                range   { 0 10 }
+                range   { 0 1 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -1636,12 +1636,12 @@
             }
             parm {
                 name    "xn__inputslayer_1_ior_r3a"
-                label   "Layer 1 IOR"
+                label   "IOR"
                 type    float
                 default { "1.5" }
-                help    "Absolute index, 1 to 3. Use a matching index to remove reflection at a boundary."
+                help    "Use matching indices to remove reflection at the interface."
                 disablewhen "{ xn__inputslayer_1_ior_control_shb == block } { xn__inputslayer_1_ior_control_shb == none }"
-                range   { 0 10 }
+                range   { 1 3 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -1661,12 +1661,12 @@
             }
             parm {
                 name    "xn__inputslayer_1_roughness_jeb"
-                label   "Layer 1 Roughness"
+                label   "Roughness"
                 type    float
                 default { "0.2" }
-                help    "Zero for a polished interface, one for maximum blur."
+                help    "Zero is polished. One gives maximum blur."
                 disablewhen "{ xn__inputslayer_1_roughness_control_krb == block } { xn__inputslayer_1_roughness_control_krb == none }"
-                range   { 0 10 }
+                range   { 0 1 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -1737,10 +1737,10 @@
             }
             parm {
                 name    "xn__inputslayer_1_thickness_mm_fjb"
-                label   "Layer 1 Thickness Mm"
+                label   "Thickness (mm)"
                 type    float
                 default { "0.1" }
-                help    "Physical millimetres. Independent of scene units."
+                help    "Physical thickness in millimetres."
                 disablewhen "{ xn__inputslayer_1_thickness_mm_control_gwb == block } { xn__inputslayer_1_thickness_mm_control_gwb == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "float" }
@@ -1762,11 +1762,11 @@
             }
             parm {
                 name    "xn__inputslayer_1_absorption_5fb"
-                label   "Layer 1 Absorption"
+                label   "Transmission at 1 mm"
                 type    color
                 size    3
                 default { "1" "1" "1" }
-                help    "Fraction of each channel remaining after 1 mm. White is clear."
+                help    "Fraction transmitted per channel after 1 mm. White is clear."
                 disablewhen "{ xn__inputslayer_1_absorption_control_6sb == block } { xn__inputslayer_1_absorption_control_6sb == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "color3f" }
@@ -1788,12 +1788,12 @@
             }
             parm {
                 name    "xn__inputslayer_1_phase_06a"
-                label   "Layer 1 Phase"
+                label   "Scatter Direction"
                 type    float
                 default { "0" }
-                help    "Negative scatters back, positive scatters forward. Range -0.95 to 0.95."
+                help    "Negative values scatter back. Positive values scatter forward."
                 disablewhen "{ xn__inputslayer_1_phase_control_1kb == block } { xn__inputslayer_1_phase_control_1kb == none }"
-                range   { 0 10 }
+                range   { -0.95 0.95 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -1813,11 +1813,11 @@
             }
             parm {
                 name    "xn__inputslayer_1_scattering_5fb"
-                label   "Layer 1 Scattering"
+                label   "Scattering (per mm)"
                 type    color
                 size    3
                 default { "0" "0" "0" }
-                help    "Scattering coefficients in inverse millimetres. Zero is clear."
+                help    "Scattering coefficient per millimetre. Zero is clear."
                 disablewhen "{ xn__inputslayer_1_scattering_control_6sb == block } { xn__inputslayer_1_scattering_control_6sb == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "color3f" }
@@ -1846,12 +1846,12 @@
             }
             parm {
                 name    "xn__inputslayer_2_mask_e5a"
-                label   "Layer 2 Mask"
+                label   "Coverage"
                 type    float
                 default { "0" }
-                help    "Zero removes this slot, one covers the base."
+                help    "Zero removes the layer. One covers the base."
                 disablewhen "{ xn__inputslayer_2_mask_control_fjb == block } { xn__inputslayer_2_mask_control_fjb == none }"
-                range   { 0 10 }
+                range   { 0 1 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -1871,12 +1871,12 @@
             }
             parm {
                 name    "xn__inputslayer_2_ior_r3a"
-                label   "Layer 2 IOR"
+                label   "IOR"
                 type    float
                 default { "1.5" }
-                help    "Absolute index, 1 to 3. Use a matching index to remove reflection at a boundary."
+                help    "Use matching indices to remove reflection at the interface."
                 disablewhen "{ xn__inputslayer_2_ior_control_shb == block } { xn__inputslayer_2_ior_control_shb == none }"
-                range   { 0 10 }
+                range   { 1 3 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -1896,12 +1896,12 @@
             }
             parm {
                 name    "xn__inputslayer_2_roughness_jeb"
-                label   "Layer 2 Roughness"
+                label   "Roughness"
                 type    float
                 default { "0.2" }
-                help    "Zero for a polished interface, one for maximum blur."
+                help    "Zero is polished. One gives maximum blur."
                 disablewhen "{ xn__inputslayer_2_roughness_control_krb == block } { xn__inputslayer_2_roughness_control_krb == none }"
-                range   { 0 10 }
+                range   { 0 1 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -1972,10 +1972,10 @@
             }
             parm {
                 name    "xn__inputslayer_2_thickness_mm_fjb"
-                label   "Layer 2 Thickness Mm"
+                label   "Thickness (mm)"
                 type    float
                 default { "0.1" }
-                help    "Physical millimetres. Independent of scene units."
+                help    "Physical thickness in millimetres."
                 disablewhen "{ xn__inputslayer_2_thickness_mm_control_gwb == block } { xn__inputslayer_2_thickness_mm_control_gwb == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "float" }
@@ -1997,11 +1997,11 @@
             }
             parm {
                 name    "xn__inputslayer_2_absorption_5fb"
-                label   "Layer 2 Absorption"
+                label   "Transmission at 1 mm"
                 type    color
                 size    3
                 default { "1" "1" "1" }
-                help    "Fraction of each channel remaining after 1 mm. White is clear."
+                help    "Fraction transmitted per channel after 1 mm. White is clear."
                 disablewhen "{ xn__inputslayer_2_absorption_control_6sb == block } { xn__inputslayer_2_absorption_control_6sb == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "color3f" }
@@ -2023,12 +2023,12 @@
             }
             parm {
                 name    "xn__inputslayer_2_phase_06a"
-                label   "Layer 2 Phase"
+                label   "Scatter Direction"
                 type    float
                 default { "0" }
-                help    "Negative scatters back, positive scatters forward. Range -0.95 to 0.95."
+                help    "Negative values scatter back. Positive values scatter forward."
                 disablewhen "{ xn__inputslayer_2_phase_control_1kb == block } { xn__inputslayer_2_phase_control_1kb == none }"
-                range   { 0 10 }
+                range   { -0.95 0.95 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -2048,11 +2048,11 @@
             }
             parm {
                 name    "xn__inputslayer_2_scattering_5fb"
-                label   "Layer 2 Scattering"
+                label   "Scattering (per mm)"
                 type    color
                 size    3
                 default { "0" "0" "0" }
-                help    "Scattering coefficients in inverse millimetres. Zero is clear."
+                help    "Scattering coefficient per millimetre. Zero is clear."
                 disablewhen "{ xn__inputslayer_2_scattering_control_6sb == block } { xn__inputslayer_2_scattering_control_6sb == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "color3f" }
@@ -2081,12 +2081,12 @@
             }
             parm {
                 name    "xn__inputslayer_3_mask_e5a"
-                label   "Layer 3 Mask"
+                label   "Coverage"
                 type    float
                 default { "0" }
-                help    "Zero removes this slot, one covers the base."
+                help    "Zero removes the layer. One covers the base."
                 disablewhen "{ xn__inputslayer_3_mask_control_fjb == block } { xn__inputslayer_3_mask_control_fjb == none }"
-                range   { 0 10 }
+                range   { 0 1 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -2106,12 +2106,12 @@
             }
             parm {
                 name    "xn__inputslayer_3_ior_r3a"
-                label   "Layer 3 IOR"
+                label   "IOR"
                 type    float
                 default { "1.5" }
-                help    "Absolute index, 1 to 3. Use a matching index to remove reflection at a boundary."
+                help    "Use matching indices to remove reflection at the interface."
                 disablewhen "{ xn__inputslayer_3_ior_control_shb == block } { xn__inputslayer_3_ior_control_shb == none }"
-                range   { 0 10 }
+                range   { 1 3 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -2131,12 +2131,12 @@
             }
             parm {
                 name    "xn__inputslayer_3_roughness_jeb"
-                label   "Layer 3 Roughness"
+                label   "Roughness"
                 type    float
                 default { "0.2" }
-                help    "Zero for a polished interface, one for maximum blur."
+                help    "Zero is polished. One gives maximum blur."
                 disablewhen "{ xn__inputslayer_3_roughness_control_krb == block } { xn__inputslayer_3_roughness_control_krb == none }"
-                range   { 0 10 }
+                range   { 0 1 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -2207,10 +2207,10 @@
             }
             parm {
                 name    "xn__inputslayer_3_thickness_mm_fjb"
-                label   "Layer 3 Thickness Mm"
+                label   "Thickness (mm)"
                 type    float
                 default { "0.1" }
-                help    "Physical millimetres. Independent of scene units."
+                help    "Physical thickness in millimetres."
                 disablewhen "{ xn__inputslayer_3_thickness_mm_control_gwb == block } { xn__inputslayer_3_thickness_mm_control_gwb == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "float" }
@@ -2232,11 +2232,11 @@
             }
             parm {
                 name    "xn__inputslayer_3_absorption_5fb"
-                label   "Layer 3 Absorption"
+                label   "Transmission at 1 mm"
                 type    color
                 size    3
                 default { "1" "1" "1" }
-                help    "Fraction of each channel remaining after 1 mm. White is clear."
+                help    "Fraction transmitted per channel after 1 mm. White is clear."
                 disablewhen "{ xn__inputslayer_3_absorption_control_6sb == block } { xn__inputslayer_3_absorption_control_6sb == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "color3f" }
@@ -2258,12 +2258,12 @@
             }
             parm {
                 name    "xn__inputslayer_3_phase_06a"
-                label   "Layer 3 Phase"
+                label   "Scatter Direction"
                 type    float
                 default { "0" }
-                help    "Negative scatters back, positive scatters forward. Range -0.95 to 0.95."
+                help    "Negative values scatter back. Positive values scatter forward."
                 disablewhen "{ xn__inputslayer_3_phase_control_1kb == block } { xn__inputslayer_3_phase_control_1kb == none }"
-                range   { 0 10 }
+                range   { -0.95 0.95 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -2283,11 +2283,11 @@
             }
             parm {
                 name    "xn__inputslayer_3_scattering_5fb"
-                label   "Layer 3 Scattering"
+                label   "Scattering (per mm)"
                 type    color
                 size    3
                 default { "0" "0" "0" }
-                help    "Scattering coefficients in inverse millimetres. Zero is clear."
+                help    "Scattering coefficient per millimetre. Zero is clear."
                 disablewhen "{ xn__inputslayer_3_scattering_control_6sb == block } { xn__inputslayer_3_scattering_control_6sb == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "color3f" }
@@ -2353,7 +2353,7 @@
                 default { "0" }
                 help    "Thickness of the optical film in nanometres."
                 disablewhen "{ xn__inputsfilm_thickness_nm_control_krb == block } { xn__inputsfilm_thickness_nm_control_krb == none }"
-                range   { 0 10 }
+                range   { 0 2000 }
                 parmtag { "usdvaluetype" "float" }
             }
             parm {
@@ -2378,7 +2378,7 @@
                 default { "1.4" }
                 help    "Index of refraction of the optical film."
                 disablewhen "{ xn__inputsfilm_ior_control_wcb == block } { xn__inputsfilm_ior_control_wcb == none }"
-                range   { 0 10 }
+                range   { 1 3 }
                 parmtag { "usdvaluetype" "float" }
             }
         }
