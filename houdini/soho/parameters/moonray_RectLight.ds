@@ -1076,6 +1076,33 @@
             range   { 0 10 }
             parmtag { "usdvaluetype" "color3f" }
         }
+        parm {
+            name    "xn__moonraysource_color_space_control_uub"
+            label   "moonray:source_color_space"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysource_color_space_thb"
+            label   "Source Color Space"
+            type    string
+            default { "auto" }
+            help    "Set an OCIO input color space for the light texture. Auto uses the legacy texture behavior. Use scene_linear for a texture in the render color space or raw to bypass conversion."
+            disablewhen "{ xn__moonraysource_color_space_control_uub == block } { xn__moonraysource_color_space_control_uub == none }"
+            menureplace {
+                [ "import moonray_ocio" ]
+                [ "return moonray_ocio.source_color_space_menu()" ]
+                language python
+            }
+            parmtag { "usdvaluetype" "string" }
+        }
     }
 
     group {
