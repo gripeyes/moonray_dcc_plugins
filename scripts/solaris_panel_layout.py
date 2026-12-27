@@ -68,6 +68,19 @@ _MATERIAL_COPY = {
     'refractive_index': ('IOR', 'Index of refraction at the base surface.'),
     'extra_aovs': ('Extra AOVs', None),
 }
+_DISPLACEMENT_COPY = {
+    'bound_padding': ('Bounds Padding (scene units)', 'Expand the tessellation bounds. Use metres on metre stages.'),
+    'height': ('Height', 'Sampled height. Typical height textures use 0–1.'),
+    'zero_value': ('Zero Height', 'Subtract this value from the sample before scaling. Use 0.5 for centred textures.'),
+    'height_multiplier': ('Height Scale (scene units)', 'Scale the centred height. Use metres on metre stages.'),
+    'autobump': ('Autobump', 'Shade detail finer than the tessellation as bump.'),
+}
+_DISPLACEMENT_RANGES = {
+    'bound_padding': (0.0, 0.1),
+    'height': (0.0, 1.0),
+    'zero_value': (0.0, 1.0),
+    'height_multiplier': (-1.0, 1.0),
+}
 _LIGHT_COPY = {
     'spread': ('Spread (0–1)', 'Beam half-angle from 0 to 90°. An authored Spread overrides the USD cone angle.'),
     'use_shaping': ('Use Shaping', 'Use a circular beam and enable focus controls on area lights.'),
@@ -86,12 +99,12 @@ def _key(template):
     return name.removesuffix('_control')
 
 
-def _copy(template, changes, acronyms=False):
+def _copy(template, changes, acronyms=False, ranges=_RANGES):
     if hou.text.decodeParm(template.name()).endswith('_control'):
         return
     name = _key(template)
-    if isinstance(template, hou.FloatParmTemplate) and name in _RANGES:
-        minimum, maximum = _RANGES[name]
+    if isinstance(template, hou.FloatParmTemplate) and name in ranges:
+        minimum, maximum = ranges[name]
         template.setMinValue(minimum)
         template.setMaxValue(maximum)
     if name in changes:
@@ -104,7 +117,7 @@ def _copy(template, changes, acronyms=False):
     if isinstance(template, hou.FolderParmTemplate):
         children = template.parmTemplates()
         for child in children:
-            _copy(child, changes, acronyms)
+            _copy(child, changes, acronyms, ranges)
         template.setParmTemplates(children)
 
 
@@ -169,6 +182,14 @@ def arrange_material_panel(group, material):
     for template in hidden:
         arranged.append(template)
     return arranged
+
+
+def arrange_displacement_panel(group, shader):
+    if shader == 'NormalDisplacement':
+        for index, template in enumerate(group.entries()):
+            _copy(template, _DISPLACEMENT_COPY, ranges=_DISPLACEMENT_RANGES)
+            group.replace((index,), template)
+    return group
 
 
 def arrange_area_light_panel(group):
