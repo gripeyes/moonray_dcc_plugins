@@ -1,6 +1,7 @@
 #include "$HFS/houdini/soho/parameters/CommonMacros.ds"
 {
     name	parameters
+    label	"parameters"
     parm {
         name    "xn__inputsbound_padding_control_1kb"
         label   "inputs:bound_padding"
@@ -18,13 +19,35 @@
     }
     parm {
         name    "xn__inputsbound_padding_06a"
-        label   "Bound Padding"
+        label   "Bounds Padding (scene units)"
         type    float
         default { "0" }
-        help    "bound padding defines how much to extend the bounding box of the object. Keep this value as low as possible unless the geometry skips tessellation because control cage bounding box is out of camera frustum but the displacement stretch out of the original object bounding box (pre-displacement). Setting the bound padding too large will consume more memory and tessellation time."
+        help    "Expand the tessellation bounds. Use metres on metre stages."
         disablewhen "{ xn__inputsbound_padding_control_1kb == block } { xn__inputsbound_padding_control_1kb == none }"
-        range   { 0 10 }
+        range   { 0 0.1 }
         parmtag { "usdvaluetype" "float" }
+    }
+    parm {
+        name    "xn__inputsautobump_control_wcb"
+        label   "inputs:autobump"
+        type    string
+        default { "none" }
+        menujoin {
+            "set"           "![BUTTONS_set_or_create]Set or Create"
+            "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+            "block"         "![BUTTONS_set_block]Block"
+            "none"          "![BUTTONS_set_nothing]Do Nothing"
+        }
+        parmtag { "sidefx::look" "icon" }
+    }
+    parm {
+        name    "xn__inputsautobump_vya"
+        label   "Autobump"
+        type    toggle
+        default { "0" }
+        help    "Shade detail finer than the tessellation as bump."
+        disablewhen "{ xn__inputsautobump_control_wcb == block } { xn__inputsautobump_control_wcb == none }"
+        parmtag { "usdvaluetype" "bool" }
     }
     parm {
         name    "xn__inputsheight_control_n8a"
@@ -46,9 +69,9 @@
         label   "Height"
         type    float
         default { "1" }
-        help    "This parameter is used as the initial displacement before the zero_value and height_multiplier are applied."
+        help    "Sampled height. Typical height textures use 0–1."
         disablewhen "{ xn__inputsheight_control_n8a == block } { xn__inputsheight_control_n8a == none }"
-        range   { 0 10 }
+        range   { 0 1 }
         parmtag { "usdvaluetype" "float" }
     }
     parm {
@@ -68,12 +91,12 @@
     }
     parm {
         name    "xn__inputszero_value_41a"
-        label   "Zero Value"
+        label   "Zero Height"
         type    float
         default { "0" }
-        help    "This value is added to the displacement before applying the height_multiplier."
+        help    "Subtract this value from the sample before scaling. Use 0.5 for centred textures."
         disablewhen "{ xn__inputszero_value_control_5fb == block } { xn__inputszero_value_control_5fb == none }"
-        range   { 0 10 }
+        range   { 0 1 }
         parmtag { "usdvaluetype" "float" }
     }
     parm {
@@ -93,12 +116,12 @@
     }
     parm {
         name    "xn__inputsheight_multiplier_jeb"
-        label   "Height Multiplier"
+        label   "Height Scale (scene units)"
         type    float
         default { "1" }
-        help    "Multiply the computed (post zero-value) height with this factor."
+        help    "Scale the centred height. Use metres on metre stages."
         disablewhen "{ xn__inputsheight_multiplier_control_krb == block } { xn__inputsheight_multiplier_control_krb == none }"
-        range   { 0 10 }
+        range   { -1 1 }
         parmtag { "usdvaluetype" "float" }
     }
 }
