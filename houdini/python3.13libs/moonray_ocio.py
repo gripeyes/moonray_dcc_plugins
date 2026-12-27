@@ -5,12 +5,12 @@
 
 def source_color_space_menu():
     """Return token/label pairs for MoonRay texture source color spaces."""
-    items = ["auto", "Auto (OCIO File Rules)", "raw", "Raw / Data"]
+    items = ["auto", "Auto", "scene_linear", "Linear", "raw", "Raw"]
     try:
         import PyOpenColorIO as ocio
 
         config = ocio.GetCurrentConfig()
-        seen = {"auto", "raw", "data"}
+        seen = {"auto", "scene_linear", "raw"}
 
         # Roles are valid OCIO source identifiers and are useful when a studio
         # config changes the concrete space behind a stable semantic name.

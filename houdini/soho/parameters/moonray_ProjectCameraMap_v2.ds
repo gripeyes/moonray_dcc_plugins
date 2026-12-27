@@ -2,6 +2,33 @@
 {
     name	parameters
     parm {
+        name    "xn__inputssource_color_space_control_6sb"
+        label   "inputs:source_color_space"
+        type    string
+        default { "none" }
+        menujoin {
+            "set"           "![BUTTONS_set_or_create]Set or Create"
+            "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+            "block"         "![BUTTONS_set_block]Block"
+            "none"          "![BUTTONS_set_nothing]Do Nothing"
+        }
+        parmtag { "sidefx::look" "icon" }
+    }
+    parm {
+        name    "xn__inputssource_color_space_5fb"
+        label   "Source Color Space"
+        type    string
+        default { "auto" }
+        help    "Auto uses file rules. Linear is already in scene_linear. Raw preserves data."
+        disablewhen "{ xn__inputssource_color_space_control_6sb == block } { xn__inputssource_color_space_control_6sb == none }"
+        menureplace {
+            [ "import moonray_ocio" ]
+            [ "return moonray_ocio.source_color_space_menu()" ]
+            language python
+        }
+        parmtag { "usdvaluetype" "string" }
+    }
+    parm {
         name    "xn__inputsprojector_control_jeb"
         label   "inputs:projector"
         type    string
