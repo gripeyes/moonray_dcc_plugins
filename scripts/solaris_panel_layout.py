@@ -8,17 +8,44 @@ import re
 import hou
 
 
-_MATERIALS = {'DwaBaseMaterial', 'DwaFabricMaterial', 'DwaMetalMaterial'}
+_SUBSURFACE_MATERIALS = {
+    'DwaSkinMaterial', 'DwaRefractiveMaterial', 'DwaSolidDielectricMaterial', 'DwaToonMaterial',
+}
+_MATERIALS = {'DwaBaseMaterial', 'DwaFabricMaterial', 'DwaMetalMaterial'} | _SUBSURFACE_MATERIALS
+_SUBSURFACE_COPY = {
+    'bssrdf': ('Scattering Model', 'Choose diffusion, dipole or random walk.'),
+    'scattering_radius': ('Legacy Radius (scene units)', 'Scattering distance in scene units. Zero uses surface diffuse.'),
+    'scattering_color': ('Legacy Radius Color', 'Scales the legacy scattering radius per RGB channel.'),
+    'walk_input': ('Random Walk Input', 'Artist distance uses apparent albedo. Mean free path uses single-scatter albedo.'),
+    'walk_distance_mm': ('Walk Distance (mm)', 'RGB distance in millimetres. The selected input defines how it is used.'),
+    'walk_anisotropy': ('Walk Direction Bias', 'Zero scatters evenly. Positive values favour forward scattering.'),
+    'walk_exit_ior': ('Walk Exit IOR', 'Relative index of refraction at the exit boundary.'),
+    'walk_exit_roughness': ('Walk Exit Roughness (0–1)', 'Roughness at the exit boundary.'),
+    'walk_interior_color': ('Walk Interior Color', 'Map position-dependent pigment such as veins.'),
+    'walk_interior_density': ('Walk Interior Density (0–1)', 'Relative density. At 0.5 light travels twice as far between collisions.'),
+    'film_target': ('Thin Film Interface', 'Select one optical interface for thin-film colour.'),
+}
+_SUBSURFACE_PARAMETERS = {
+    'bssrdf', 'scattering_radius', 'scattering_color', 'crease_attenuation',
+    'sss_trace_set', 'enable_sss_input_normal', 'resolve_self_intersections',
+}
+for _layer in range(1, 4):
+    _SUBSURFACE_COPY.update({
+        f'layer_{_layer}_thickness_mm': ('Thickness (mm)', 'Physical thickness in millimetres.'),
+        f'layer_{_layer}_absorption': ('Transmission at 1 mm', 'Fraction transmitted per channel after 1 mm. White is clear.'),
+        f'layer_{_layer}_scattering': ('Scattering (per mm)', 'Scattering coefficient per millimetre. Zero is clear.'),
+    })
 _TABS = {
     'Base': ('Diffuse',),
+    'Subsurface': ('Subsurface',),
     'Specular': ('Specular', 'Fabric', 'Threads', 'Metal Optics', 'Transmission'),
-    'Coat & Layers': ('Clearcoat', 'Physical Layers', 'Layer 1', 'Layer 2', 'Layer 3', 'Film', 'Iridescence'),
+    'Coat & Layers': ('Clearcoat', 'Moisture', 'Physical Layers', 'Layer 1', 'Layer 2', 'Layer 3', 'Film', 'Iridescence'),
     'Fuzz & Flakes': ('Fuzz', 'Glitter'),
     'Normal': ('Normal', 'Anti-aliasing'),
     'Emission': ('Emission',),
     'Advanced': ('Common', 'Advanced'),
 }
-_INLINE = {'Diffuse', 'Specular', 'Physical Layers', 'Normal', 'Emission', 'Common', 'Advanced'}
+_INLINE = {'Diffuse', 'Subsurface', 'Specular', 'Physical Layers', 'Normal', 'Emission', 'Common', 'Advanced'}
 _ACRONYMS = re.compile(r'\b(Aovs?|Eon|Ggx|Ior|Ltc|Ocio|Rgb|Sss|Udim|Uv)\b')
 _MATERIAL_COPY = {
     'use_ltc_sheen': ('Use LTC Sheen', 'Use LTC for the sheen lobe.'),
@@ -74,6 +101,8 @@ def arrange_material_panel(group, material):
     if material not in _MATERIALS:
         return group
 
+    has_subsurface_layout = material in _SUBSURFACE_MATERIALS
+    copy = _MATERIAL_COPY | _SUBSURFACE_COPY if has_subsurface_layout else _MATERIAL_COPY
     sections = {}
     hidden = []
     for template in group.entries():
@@ -93,7 +122,9 @@ def arrange_material_panel(group, material):
                 destination = 'Film' if name.startswith('film_') else 'Metal Optics'
             elif material == 'DwaMetalMaterial' and name in ('metallic_color', 'metallic_edge_color'):
                 destination = 'Metal Color'
-            _copy(entry, _MATERIAL_COPY, acronyms=True)
+            if has_subsurface_layout and (name in _SUBSURFACE_PARAMETERS or name.startswith('walk_')):
+                destination = 'Subsurface'
+            _copy(entry, copy, acronyms=True)
             sections.setdefault(destination, []).append(entry)
 
     arranged = hou.ParmTemplateGroup()
@@ -102,6 +133,8 @@ def arrange_material_panel(group, material):
         entries = []
         if label == 'Base':
             entries.extend(sections.pop('Metal Color', ()))
+            if material == 'DwaRefractiveMaterial':
+                entries.extend(sections.pop('Transmission', ()))
         for name in section_names:
             contents = sections.pop(name, ())
             if contents and name not in _INLINE:
