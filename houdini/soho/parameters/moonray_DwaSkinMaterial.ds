@@ -78,6 +78,50 @@
             parmtag { "usdvaluetype" "color3f" }
         }
         parm {
+            name    "xn__inputsuse_eon_control_99a"
+            label   "inputs:use_eon"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsuse_eon_8wa"
+            label   "Use EON Diffuse"
+            type    toggle
+            default { "0" }
+            help    "Use EON for rough diffuse shading."
+            disablewhen "{ xn__inputsuse_eon_control_99a == block } { xn__inputsuse_eon_control_99a == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__inputsuse_porous_diffuse_control_6sb"
+            label   "inputs:use_porous_diffuse"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsuse_porous_diffuse_5fb"
+            label   "Use Porous Diffuse"
+            type    toggle
+            default { "0" }
+            help    "Chalk, dust, dry clay and raw pigment. Diffuse roughness sets how loose the grains are and the albedo stays the color of the surface. Replaces EON. Zero roughness is Lambertian."
+            disablewhen "{ xn__inputsuse_porous_diffuse_control_6sb == block } { xn__inputsuse_porous_diffuse_control_6sb == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
             name    "xn__inputsdiffuse_roughness_control_krb"
             label   "inputs:diffuse_roughness"
             type    string
@@ -184,7 +228,7 @@
     }
 
     group {
-        name    "folder2"
+        name    "folder_1"
         label   "Subsurface"
 
         parm {
@@ -215,6 +259,187 @@
                 "random walk"           "Random Walk"
             }
             parmtag { "usdvaluetype" "token" }
+        }
+        parm {
+            name    "xn__inputswalk_input_control_5fb"
+            label   "inputs:walk_input"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_input_41a"
+            label   "Random Walk Input"
+            type    string
+            default { "legacy" }
+            help    "Artist distance uses apparent albedo. Mean free path uses single-scatter albedo."
+            disablewhen "{ xn__inputswalk_input_control_5fb == block } { xn__inputswalk_input_control_5fb == none }"
+            menu {
+                "legacy"                    "Legacy"
+                "artist distance"           "Artist Distance"
+                "physical mean free path"   "Physical Mean Free Path"
+            }
+            parmtag { "usdvaluetype" "token" }
+        }
+        parm {
+            name    "xn__inputswalk_distance_mm_control_xpb"
+            label   "inputs:walk_distance_mm"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_distance_mm_wcb"
+            label   "Walk Distance (mm)"
+            type    color
+            size    3
+            default { "1" "1" "1" }
+            help    "RGB distance in millimetres. The selected input defines how it is used."
+            disablewhen "{ xn__inputswalk_distance_mm_control_xpb == block } { xn__inputswalk_distance_mm_control_xpb == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "color3f" }
+        }
+        parm {
+            name    "xn__inputswalk_anisotropy_control_bob"
+            label   "inputs:walk_anisotropy"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_anisotropy_99a"
+            label   "Walk Direction Bias"
+            type    float
+            default { "0" }
+            help    "Zero scatters evenly. Positive values favour forward scattering."
+            disablewhen "{ xn__inputswalk_anisotropy_control_bob == block } { xn__inputswalk_anisotropy_control_bob == none }"
+            range   { -0.5 0.8 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__inputswalk_exit_ior_control_1kb"
+            label   "inputs:walk_exit_ior"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_exit_ior_06a"
+            label   "Walk Exit IOR"
+            type    float
+            default { "1" }
+            help    "Relative index of refraction at the exit boundary."
+            disablewhen "{ xn__inputswalk_exit_ior_control_1kb == block } { xn__inputswalk_exit_ior_control_1kb == none }"
+            range   { 1 2.5 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__inputswalk_exit_roughness_control_tub"
+            label   "inputs:walk_exit_roughness"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_exit_roughness_shb"
+            label   "Walk Exit Roughness (0–1)"
+            type    float
+            default { "0" }
+            help    "Roughness at the exit boundary."
+            disablewhen "{ xn__inputswalk_exit_roughness_control_tub == block } { xn__inputswalk_exit_roughness_control_tub == none }"
+            range   { 0 1 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__inputswalk_interior_color_control_tub"
+            label   "inputs:walk_interior_color"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_interior_color_shb"
+            label   "Walk Interior Color"
+            type    color
+            size    3
+            default { "1" "1" "1" }
+            help    "Map position-dependent pigment such as veins."
+            disablewhen "{ xn__inputswalk_interior_color_control_tub == block } { xn__inputswalk_interior_color_control_tub == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "color3f" }
+        }
+        parm {
+            name    "xn__inputswalk_interior_density_control_2xb"
+            label   "inputs:walk_interior_density"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_interior_density_1kb"
+            label   "Walk Interior Density"
+            type    float
+            default { "1" }
+            help    "Multiplies map density. The result is limited to 0–1, where 1 is the reference density."
+            disablewhen "{ xn__inputswalk_interior_density_control_2xb == block } { xn__inputswalk_interior_density_control_2xb == none }"
+            range   { 0 1 }
+            parmtag { "usdvaluetype" "float" }
         }
         parm {
             name    "xn__inputsscattering_color_control_xpb"
@@ -362,7 +587,7 @@
     }
 
     group {
-        name    "folder3"
+        name    "folder_2"
         label   "Specular"
 
         parm {
@@ -437,6 +662,56 @@
                 "GGX"       "GGX"
             }
             parmtag { "usdvaluetype" "token" }
+        }
+        parm {
+            name    "xn__inputssecondary_specular_control_6sb"
+            label   "inputs:secondary_specular"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputssecondary_specular_5fb"
+            label   "Secondary Specular"
+            type    float
+            default { "0" }
+            help    "the share of the specular reflection that uses the secondary roughness, for skin and other surfaces with a sharp and a broad highlight. 0 is off"
+            disablewhen "{ xn__inputssecondary_specular_control_6sb == block } { xn__inputssecondary_specular_control_6sb == none }"
+            range   { 0 1 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__inputssecondary_roughness_control_tub"
+            label   "inputs:secondary_roughness"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputssecondary_roughness_shb"
+            label   "Secondary Roughness"
+            type    float
+            default { "0.5" }
+            help    "the roughness of the secondary specular reflection"
+            disablewhen "{ xn__inputssecondary_roughness_control_tub == block } { xn__inputssecondary_roughness_control_tub == none }"
+            range   { 0 1 }
+            parmtag { "usdvaluetype" "float" }
         }
         parm {
             name    "xn__inputsrefractive_index_control_xpb"
@@ -542,12 +817,13 @@
     }
 
     group {
-        name    "folder4"
+        name    "folder_3"
         label   "Coat & Layers"
 
         groupcollapsible {
             name    "_ui_moisture"
             label   "Moisture"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_moisture_control_1kb"
@@ -750,6 +1026,7 @@
         groupcollapsible {
             name    "_ui_iridescence"
             label   "Iridescence"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsiridescence_control_shb"
@@ -1063,12 +1340,13 @@
     }
 
     group {
-        name    "folder5"
+        name    "folder_4"
         label   "Fuzz & Flakes"
 
         groupcollapsible {
             name    "_ui_fuzz"
             label   "Fuzz"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_fuzz_control_jeb"
@@ -1169,6 +1447,107 @@
                 parmtag { "usdvaluetype" "color3f" }
             }
             parm {
+                name    "xn__inputsuse_ltc_sheen_control_1kb"
+                label   "inputs:use_ltc_sheen"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsuse_ltc_sheen_06a"
+                label   "Use LTC Sheen"
+                type    toggle
+                default { "0" }
+                help    "Use LTC for the sheen lobe."
+                disablewhen "{ xn__inputsuse_ltc_sheen_control_1kb == block } { xn__inputsuse_ltc_sheen_control_1kb == none }"
+                parmtag { "usdvaluetype" "bool" }
+            }
+            parm {
+                name    "xn__inputsfuzz_structure_control_omb"
+                label   "inputs:fuzz_structure"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsfuzz_structure_n8a"
+                label   "Fuzz Structure"
+                type    string
+                default { "sheen" }
+                help    "Sheen keeps the velvet highlight. Flakes lie flat like graphite or metallic pigment. Threads run along the surface like silk or satin. LTC sheen and absorbing fibers only affect the sheen."
+                disablewhen "{ xn__inputsfuzz_structure_control_omb == block } { xn__inputsfuzz_structure_control_omb == none }"
+                menu {
+                    "sheen"     "Sheen"
+                    "flakes"    "Flakes"
+                    "threads"   "Threads"
+                }
+                parmtag { "usdvaluetype" "token" }
+            }
+            parm {
+                name    "xn__inputsfuzz_density_control_fjb"
+                label   "inputs:fuzz_density"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsfuzz_density_e5a"
+                label   "Fuzz Density"
+                type    float
+                default { "1" }
+                help    "How much of the surface the flakes or threads hide. At 1 about a third still shows through, at 4 almost nothing."
+                disablewhen "{ xn__inputsfuzz_density_control_fjb == block } { xn__inputsfuzz_density_control_fjb == none }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "float" }
+            }
+            parm {
+                name    "xn__inputsfuzz_thread_angle_control_krb"
+                label   "inputs:fuzz_thread_angle"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsfuzz_thread_angle_jeb"
+                label   "Fuzz Thread Angle"
+                type    float
+                default { "0" }
+                help    "Direction of the threads in degrees from the U direction. Use a map for woven patterns."
+                disablewhen "{ xn__inputsfuzz_thread_angle_control_krb == block } { xn__inputsfuzz_thread_angle_control_krb == none }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "float" }
+            }
+            parm {
                 name    "xn__inputsuse_absorbing_fuzz_fibers_control_l4b"
                 label   "inputs:use_absorbing_fuzz_fibers"
                 type    string
@@ -1244,6 +1623,7 @@
         groupcollapsible {
             name    "_ui_glitter"
             label   "Glitter"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_glitter_control_fjb"
@@ -1900,7 +2280,7 @@
     }
 
     group {
-        name    "folder6"
+        name    "folder_5"
         label   "Normal"
 
         parm {
@@ -1952,9 +2332,32 @@
             range   { 0 1 }
             parmtag { "usdvaluetype" "float" }
         }
+        parm {
+            name    "xn__inputsmicrofacet_normals_control_6sb"
+            label   "inputs:microfacet_normals"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmicrofacet_normals_5fb"
+            label   "Microfacet Normals"
+            type    toggle
+            default { "0" }
+            help    "Treats strong bumps as tiny facets that shadow and reflect each other instead of bending the normal until the reflection fits. Keeps the shape of highlights on deep relief such as chisel marks, hammered metal and coarse weave. Mild bumps look best with this off."
+            disablewhen "{ xn__inputsmicrofacet_normals_control_6sb == block } { xn__inputsmicrofacet_normals_control_6sb == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
         groupcollapsible {
             name    "_ui_anti_aliasing"
             label   "Anti-aliasing"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsnormal_AA_strategy_control_6sb"
@@ -2009,12 +2412,38 @@
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "float" }
             }
+            parm {
+                name    "xn__inputsnormal_variance_control_bob"
+                label   "inputs:normal_variance"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsnormal_variance_99a"
+                label   "Normal Variance"
+                type    vector
+                size    3
+                default { "0" "0" "0" }
+                help    "Bumps lost to mip-mapping, for the 'directional' strategy. Connect a NormalVarianceMap reading the same bumps as 'input normal'."
+                disablewhen "{ xn__inputsnormal_variance_control_bob == block } { xn__inputsnormal_variance_control_bob == none }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "vector3f" }
+            }
         }
 
     }
 
     group {
-        name    "folder7"
+        name    "folder_6"
         label   "Emission"
 
         parm {
@@ -2068,7 +2497,7 @@
     }
 
     group {
-        name    "folder8"
+        name    "folder_7"
         label   "Advanced"
 
         parm {

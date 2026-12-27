@@ -80,6 +80,50 @@
             parmtag { "usdvaluetype" "color3f" }
         }
         parm {
+            name    "xn__inputsuse_eon_control_99a"
+            label   "inputs:use_eon"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsuse_eon_8wa"
+            label   "Use EON Diffuse"
+            type    toggle
+            default { "0" }
+            help    "Use EON for rough diffuse shading."
+            disablewhen "{ xn__inputsuse_eon_control_99a == block } { xn__inputsuse_eon_control_99a == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__inputsuse_porous_diffuse_control_6sb"
+            label   "inputs:use_porous_diffuse"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsuse_porous_diffuse_5fb"
+            label   "Use Porous Diffuse"
+            type    toggle
+            default { "0" }
+            help    "Chalk, dust, dry clay and raw pigment. Diffuse roughness sets how loose the grains are and the albedo stays the color of the surface. Replaces EON. Zero roughness is Lambertian."
+            disablewhen "{ xn__inputsuse_porous_diffuse_control_6sb == block } { xn__inputsuse_porous_diffuse_control_6sb == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
             name    "xn__inputsdiffuse_roughness_control_krb"
             label   "inputs:diffuse_roughness"
             type    string
@@ -186,12 +230,13 @@
     }
 
     group {
-        name    "folder2"
+        name    "folder_1"
         label   "Specular"
 
         groupcollapsible {
             name    "_ui_fabric"
             label   "Fabric"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_specular_control_1kb"
@@ -366,6 +411,7 @@
         groupcollapsible {
             name    "_ui_threads"
             label   "Threads"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputswarp_thread_direction_control_2xb"
@@ -448,12 +494,13 @@
     }
 
     group {
-        name    "folder3"
+        name    "folder_2"
         label   "Fuzz & Flakes"
 
         groupcollapsible {
             name    "_ui_fuzz"
             label   "Fuzz"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_fuzz_control_jeb"
@@ -554,6 +601,107 @@
                 parmtag { "usdvaluetype" "color3f" }
             }
             parm {
+                name    "xn__inputsuse_ltc_sheen_control_1kb"
+                label   "inputs:use_ltc_sheen"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsuse_ltc_sheen_06a"
+                label   "Use LTC Sheen"
+                type    toggle
+                default { "0" }
+                help    "Use LTC for the sheen lobe."
+                disablewhen "{ xn__inputsuse_ltc_sheen_control_1kb == block } { xn__inputsuse_ltc_sheen_control_1kb == none }"
+                parmtag { "usdvaluetype" "bool" }
+            }
+            parm {
+                name    "xn__inputsfuzz_structure_control_omb"
+                label   "inputs:fuzz_structure"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsfuzz_structure_n8a"
+                label   "Fuzz Structure"
+                type    string
+                default { "sheen" }
+                help    "Sheen keeps the velvet highlight. Flakes lie flat like graphite or metallic pigment. Threads run along the surface like silk or satin. LTC sheen and absorbing fibers only affect the sheen."
+                disablewhen "{ xn__inputsfuzz_structure_control_omb == block } { xn__inputsfuzz_structure_control_omb == none }"
+                menu {
+                    "sheen"     "Sheen"
+                    "flakes"    "Flakes"
+                    "threads"   "Threads"
+                }
+                parmtag { "usdvaluetype" "token" }
+            }
+            parm {
+                name    "xn__inputsfuzz_density_control_fjb"
+                label   "inputs:fuzz_density"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsfuzz_density_e5a"
+                label   "Fuzz Density"
+                type    float
+                default { "1" }
+                help    "How much of the surface the flakes or threads hide. At 1 about a third still shows through, at 4 almost nothing."
+                disablewhen "{ xn__inputsfuzz_density_control_fjb == block } { xn__inputsfuzz_density_control_fjb == none }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "float" }
+            }
+            parm {
+                name    "xn__inputsfuzz_thread_angle_control_krb"
+                label   "inputs:fuzz_thread_angle"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsfuzz_thread_angle_jeb"
+                label   "Fuzz Thread Angle"
+                type    float
+                default { "0" }
+                help    "Direction of the threads in degrees from the U direction. Use a map for woven patterns."
+                disablewhen "{ xn__inputsfuzz_thread_angle_control_krb == block } { xn__inputsfuzz_thread_angle_control_krb == none }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "float" }
+            }
+            parm {
                 name    "xn__inputsuse_absorbing_fuzz_fibers_control_l4b"
                 label   "inputs:use_absorbing_fuzz_fibers"
                 type    string
@@ -629,6 +777,7 @@
         groupcollapsible {
             name    "_ui_glitter"
             label   "Glitter"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_glitter_control_fjb"
@@ -1285,7 +1434,7 @@
     }
 
     group {
-        name    "folder4"
+        name    "folder_3"
         label   "Normal"
 
         parm {
@@ -1340,7 +1489,7 @@
     }
 
     group {
-        name    "folder5"
+        name    "folder_4"
         label   "Emission"
 
         parm {
@@ -1394,7 +1543,7 @@
     }
 
     group {
-        name    "folder6"
+        name    "folder_5"
         label   "Advanced"
 
         parm {

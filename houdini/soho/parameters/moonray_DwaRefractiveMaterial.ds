@@ -221,7 +221,7 @@
     }
 
     group {
-        name    "folder2"
+        name    "folder_1"
         label   "Specular"
 
         parm {
@@ -401,12 +401,13 @@
     }
 
     group {
-        name    "folder3"
+        name    "folder_2"
         label   "Coat & Layers"
 
         groupcollapsible {
             name    "_ui_clearcoat"
             label   "Clearcoat"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_clearcoat_control_omb"
@@ -532,6 +533,72 @@
                 disablewhen "{ xn__inputsclearcoat_roughness_control_tub == block } { xn__inputsclearcoat_roughness_control_tub == none }"
                 range   { 0 1 }
                 parmtag { "usdvaluetype" "float" }
+            }
+            parm {
+                name    "xn__inputsclearcoat_roughening_control_gwb"
+                label   "inputs:clearcoat_roughening"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsclearcoat_roughening_fjb"
+                label   "Clearcoat Roughening"
+                type    toggle
+                default { "0" }
+                help    "Blur underlying reflections using coat roughness and refractive index. No extra blur at IOR 1."
+                disablewhen "{ xn__inputsclearcoat_roughening_control_gwb == block } { xn__inputsclearcoat_roughening_control_gwb == none }"
+                parmtag { "usdvaluetype" "bool" }
+            }
+            parm {
+                name    "xn__inputsclearcoat_darkening_control_tub"
+                label   "inputs:clearcoat_darkening"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsclearcoat_darkening_shb"
+                label   "Clearcoat Darkening"
+                type    toggle
+                default { "0" }
+                help    "light that is reflected between the clearcoat and the diffuse or metallic surface below makes the color of that surface darker and more saturated"
+                disablewhen "{ xn__inputsclearcoat_darkening_control_tub == block } { xn__inputsclearcoat_darkening_control_tub == none }"
+                parmtag { "usdvaluetype" "bool" }
+            }
+            parm {
+                name    "xn__inputsclearcoat_internal_reflections_control_qdc"
+                label   "inputs:clearcoat_internal_reflections"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsclearcoat_internal_reflections_pzb"
+                label   "Clearcoat Internal Reflections"
+                type    toggle
+                default { "0" }
+                help    "keeps the light that a bending clearcoat reflects back down onto a metallic or specular surface. Satin and rough metal below the clearcoat stay brighter and more saturated. Needs 'clearcoat bending'"
+                disablewhen "{ xn__inputsclearcoat_internal_reflections_control_qdc == block } { xn__inputsclearcoat_internal_reflections_control_qdc == none }"
+                parmtag { "usdvaluetype" "bool" }
             }
             parm {
                 name    "xn__inputsclearcoat_thickness_control_tub"
@@ -682,6 +749,7 @@
         groupcollapsible {
             name    "_ui_iridescence"
             label   "Iridescence"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsiridescence_control_shb"
@@ -995,12 +1063,13 @@
     }
 
     group {
-        name    "folder4"
+        name    "folder_3"
         label   "Fuzz & Flakes"
 
         groupcollapsible {
             name    "_ui_fuzz"
             label   "Fuzz"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_fuzz_control_jeb"
@@ -1101,6 +1170,107 @@
                 parmtag { "usdvaluetype" "color3f" }
             }
             parm {
+                name    "xn__inputsuse_ltc_sheen_control_1kb"
+                label   "inputs:use_ltc_sheen"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsuse_ltc_sheen_06a"
+                label   "Use LTC Sheen"
+                type    toggle
+                default { "0" }
+                help    "Use LTC for the sheen lobe."
+                disablewhen "{ xn__inputsuse_ltc_sheen_control_1kb == block } { xn__inputsuse_ltc_sheen_control_1kb == none }"
+                parmtag { "usdvaluetype" "bool" }
+            }
+            parm {
+                name    "xn__inputsfuzz_structure_control_omb"
+                label   "inputs:fuzz_structure"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsfuzz_structure_n8a"
+                label   "Fuzz Structure"
+                type    string
+                default { "sheen" }
+                help    "Sheen keeps the velvet highlight. Flakes lie flat like graphite or metallic pigment. Threads run along the surface like silk or satin. LTC sheen and absorbing fibers only affect the sheen."
+                disablewhen "{ xn__inputsfuzz_structure_control_omb == block } { xn__inputsfuzz_structure_control_omb == none }"
+                menu {
+                    "sheen"     "Sheen"
+                    "flakes"    "Flakes"
+                    "threads"   "Threads"
+                }
+                parmtag { "usdvaluetype" "token" }
+            }
+            parm {
+                name    "xn__inputsfuzz_density_control_fjb"
+                label   "inputs:fuzz_density"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsfuzz_density_e5a"
+                label   "Fuzz Density"
+                type    float
+                default { "1" }
+                help    "How much of the surface the flakes or threads hide. At 1 about a third still shows through, at 4 almost nothing."
+                disablewhen "{ xn__inputsfuzz_density_control_fjb == block } { xn__inputsfuzz_density_control_fjb == none }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "float" }
+            }
+            parm {
+                name    "xn__inputsfuzz_thread_angle_control_krb"
+                label   "inputs:fuzz_thread_angle"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsfuzz_thread_angle_jeb"
+                label   "Fuzz Thread Angle"
+                type    float
+                default { "0" }
+                help    "Direction of the threads in degrees from the U direction. Use a map for woven patterns."
+                disablewhen "{ xn__inputsfuzz_thread_angle_control_krb == block } { xn__inputsfuzz_thread_angle_control_krb == none }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "float" }
+            }
+            parm {
                 name    "xn__inputsuse_absorbing_fuzz_fibers_control_l4b"
                 label   "inputs:use_absorbing_fuzz_fibers"
                 type    string
@@ -1176,7 +1346,7 @@
     }
 
     group {
-        name    "folder5"
+        name    "folder_4"
         label   "Normal"
 
         parm {
@@ -1228,9 +1398,32 @@
             range   { 0 1 }
             parmtag { "usdvaluetype" "float" }
         }
+        parm {
+            name    "xn__inputsmicrofacet_normals_control_6sb"
+            label   "inputs:microfacet_normals"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputsmicrofacet_normals_5fb"
+            label   "Microfacet Normals"
+            type    toggle
+            default { "0" }
+            help    "Treats strong bumps as tiny facets that shadow and reflect each other instead of bending the normal until the reflection fits. Keeps the shape of highlights on deep relief such as chisel marks, hammered metal and coarse weave. Mild bumps look best with this off."
+            disablewhen "{ xn__inputsmicrofacet_normals_control_6sb == block } { xn__inputsmicrofacet_normals_control_6sb == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
         groupcollapsible {
             name    "_ui_anti_aliasing"
             label   "Anti-aliasing"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsnormal_AA_strategy_control_6sb"
@@ -1285,12 +1478,38 @@
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "float" }
             }
+            parm {
+                name    "xn__inputsnormal_variance_control_bob"
+                label   "inputs:normal_variance"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsnormal_variance_99a"
+                label   "Normal Variance"
+                type    vector
+                size    3
+                default { "0" "0" "0" }
+                help    "Bumps lost to mip-mapping, for the 'directional' strategy. Connect a NormalVarianceMap reading the same bumps as 'input normal'."
+                disablewhen "{ xn__inputsnormal_variance_control_bob == block } { xn__inputsnormal_variance_control_bob == none }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "vector3f" }
+            }
         }
 
     }
 
     group {
-        name    "folder6"
+        name    "folder_5"
         label   "Emission"
 
         parm {
@@ -1344,7 +1563,7 @@
     }
 
     group {
-        name    "folder7"
+        name    "folder_6"
         label   "Advanced"
 
         parm {
