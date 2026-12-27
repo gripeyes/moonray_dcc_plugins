@@ -6639,6 +6639,39 @@
                 "order": 37,
                 "help": "The radius of the DiskLight."
             },
+            "use_shaping": {
+                "moonray_name": "use_shaping",
+                "moonray_type": "Bool",
+                "default_value": [
+                    false
+                ],
+                "houdini_name": "use_shaping",
+                "houdini_label": "Use Shaping",
+                "order": 38,
+                "help": "Use circular cone and emission focus instead of the square spread filter. Spread sets the half angle from 0 to 90 degrees."
+            },
+            "emission_focus": {
+                "moonray_name": "emission_focus",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.0
+                ],
+                "houdini_name": "emission_focus",
+                "houdini_label": "Emission Focus",
+                "order": 39,
+                "help": "Higher values focus the light along its normal. Zero keeps a broad beam."
+            },
+            "cone_softness": {
+                "moonray_name": "cone_softness",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.0
+                ],
+                "houdini_name": "cone_softness",
+                "houdini_label": "Cone Softness",
+                "order": 40,
+                "help": "Fraction of the cone softened at its edge, from zero to one."
+            },
             "spread": {
                 "moonray_name": "spread",
                 "moonray_type": "Float",
@@ -6647,7 +6680,7 @@
                 ],
                 "houdini_name": "spread",
                 "houdini_label": "Spread",
-                "order": 38,
+                "order": 41,
                 "help": "The directionality of light emission. 1 is completely diffuse hemisphere. 0 is parallel to normal of light."
             },
             "sidedness": {
@@ -6658,7 +6691,7 @@
                 ],
                 "houdini_name": "sidedness",
                 "houdini_label": "Sidedness",
-                "order": 39,
+                "order": 42,
                 "help": "When set to 0 (regular), light is emitted from the front-facing surface of the disk. When set to 1 (reverse), light is emitted from the back-facing surface of the disk. When set to 2 (2-sided), light is emitted from both surfaces of the disk. ",
                 "menu": [
                     "regular",
@@ -6679,7 +6712,7 @@
                 ],
                 "houdini_name": "clear_radius",
                 "houdini_label": "Clear Radius",
-                "order": 40,
+                "order": 43,
                 "help": "Shadows less than this distance from the light are ignored. Setting this value to 0.0 or less effectively disables this feature."
             },
             "clear_radius_falloff_distance": {
@@ -6690,7 +6723,7 @@
                 ],
                 "houdini_name": "clear_radius_falloff_distance",
                 "houdini_label": "Clear Radius Falloff Distance",
-                "order": 41,
+                "order": 44,
                 "help": "Distance over which the shadows fall off. Shadows are fully visible at a distance clear_radius + clear_radius_falloff_distance from the light, and fully invisble at a distance clear_radius from the light."
             },
             "clear_radius_interpolation_type": {
@@ -6701,7 +6734,7 @@
                 ],
                 "houdini_name": "clear_radius_interpolation_type",
                 "houdini_label": "Clear Radius Interpolation Type",
-                "order": 42,
+                "order": 45,
                 "help": "Interpolation type to use for the clear radius shadow falloff.",
                 "menu": [
                     "linear",
@@ -6756,6 +6789,9 @@
                 "normalized",
                 "apply_scene_scale",
                 "radius",
+                "use_shaping",
+                "emission_focus",
+                "cone_softness",
                 "spread",
                 "sidedness",
                 "clear_radius",
@@ -43475,6 +43511,39 @@
                 "order": 38,
                 "help": "The height of the rectangle, i.e. the size measured in the light's local y-direction."
             },
+            "use_shaping": {
+                "moonray_name": "use_shaping",
+                "moonray_type": "Bool",
+                "default_value": [
+                    false
+                ],
+                "houdini_name": "use_shaping",
+                "houdini_label": "Use Shaping",
+                "order": 39,
+                "help": "Use circular cone and emission focus instead of the square spread filter. Spread sets the half angle from 0 to 90 degrees."
+            },
+            "emission_focus": {
+                "moonray_name": "emission_focus",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.0
+                ],
+                "houdini_name": "emission_focus",
+                "houdini_label": "Emission Focus",
+                "order": 40,
+                "help": "Higher values focus the light along its normal. Zero keeps a broad beam."
+            },
+            "cone_softness": {
+                "moonray_name": "cone_softness",
+                "moonray_type": "Float",
+                "default_value": [
+                    0.0
+                ],
+                "houdini_name": "cone_softness",
+                "houdini_label": "Cone Softness",
+                "order": 41,
+                "help": "Fraction of the cone softened at its edge, from zero to one."
+            },
             "spread": {
                 "moonray_name": "spread",
                 "moonray_type": "Float",
@@ -43483,7 +43552,7 @@
                 ],
                 "houdini_name": "spread",
                 "houdini_label": "Spread",
-                "order": 39,
+                "order": 42,
                 "help": "The directionality of light emission. 1 is completely diffuse hemisphere. 0 is parallel to normal of light."
             },
             "sidedness": {
@@ -43494,7 +43563,7 @@
                 ],
                 "houdini_name": "sidedness",
                 "houdini_label": "Sidedness",
-                "order": 40,
+                "order": 43,
                 "help": "When set to 0 (regular), light is emitted from the front-facing surface of the disk. When set to 1 (reverse), light is emitted from the back-facing surface of the disk. When set to 2 (2-sided), light is emitted from both surfaces of the disk.",
                 "menu": [
                     "regular",
@@ -43515,7 +43584,7 @@
                 ],
                 "houdini_name": "clear_radius",
                 "houdini_label": "Clear Radius",
-                "order": 41,
+                "order": 44,
                 "help": "Shadows less than this distance from the light are ignored. Setting this value to 0.0 or less effectively disables this feature."
             },
             "clear_radius_falloff_distance": {
@@ -43526,7 +43595,7 @@
                 ],
                 "houdini_name": "clear_radius_falloff_distance",
                 "houdini_label": "Clear Radius Falloff Distance",
-                "order": 42,
+                "order": 45,
                 "help": "Distance over which the shadows fall off. Shadows are fully visible at a distance clear_radius + clear_radius_falloff_distance from the light, and fully invisble at a distance clear_radius from the light."
             },
             "clear_radius_interpolation_type": {
@@ -43537,7 +43606,7 @@
                 ],
                 "houdini_name": "clear_radius_interpolation_type",
                 "houdini_label": "Clear Radius Interpolation Type",
-                "order": 43,
+                "order": 46,
                 "help": "Interpolation type to use for the clear radius shadow falloff.",
                 "menu": [
                     "linear",
@@ -43593,6 +43662,9 @@
                 "apply_scene_scale",
                 "width",
                 "height",
+                "use_shaping",
+                "emission_focus",
+                "cone_softness",
                 "spread",
                 "clear_radius",
                 "clear_radius_falloff_distance",

@@ -402,6 +402,78 @@
             parmtag { "usdvaluetype" "float" }
         }
         parm {
+            name    "xn__moonrayuse_shaping_control_gjb"
+            label   "moonray:use_shaping"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonrayuse_shaping_f5a"
+            label   "Use Shaping"
+            type    toggle
+            default { "0" }
+            help    "Use circular cone and emission focus instead of the square spread filter. Spread sets the half angle from 0 to 90 degrees."
+            disablewhen "{ xn__moonrayuse_shaping_control_gjb == block } { xn__moonrayuse_shaping_control_gjb == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__moonrayemission_focus_control_cob"
+            label   "moonray:emission_focus"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonrayemission_focus_bbb"
+            label   "Emission Focus"
+            type    float
+            default { "0" }
+            help    "Higher values focus the light along its normal. Zero keeps a broad beam."
+            disablewhen "{ xn__moonrayemission_focus_control_cob == block } { xn__moonrayemission_focus_control_cob == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__moonraycone_softness_control_pmb"
+            label   "moonray:cone_softness"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraycone_softness_o8a"
+            label   "Cone Softness"
+            type    float
+            default { "0" }
+            help    "Fraction of the cone softened at its edge, from zero to one."
+            disablewhen "{ xn__moonraycone_softness_control_pmb == block } { xn__moonraycone_softness_control_pmb == none }"
+            range   { 0 1 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
             name    "xn__moonrayspread_control_bbb"
             label   "moonray:spread"
             type    string
@@ -423,7 +495,7 @@
             default { "1" }
             help    "The directionality of light emission. 1 is completely diffuse hemisphere. 0 is parallel to normal of light."
             disablewhen "{ xn__moonrayspread_control_bbb == block } { xn__moonrayspread_control_bbb == none }"
-            range   { 0 10 }
+            range   { 0 1 }
             parmtag { "usdvaluetype" "float" }
         }
         parm {
