@@ -2619,7 +2619,7 @@
         label   "Sampling Mode"
         type    string
         default { "uniform" }
-        help    "Controls which sampling scheme to use: uniform or adaptive."
+        help    "On the active Render Settings node, choose Set or Create for this property, then choose Adaptive. Uniform uses Pixel Samples. Adaptive uses Min Adaptive Samples, Max Adaptive Samples and Target Adaptive Error."
         disablewhen "{ xn__moonraysceneVariablesampling_mode_control_v7bn == block } { xn__moonraysceneVariablesampling_mode_control_v7bn == none }"
         menu {
             "uniform"   "Uniform"
@@ -2647,7 +2647,7 @@
         label   "Min Adaptive Samples"
         type    integer
         default { "16" }
-        help    "This is the minimum number of samples taken per pixel before enabling adaptive sampling. A larger number of samples may prevent the adaptive sampler from prematurely identifying an area as converged but may incur a longer running time."
+        help    "Minimum samples per pixel before checking for convergence in Adaptive mode. Increasing this can prevent early convergence in noisy areas."
         disablewhen "{ xn__moonraysceneVariablemin_adaptive_samples_control_9jcn == block } { xn__moonraysceneVariablemin_adaptive_samples_control_9jcn == none }"
         range   { 0 10 }
         parmtag { "usdvaluetype" "int" }
@@ -2672,7 +2672,7 @@
         label   "Max Adaptive Samples"
         type    integer
         default { "4096" }
-        help    "When adaptive sampling is turned on, this represents the max number of samples we can throw at a pixel. It's best to err on the high side since adaptive sampling will cull out samples where they're not needed based on the target adaptive error, in which case we should rarely hit the max samples value."
+        help    "Maximum samples per pixel in Adaptive mode, clamped to at least Min Adaptive Samples. Sampling stops at this cap even if the target error has not been reached."
         disablewhen "{ xn__moonraysceneVariablemax_adaptive_samples_control_9jcn == block } { xn__moonraysceneVariablemax_adaptive_samples_control_9jcn == none }"
         range   { 0 10 }
         parmtag { "usdvaluetype" "int" }
@@ -2697,7 +2697,7 @@
         label   "Target Adaptive Error"
         type    float
         default { "10" }
-        help    "When adaptive sampling is turned on, this represents the desired quality of the output images. Lower values will give higher quality but take longer to render. Higher values will give lower quality but render quicker."
+        help    "Error threshold for convergence in Adaptive mode. Lower values usually reduce noise and take longer, up to Max Adaptive Samples."
         disablewhen "{ xn__moonraysceneVariabletarget_adaptive_error_control_wlcn == block } { xn__moonraysceneVariabletarget_adaptive_error_control_wlcn == none }"
         range   { 0 10 }
         parmtag { "usdvaluetype" "float" }
