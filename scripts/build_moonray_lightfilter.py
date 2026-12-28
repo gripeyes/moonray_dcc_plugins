@@ -23,6 +23,7 @@ FILTERS = (
     ('CookieLightFilter_v2', 'Cookie'),
     ('ColorRampLightFilter', 'Color Ramp'),
     ('DecayLightFilter', 'Decay'),
+    ('IntensityLightFilter', 'Intensity'),
     ('VdbLightFilter', 'VDB'),
 )
 
@@ -52,8 +53,24 @@ MENUS = {
     'CookieLightFilter_v2_outside_projection': ('Black', 'White', 'Default'),
     'ColorRampLightFilter_mode': ('Radial', 'Directional'),
     'ColorRampLightFilter_wrap_mode': ('Extend', 'Mirror'),
+    'IntensityLightFilter_light_path_selection': (
+        'All Light Paths', 'All Indirect', 'Indirect, First Bounce', 'Indirect Diffuse',
+        'Indirect Diffuse, First Bounce', 'Indirect Specular', 'Indirect Specular, First Bounce'),
     'VdbLightFilter_vdb_interpolation_type': ('Point', 'Box', 'Quadratic'),
     'VdbLightFilter_blur_type': ('Gaussian', 'Circular'),
+}
+
+LABELS = {
+    'on': 'Enable', 'use_light_xform': 'Follow Light', 'use_xform': 'Use Own Transform',
+    'projector_type': 'Projection', 'projector_focal_distance': 'Distance', 'projector_width': 'Width',
+    'projector_height': 'Height', 'projector_focal': 'Focal Length',
+    'projector_film_width_aperture': 'Film Width', 'projector_pixel_aspect_ratio': 'Aspect Ratio',
+    'edge': 'Edge Softness', 'edge_scale_top': 'Top Edge Softness', 'edge_scale_bottom': 'Bottom Edge Softness',
+    'edge_scale_left': 'Left Edge Softness', 'edge_scale_right': 'Right Edge Softness',
+    'size_top': 'Open Top', 'size_bottom': 'Open Bottom', 'size_left': 'Open Left', 'size_right': 'Open Right',
+    'radius': 'Corner Radius', 'density': 'Filter Strength', 'light_path_selection': 'Affects',
+    'falloff_near': 'Fade In Near the Light', 'near_start': 'Dark Until', 'near_end': 'Full Brightness From',
+    'falloff_far': 'Fade Out Far Away', 'far_start': 'Full Brightness Until', 'far_end': 'Dark From',
 }
 
 MODULE = '''
@@ -155,9 +172,17 @@ VDB filters have their own transform. Barn Door, Color Ramp and Decay filters
 follow the light; turn off Use Light Xform (Barn Door) or turn on Use Xform
 (Color Ramp) to move them freely.
 
+Intensity changes the light for all or only for indirect light paths. It has
+no outline.
+
 Rod darkens the surfaces inside its box. It does not cast a shadow, so place
 it over the surfaces to darken and not in front of the light.
 '''
+
+
+def parm_is_light_setting(name):
+    # Shown once, as Intensity Near Distance on the light itself
+    return name == 'intensity_near_distance'
 
 
 def filter_templates(name):
@@ -168,6 +193,8 @@ def filter_templates(name):
 
     def convert(templates):
         for template in templates:
+            if parm_is_light_setting(template.name()):
+                continue
             if isinstance(template, hou.FolderParmTemplate):
                 yield from convert(template.parmTemplates())
                 continue
@@ -175,13 +202,17 @@ def filter_templates(name):
             parm = template.name()
             help_text = metadata.get(parm, {}).get('help', '')
             template.setName(name + '_' + parm)
+            template.setLabel(LABELS.get(parm, template.label()))
             template.setTags({**tags, **RAMPS.get(template.name(), {})})
             template.setHelp(help_text)
             if template.name() in MENUS:
                 labels = MENUS[template.name()]
+                default = template.defaultValue()
+                default = default if isinstance(default, int) else default[0]
                 template = hou.MenuParmTemplate(
                     template.name(), template.label(), [str(i) for i in range(len(labels))], labels,
-                    default_value=template.defaultValue()[0], help=help_text)
+                    # Named menu values start with the first one
+                    default_value=default if isinstance(default, int) else 0, help=help_text)
             elif template.name() in DEFAULTS:
                 value = DEFAULTS[template.name()]
                 template.setDefaultValue(value if isinstance(value, bool) else (value,))

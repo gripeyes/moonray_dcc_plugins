@@ -220,12 +220,18 @@ def vdb(parm):
     return shape
 
 
+def intensity(parm):
+    """Has no shape. It acts on every surface its light reaches."""
+    return Shape(follows_light=True)
+
+
 SHAPES = {
     'RodLightFilter': rod,
     'BarnDoorLightFilter': barndoor,
     'CookieLightFilter_v2': cookie,
     'ColorRampLightFilter': color_ramp,
     'DecayLightFilter': decay,
+    'IntensityLightFilter': intensity,
     'VdbLightFilter': vdb,
 }
 
@@ -339,7 +345,8 @@ class State(object):
 
         name = apply(position.dot(direction))[0]
         self.cursor.setParams(kwargs)
-        self.cursor.setLabel('%s: %.3f' % (label, node.evalParm(node.evalParm('filter') + '_' + name)))
+        parm = node.parm(node.evalParm('filter') + '_' + name)
+        self.cursor.setLabel('%s: %.3f' % (parm.description(), parm.eval()))
         self.cursor.show(True)
         return True
 

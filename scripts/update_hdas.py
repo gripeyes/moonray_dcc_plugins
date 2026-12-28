@@ -34,7 +34,9 @@ import subprocess
 
 import hou
 
-from solaris_panel_layout import arrange_area_light_panel, arrange_displacement_panel, arrange_material_panel
+from solaris_panel_layout import (
+    add_denoise, add_execution_mode, add_near_distance, arrange_area_light_panel, arrange_displacement_panel,
+    arrange_geometry_panel, arrange_material_panel, arrange_render_panel, simplify_light_panel)
 from pxr import Sdf, Sdr, Usd, UsdLux
 
 
@@ -2571,6 +2573,7 @@ class LopDialogScriptBuilder(object):
                     'primvars:moonray:',
                     added_parm_names,
                 )
+        group = arrange_geometry_panel(group)
         self.__save_ds_file(group, 'HdMoonrayRendererPlugin_Geometry.ds')
 
     def build_moonray_lights(self):
@@ -2610,6 +2613,9 @@ class LopDialogScriptBuilder(object):
             button.setScriptCallbackLanguage(hou.scriptLanguage.Python)
             group.insertAfter(spread.name(), button)
         arrange_area_light_panel(group)
+        add_near_distance(group, self.__create_control_parm(
+            'intensity_near_distance', 'inputs:moonray:', '', FLOAT))
+        simplify_light_panel(group)
         self.__save_ds_file(group, 'HdMoonrayRendererPlugin_Light.ds')
 
     def build_moonray_global(self):
@@ -2656,6 +2662,9 @@ class LopDialogScriptBuilder(object):
             if parm:
                 parm.setHelp(help_text)
                 group.replace(parm.name(), parm)
+        add_execution_mode(group, self.__create_control_parm('execution_mode', 'moonray:', '', 'String'))
+        add_denoise(group, self.__create_control_parm('denoise', 'moonray:', '', 'Bool'))
+        group = arrange_render_panel(group)
         self.__save_ds_file(group, 'HdMoonrayRendererPlugin_Global.ds')
 
     def build_moonray_renderVar(self):
