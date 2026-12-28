@@ -137,4 +137,18 @@ moonray_tools.create_light_filter(kwargs, 'VdbLightFilter', 'MoonRay VDB Light F
       <keyword>light filter</keyword>
     </keywordList>
   </tool>
+  <tool name="moonrayconnectmaterialcontrols" label="MoonRay Connect Material Controls" icon="VOP_null">
+    <helpText><![CDATA[Lets presets and plain values work on a textured material of the texture builder.]]></helpText>
+    <toolMenuContext name="network">
+      <contextNetType>VOP</contextNetType>
+    </toolMenuContext>
+    <toolSubmenu>MoonRay</toolSubmenu>
+    <script scriptType="python"><![CDATA[
+import moonray_tools
+moonray_tools.connect_material_controls(kwargs)
+]]></script>
+    <keywordList>
+      <keyword>MoonRay</keyword>
+    </keywordList>
+  </tool>
 </shelfDocument>

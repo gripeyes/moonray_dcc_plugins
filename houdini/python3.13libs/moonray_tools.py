@@ -58,3 +58,16 @@ def create_render_setup(kwargs):
         aovs.setDisplayFlag(True)
         settings.setCurrent(True, True)
     return settings, aovs, render
+
+
+def connect_material_controls(kwargs):
+    """Let presets and plain values work on the texture builder material that is open."""
+    import moonray_material_controls
+    material = kwargs['pane'].pwd()
+    controls = material.node('texture_controls')
+    if controls is None:
+        raise hou.NodeError('Open a material of the texture builder first.')
+    with hou.undos.group('Connect Material Controls'):
+        done = moonray_material_controls.connect(controls)
+    controls.setCurrent(True, True)
+    hou.ui.setStatusMessage('Connected: ' + ', '.join(done) if done else 'All controls are connected already.')
