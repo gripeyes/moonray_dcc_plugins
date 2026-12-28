@@ -39,25 +39,37 @@ def create_light_filter(kwargs, name, label):
 
 
 def create_render_setup(kwargs):
-    """Render settings, AOVs and a render node that are set up for MoonRay."""
+    """AOVs, their image file, render settings and a render node, set up for MoonRay."""
     network, source = _start(kwargs)
     with hou.undos.group('Create MoonRay Render'):
-        settings = network.createNode('rendersettings', 'moonray_settings')
-        _set(settings, 'moonray:execution_mode', 'auto')
-        _set(settings, 'moonray:sceneVariable:pixel_samples', 8)
         aovs = network.createNode('DW_MOONRAY::moonrayrendervars::1', 'moonray_aovs')
+        product = network.createNode('renderproduct', 'moonray_image')
+        settings = network.createNode('rendersettings', 'moonray_settings')
         render = network.createNode('usdrender_rop', 'moonray_render')
-        render.parm('renderer').set(RENDERER)
-        render.parm('rendersettings').set('`chs("../%s/primpath")`' % settings.name())
         previous = source
-        for node in (settings, aovs, render):
+        for node in (aovs, product, settings, render):
             if previous:
                 node.setInput(0, previous)
             node.moveToGoodPosition()
             previous = node
-        aovs.setDisplayFlag(True)
+
+        for name in ('beauty', 'alpha'):
+            aovs.parm('enable_' + name).set(True)
+        product.parm('primpath').set('/Render/Products/' + product.name())
+        product.parm('productType').set('raster')
+        product.parm('productName').set('$HIP/render/$HIPNAME.$F4.exr')
+        # Every AOV that is switched on goes into the image
+        product.parm('orderedVars').setExpression(
+            'hou.node("../%s").hdaModule().preview_vars(hou.node("../%s"))' % (aovs.name(), aovs.name()),
+            hou.exprLanguage.Python)
+        settings.parm('products').set('`chs("../%s/primpath")`' % product.name())
+        _set(settings, 'moonray:execution_mode', 'auto')
+        _set(settings, 'moonray:sceneVariable:pixel_samples', 8)
+        render.parm('renderer').set(RENDERER)
+        render.parm('rendersettings').set('`chs("../%s/primpath")`' % settings.name())
+        settings.setDisplayFlag(True)
         settings.setCurrent(True, True)
-    return settings, aovs, render
+    return aovs, product, settings, render
 
 
 def connect_material_controls(kwargs):
