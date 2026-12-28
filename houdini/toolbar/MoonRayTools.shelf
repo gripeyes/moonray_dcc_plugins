@@ -16,4 +16,125 @@ moonray_material_builder.create_moonray_material_builder(kwargs)
       <keyword>material builder</keyword>
     </keywordList>
   </tool>
+  <tool name="moonrayrendersetup" label="MoonRay Render" icon="ROP_usdrender">
+    <helpText><![CDATA[Render settings, AOVs and a render node for MoonRay.]]></helpText>
+    <toolMenuContext name="network">
+      <contextNetType>LOP</contextNetType>
+    </toolMenuContext>
+    <toolSubmenu>MoonRay</toolSubmenu>
+    <script scriptType="python"><![CDATA[
+import moonray_tools
+moonray_tools.create_render_setup(kwargs)
+]]></script>
+    <keywordList>
+      <keyword>MoonRay</keyword>
+      <keyword>ROP</keyword>
+      <keyword>GPU</keyword>
+    </keywordList>
+  </tool>
+  <tool name="moonrayrodlightfilter" label="MoonRay Rod Light Filter" icon="LOP_karmablockerlightfilter">
+    <helpText><![CDATA[Darken or tint the surfaces inside a rounded box.]]></helpText>
+    <toolMenuContext name="network">
+      <contextNetType>LOP</contextNetType>
+    </toolMenuContext>
+    <toolSubmenu>MoonRay/Light Filters</toolSubmenu>
+    <script scriptType="python"><![CDATA[
+import moonray_tools
+moonray_tools.create_light_filter(kwargs, 'RodLightFilter', 'MoonRay Rod Light Filter')
+]]></script>
+    <keywordList>
+      <keyword>MoonRay</keyword>
+      <keyword>light filter</keyword>
+    </keywordList>
+  </tool>
+  <tool name="moonraybarndoorlightfilter" label="MoonRay Barn Door Light Filter" icon="LOP_karmablockerlightfilter">
+    <helpText><![CDATA[Cut the light with four flaps.]]></helpText>
+    <toolMenuContext name="network">
+      <contextNetType>LOP</contextNetType>
+    </toolMenuContext>
+    <toolSubmenu>MoonRay/Light Filters</toolSubmenu>
+    <script scriptType="python"><![CDATA[
+import moonray_tools
+moonray_tools.create_light_filter(kwargs, 'BarnDoorLightFilter', 'MoonRay Barn Door Light Filter')
+]]></script>
+    <keywordList>
+      <keyword>MoonRay</keyword>
+      <keyword>light filter</keyword>
+    </keywordList>
+  </tool>
+  <tool name="moonraycookielightfilter_v2" label="MoonRay Cookie Light Filter" icon="LOP_karmablockerlightfilter">
+    <helpText><![CDATA[Project a texture through the light.]]></helpText>
+    <toolMenuContext name="network">
+      <contextNetType>LOP</contextNetType>
+    </toolMenuContext>
+    <toolSubmenu>MoonRay/Light Filters</toolSubmenu>
+    <script scriptType="python"><![CDATA[
+import moonray_tools
+moonray_tools.create_light_filter(kwargs, 'CookieLightFilter_v2', 'MoonRay Cookie Light Filter')
+]]></script>
+    <keywordList>
+      <keyword>MoonRay</keyword>
+      <keyword>light filter</keyword>
+    </keywordList>
+  </tool>
+  <tool name="moonraycolorramplightfilter" label="MoonRay Color Ramp Light Filter" icon="LOP_karmablockerlightfilter">
+    <helpText><![CDATA[Colour the light by distance.]]></helpText>
+    <toolMenuContext name="network">
+      <contextNetType>LOP</contextNetType>
+    </toolMenuContext>
+    <toolSubmenu>MoonRay/Light Filters</toolSubmenu>
+    <script scriptType="python"><![CDATA[
+import moonray_tools
+moonray_tools.create_light_filter(kwargs, 'ColorRampLightFilter', 'MoonRay Color Ramp Light Filter')
+]]></script>
+    <keywordList>
+      <keyword>MoonRay</keyword>
+      <keyword>light filter</keyword>
+    </keywordList>
+  </tool>
+  <tool name="moonraydecaylightfilter" label="MoonRay Decay Light Filter" icon="LOP_karmablockerlightfilter">
+    <helpText><![CDATA[Fade the light in near it and out far away.]]></helpText>
+    <toolMenuContext name="network">
+      <contextNetType>LOP</contextNetType>
+    </toolMenuContext>
+    <toolSubmenu>MoonRay/Light Filters</toolSubmenu>
+    <script scriptType="python"><![CDATA[
+import moonray_tools
+moonray_tools.create_light_filter(kwargs, 'DecayLightFilter', 'MoonRay Decay Light Filter')
+]]></script>
+    <keywordList>
+      <keyword>MoonRay</keyword>
+      <keyword>light filter</keyword>
+    </keywordList>
+  </tool>
+  <tool name="moonrayintensitylightfilter" label="MoonRay Intensity Light Filter" icon="LOP_karmablockerlightfilter">
+    <helpText><![CDATA[Change the light for all or only for indirect light paths.]]></helpText>
+    <toolMenuContext name="network">
+      <contextNetType>LOP</contextNetType>
+    </toolMenuContext>
+    <toolSubmenu>MoonRay/Light Filters</toolSubmenu>
+    <script scriptType="python"><![CDATA[
+import moonray_tools
+moonray_tools.create_light_filter(kwargs, 'IntensityLightFilter', 'MoonRay Intensity Light Filter')
+]]></script>
+    <keywordList>
+      <keyword>MoonRay</keyword>
+      <keyword>light filter</keyword>
+    </keywordList>
+  </tool>
+  <tool name="moonrayvdblightfilter" label="MoonRay VDB Light Filter" icon="LOP_karmablockerlightfilter">
+    <helpText><![CDATA[Shape the light with a volume.]]></helpText>
+    <toolMenuContext name="network">
+      <contextNetType>LOP</contextNetType>
+    </toolMenuContext>
+    <toolSubmenu>MoonRay/Light Filters</toolSubmenu>
+    <script scriptType="python"><![CDATA[
+import moonray_tools
+moonray_tools.create_light_filter(kwargs, 'VdbLightFilter', 'MoonRay VDB Light Filter')
+]]></script>
+    <keywordList>
+      <keyword>MoonRay</keyword>
+      <keyword>light filter</keyword>
+    </keywordList>
+  </tool>
 </shelfDocument>
