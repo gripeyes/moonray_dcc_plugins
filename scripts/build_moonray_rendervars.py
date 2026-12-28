@@ -167,10 +167,12 @@ def custom_cook(lop):
 '''
 
 
-def menu(name, label, choices, default, disabled=''):
-    return hou.StringParmTemplate(name,label,1,default_value=(default,),
-        menu_items=choices,menu_labels=tuple(c.replace('_',' ').title() for c in choices),
-        disable_when=disabled)
+def menu(name, label, choices, default, hidden=''):
+    template = hou.StringParmTemplate(name,label,1,default_value=(default,),
+        menu_items=choices,menu_labels=tuple(c.replace('_',' ').title() for c in choices))
+    if hidden:
+        template.setConditional(hou.parmCondType.HideWhen, hidden)
+    return template
 
 
 def build():
@@ -195,12 +197,12 @@ def build():
         if key in ('material_radius','material_factor','beauty_aux','alpha_aux','cryptomatte'):
             category = 'Additional Outputs (Experimental)'
             label += ' (Experimental)'
-        disabled = '{ enable_%s == 0 }' % key
+        hidden = '{ enable_%s == 0 }' % key
         folders[category].append(hou.ToggleParmTemplate('enable_'+key,label,default_value=False))
         if key != 'beauty':
             default_filter = 'min' if result == 'depth' else 'average'
-            folders[category].append(menu('filter_'+key,'Math Filter',FILTERS,default_filter,disabled))
-            folders[category].append(menu('precision_'+key,'Precision',('float','half') if dtype in HALF_TYPES and key not in ('wireframe','cryptomatte') else ('float',),'float',disabled))
+            folders[category].append(menu('filter_'+key,'Math Filter',FILTERS,default_filter,hidden))
+            folders[category].append(menu('precision_'+key,'Precision',('float','half') if dtype in HALF_TYPES and key not in ('wireframe','cryptomatte') else ('float',),'float',hidden))
         var = subnet.createNode('rendervar',key)
         var.setInput(0, previous)
         var.parm('primpath').set('`chs("../varsroot")`/' + key)

@@ -1,0 +1,7 @@
+# Nodes without a public shader, and versions the renderer no longer has. Old scenes still open.
+ophide Vop Vop::DW_MOONRAY::BaseMaterial::1
+ophide Vop Vop::DW_MOONRAY::ColorCorrectNukeMap::1
+ophide Vop Vop::DW_MOONRAY::GlitterFlakeMaterial::2
+ophide Vop Vop::DW_MOONRAY::MacroFlakeMaterial::1
+ophide Vop Vop::DW_MOONRAY::NoiseMap::1
+ophide Vop Vop::DW_MOONRAY::NoiseWorleyMap::1
