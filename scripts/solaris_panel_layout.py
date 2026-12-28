@@ -239,3 +239,209 @@ def put_light_properties_first(group):
     spotlight.setName(properties_name)
     group.replace(spotlight_index, properties)
     group.replace(properties_index, spotlight)
+
+
+# Light settings that Solaris already shows on its own tabs, with the light
+# types that have no such control there. hdMoonray reads the USD value unless
+# the MoonRay one is authored.
+_DOMES = ('DomeLight', 'DomeLight_1')
+_STANDARD_LIGHT_PARAMETERS = {
+    'color': (), 'exposure': (), 'normalized': (), 'radius': (), 'angular_extent': (),
+    'width': ('PortalLight',), 'height': ('PortalLight',),
+    'texture': ('CylinderLight', 'DiskLight', 'DistantLight', 'GeometryLight', 'PortalLight', 'SphereLight'),
+    'emission_focus': (), 'focus_tint': (), 'cone_softness': (), 'cone_angle': (),
+    'ies_file': (), 'ies_angle_scale': (), 'ies_normalize': (),
+    'max_shadow_distance': (),
+}
+# Intensity and visibility always come from USD, so these never had an effect.
+_UNUSED_LIGHT_PARAMETERS = {'on', 'intensity'}
+_LIGHT_SECTIONS = (
+    ('Near Distance', ('intensity_near_distance',)),
+    ('Shadows', ('max_shadow_distance', 'min_shadow_distance', 'presence_shadows', 'clear_radius',
+                 'clear_radius_falloff_distance', 'clear_radius_interpolation_type')),
+    ('More', ('visible_in_camera', 'ray_termination', 'sidedness', 'physical_temperature', 'mb', 'texture_filter',
+              'apply_scene_scale', 'label')),
+)
+_LIGHT_PANEL_COPY = {
+    'intensity_near_distance': (
+        'Intensity Near Distance',
+        'Surfaces closer to the light than this get no brighter. Removes hot spots and noise next to the light. '
+        'Zero is physically correct.'),
+    'clear_radius': ('Shadow Clear Radius', 'Objects closer to the light than this cast no shadow from it.'),
+    'clear_radius_falloff_distance': ('Shadow Clear Fade', 'Distance beyond the clear radius over which '
+                                      'shadows fade in.'),
+    'clear_radius_interpolation_type': ('Shadow Clear Curve', None),
+    'min_shadow_distance': ('Shadow Start Distance', 'Objects closer to the surface than this cast no shadow on it.'),
+    'max_shadow_distance': ('Shadow End Distance', None),
+    'presence_shadows': ('Transparent Shadows', 'Let partly transparent objects cast partial shadows.'),
+    'physical_temperature': ('Physical Color Temperature', None),
+    'apply_scene_scale': ('Normalize With Scene Scale', None),
+    'mb': ('Motion Blur', None),
+    'label': ('Light Path Label', 'Name of the light in light path expressions.'),
+}
+
+
+def add_near_distance(group, control):
+    """Insert the setting, authored by hdMoonray as a filter of the light."""
+    parm = hou.FloatParmTemplate(hou.text.encodeParm('inputs:moonray:intensity_near_distance'),
+                                 'Intensity Near Distance', 1, default_value=(0.0,), min=0.0, max=1.0,
+                                 min_is_strict=True)
+    parm.setTags({'usdvaluetype': 'float'})
+    hidden = ' '.join('{ primtype == UsdLux%s }' % light for light in ('DistantLight', *_DOMES))
+    control.setConditional(hou.parmCondType.HideWhen, hidden)
+    parm.setConditional(hou.parmCondType.HideWhen, hidden)
+    parm.setConditional(hou.parmCondType.DisableWhen, '{ %s == block } { %s == none }' % ((control.name(),) * 2))
+    group.appendToFolder('Properties', control)
+    group.appendToFolder('Properties', parm)
+
+
+def _light_entries(templates):
+    for template in templates:
+        if isinstance(template, hou.FolderParmTemplate):
+            yield from _light_entries(template.parmTemplates())
+        else:
+            yield template
+
+
+def simplify_light_panel(group):
+    """Show each light setting once.
+
+    The parameters keep their names. A doubled one reappears on lights that
+    author it, so that older scenes render the same and can be edited.
+    """
+    controls = {_key(template): template.name() for template in _light_entries(group.entries())
+                if hou.text.decodeParm(template.name()).endswith('_control')}
+    for template in list(_light_entries(group.entries())):
+        name = _key(template)
+        if name in _UNUSED_LIGHT_PARAMETERS:
+            template.hide(True)
+        elif name in _STANDARD_LIGHT_PARAMETERS:
+            missing = ''.join(' primtype != UsdLux' + light for light in _STANDARD_LIGHT_PARAMETERS[name])
+            hide_when = template.conditionals().get(hou.parmCondType.HideWhen, '')
+            template.setConditional(hou.parmCondType.HideWhen,
+                                    '%s { %s == none%s }' % (hide_when, controls[name], missing))
+            if not hou.text.decodeParm(template.name()).endswith('_control'):
+                if name != 'max_shadow_distance' and not missing:
+                    template.setLabel('Override ' + _LIGHT_COPY.get(name, (template.label(),))[0])
+        elif name not in _LIGHT_PANEL_COPY:
+            continue
+        _copy(template, _LIGHT_PANEL_COPY)
+        group.replace(template.name(), template)
+
+    properties = group.findFolder('Properties')
+    entries = list(properties.parmTemplates())
+    sections = []
+    for label, names in _LIGHT_SECTIONS:
+        chosen = [template for name in names for template in entries
+                  if not isinstance(template, hou.FolderParmTemplate) and _key(template) == name]
+        entries = [template for template in entries if template not in chosen]
+        sections.append(_section(label, chosen))
+    folders = [entry for entry in entries if isinstance(entry, hou.FolderParmTemplate)]
+    others = [entry for entry in entries if not isinstance(entry, hou.FolderParmTemplate)]
+    properties.setParmTemplates([*folders, *sections[:-1], *others, sections[-1]])
+    group.replace(group.findIndicesForFolder('Properties'), properties)
+
+
+_RENDER_TABS = (
+    'Sampling', 'Volumes', 'Fireflies Removal', 'Filtering', 'Global Toggles', 'Motion and Scale', 'Image Size',
+    'Camera and Layer', 'Frame', 'Metadata', 'Deep Images', 'Caching', 'Checkpoint', 'Resume Render', 'Driver',
+    'Logging', 'Debug',
+)
+_RENDER_SAMPLING_FIRST = (
+    'execution_mode', 'sampling_mode', 'pixel_samples', 'min_adaptive_samples', 'max_adaptive_samples',
+    'target_adaptive_error', 'light_sampling_mode', 'light_sampling_quality', 'light_samples', 'bsdf_samples',
+    'bssrdf_samples',
+)
+_RENDER_COPY = {
+    'pixel_samples': ('Pixel Samples (squared)', None),
+    'bsdf_samples': ('Surface Samples (squared)', None),
+    'light_samples': ('Light Samples (squared)', None),
+    'bssrdf_samples': ('Subsurface Samples (squared)', None),
+    'enable_dof': ('Enable Depth of Field', None),
+    'fps': ('Frames per Second', None),
+}
+
+
+def add_execution_mode(group, control):
+    parm = hou.StringParmTemplate(
+        hou.text.encodeParm('moonray:execution_mode'), 'Render On', 1, default_value=('auto',),
+        menu_items=('auto', 'xpu', 'vectorized', 'scalar'),
+        menu_labels=('Auto (CPU)', 'GPU + CPU (XPU)', 'CPU (Vectorized)', 'CPU (Scalar, for debugging)'),
+        help='Where MoonRay traces rays, in the viewport and in final renders. GPU also uses the CPU for shading. '
+             'Render On in the viewport display options wins unless it is on Auto.')
+    parm.setTags({'usdvaluetype': 'token'})
+    parm.setConditional(hou.parmCondType.DisableWhen, '{ %s == block } { %s == none }' % ((control.name(),) * 2))
+    group.append(control)
+    group.append(parm)
+
+
+def arrange_render_panel(group):
+    """Put sampling first and move the settings without a tab into one."""
+    tabs, loose = {}, []
+    for entry in group.entries():
+        if isinstance(entry, hou.FolderParmTemplate) and entry.isActualFolder():
+            tabs[entry.label()] = entry
+        else:
+            loose.append(entry)
+    entries = {label: list(tab.parmTemplates()) for label, tab in tabs.items()}
+    for template in loose:
+        entries['Sampling' if _key(template) in _RENDER_SAMPLING_FIRST else 'Debug'].append(template)
+    rank = {name: i for i, name in enumerate(_RENDER_SAMPLING_FIRST)}
+    entries['Sampling'].sort(key=lambda template: rank.get(_key(template), len(rank)))
+
+    # Tabs keep the names of their positions, as saved nodes know them
+    names = [tab.name() for tab in tabs.values()]
+    arranged = hou.ParmTemplateGroup()
+    arranged.setLabel(group.label())
+    labels = [label for label in _RENDER_TABS if label in tabs] + [label for label in tabs if label not in _RENDER_TABS]
+    for name, label in zip(names, labels):
+        for template in entries[label]:
+            _copy(template, _RENDER_COPY)
+        tab = tabs[label]
+        tab.setName(name)
+        tab.setParmTemplates(entries[label])
+        arranged.append(tab)
+    return arranged
+
+
+_GEOMETRY_TABS = {
+    'RdlMesh': 'Mesh & Subdivision', 'RdlCurve': 'Curves', 'RdlInstancer': 'Instancer', 'RdlPoint': 'Points',
+    'Vdb': 'Volume (VDB)',
+}
+_SUBDIVISION = ('is_subd', 'subd_scheme', 'mesh_resolution', 'adaptive_error', 'smooth_normal', 'subd_boundary',
+                'subd_fvar_linear')
+_GEOMETRY_COPY = {
+    'is_subd': ('Render as Subdivision', 'Smooth the mesh by subdividing it at render time.'),
+    'subd_scheme': ('Subdivision Scheme', None),
+    'mesh_resolution': ('Subdivision Level', 'Highest number of cuts along each edge. Displacement needs enough of '
+                        'them to show detail.'),
+    'adaptive_error': ('Adaptive Error (pixels)', 'Cuts edges only as finely as the camera needs, up to Subdivision '
+                       'Level. Zero cuts every edge the same.'),
+    'smooth_normal': ('Smooth Normals', None),
+    'subd_boundary': ('Subdivision Boundary', None),
+    'subd_fvar_linear': ('Subdivision UV Boundary', None),
+}
+
+
+def arrange_geometry_panel(group):
+    """Show the mesh settings first, subdivision before the raw topology."""
+    entries = list(group.entries())
+    for index, tab in enumerate(entries):
+        if tab.label() == 'RdlMesh':
+            templates = list(tab.parmTemplates())
+            first = sorted((t for t in templates if _key(t) in _SUBDIVISION),
+                           key=lambda t: _SUBDIVISION.index(_key(t)))
+            for template in first:
+                _copy(template, _GEOMETRY_COPY)
+            rest = [t for t in templates if t not in first]
+            tab.setParmTemplates([*first, _section('Topology', rest)])
+            mesh = index
+        tab.setLabel(_GEOMETRY_TABS.get(tab.label(), tab.label()))
+    names = [tab.name() for tab in entries]
+    entries.insert(0, entries.pop(mesh))
+    arranged = hou.ParmTemplateGroup()
+    arranged.setLabel(group.label())
+    for name, tab in zip(names, entries):
+        tab.setName(name)
+        arranged.append(tab)
+    return arranged

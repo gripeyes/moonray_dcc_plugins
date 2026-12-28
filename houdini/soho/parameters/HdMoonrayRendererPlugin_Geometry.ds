@@ -4,6 +4,493 @@
     label	"Moonray"
     group {
         name    "folder"
+        label   "Mesh & Subdivision"
+
+        parm {
+            name    "xn__primvarsmoonrayis_subd_control_zpbh"
+            label   "primvars:moonray:is_subd"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__primvarsmoonrayis_subd_ycbh"
+            label   "Render as Subdivision"
+            type    toggle
+            default { "1" }
+            help    "Smooth the mesh by subdividing it at render time."
+            disablewhen "{ xn__primvarsmoonrayis_subd_control_zpbh == block } { xn__primvarsmoonrayis_subd_control_zpbh == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__primvarsmoonraysubd_scheme_control_iwbh"
+            label   "primvars:moonray:subd_scheme"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__primvarsmoonraysubd_scheme_hjbh"
+            label   "Subdivision Scheme"
+            type    string
+            default { "catclark" }
+            help    "CatClark or Bilinear"
+            disablewhen "{ xn__primvarsmoonraysubd_scheme_control_iwbh == block } { xn__primvarsmoonraysubd_scheme_control_iwbh == none }"
+            menu {
+                "bilinear"  "Bilinear"
+                "catclark"  "Catclark"
+            }
+            parmtag { "usdvaluetype" "token" }
+        }
+        parm {
+            name    "xn__primvarsmoonraymesh_resolution_control_02bh"
+            label   "primvars:moonray:mesh_resolution"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__primvarsmoonraymesh_resolution_zpbh"
+            label   "Subdivision Level"
+            type    float
+            default { "2" }
+            help    "Highest number of cuts along each edge. Displacement needs enough of them to show detail."
+            disablewhen "{ xn__primvarsmoonraymesh_resolution_control_02bh == block } { xn__primvarsmoonraymesh_resolution_control_02bh == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__primvarsmoonrayadaptive_error_control_e1bh"
+            label   "primvars:moonray:adaptive_error"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__primvarsmoonrayadaptive_error_dobh"
+            label   "Adaptive Error (pixels)"
+            type    float
+            default { "0" }
+            help    "Cuts edges only as finely as the camera needs, up to Subdivision Level. Zero cuts every edge the same."
+            disablewhen "{ xn__primvarsmoonrayadaptive_error_control_e1bh == block } { xn__primvarsmoonrayadaptive_error_control_e1bh == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__primvarsmoonraysmooth_normal_control_rzbh"
+            label   "primvars:moonray:smooth_normal"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__primvarsmoonraysmooth_normal_qmbh"
+            label   "Smooth Normals"
+            type    toggle
+            default { "1" }
+            help    "Generates smooth shading normals on a PolygonMesh when the mesh doesn't provide shading normals"
+            disablewhen "{ xn__primvarsmoonraysmooth_normal_control_rzbh == block } { xn__primvarsmoonraysmooth_normal_control_rzbh == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__primvarsmoonraysubd_boundary_control_rzbh"
+            label   "primvars:moonray:subd_boundary"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__primvarsmoonraysubd_boundary_qmbh"
+            label   "Subdivision Boundary"
+            type    string
+            default { "edge and corner" }
+            help    "Boundary interpolation: Corners, Edges or None"
+            disablewhen "{ xn__primvarsmoonraysubd_boundary_control_rzbh == block } { xn__primvarsmoonraysubd_boundary_control_rzbh == none }"
+            menu {
+                "none"              "None"
+                "edge only"         "Edge Only"
+                "edge and corner"   "Edge And Corner"
+            }
+            parmtag { "usdvaluetype" "token" }
+        }
+        parm {
+            name    "xn__primvarsmoonraysubd_fvar_linear_control_n4bh"
+            label   "primvars:moonray:subd_fvar_linear"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__primvarsmoonraysubd_fvar_linear_mrbh"
+            label   "Subdivision UV Boundary"
+            type    string
+            default { "corners only" }
+            help    "Face-varying linear interpolation: None, Corners Only, Corners Plus 1 or Plus 2 (RenderMan), Boundaries, or All"
+            disablewhen "{ xn__primvarsmoonraysubd_fvar_linear_control_n4bh == block } { xn__primvarsmoonraysubd_fvar_linear_control_n4bh == none }"
+            menu {
+                "none"          "None"
+                "corners only"  "Corners Only"
+                "corners plus1" "Corners Plus1"
+                "corners plus2" "Corners Plus2"
+                "boundaries"    "Boundaries"
+                "all"           "All"
+            }
+            parmtag { "usdvaluetype" "token" }
+        }
+        groupcollapsible {
+            name    "_ui_topology"
+            label   "Topology"
+
+            parm {
+                name    "xn__primvarsmoonrayface_vertex_count_control_95bh"
+                label   "primvars:moonray:face_vertex_count"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            multiparm {
+                name    "face_vertex_count"
+                label    "Face Vertex Count"
+                default 0
+                disablewhen "{ xn__primvarsmoonrayface_vertex_count_control_95bh == block } { xn__primvarsmoonrayface_vertex_count_control_95bh == none }"
+                parmtag { "usdvaluetype" "int[]" }
+
+                parm {
+                    name    "xn__primvarsmoonrayface_vertex_count_8sbh#"
+                    label   "Face Vertex Count"
+                    type    integer
+                    default { "0" }
+                    help    "List of vertices per face, used in conjunction with vertices_by_index to construct the mesh"
+                    range   { 0 10 }
+                    parmtag { "moonray::is_parm" "1" }
+                }
+            }
+
+            parm {
+                name    "xn__primvarsmoonrayvertices_by_index_control_95bh"
+                label   "primvars:moonray:vertices_by_index"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            multiparm {
+                name    "vertices_by_index"
+                label    "Vertices By Index"
+                default 0
+                disablewhen "{ xn__primvarsmoonrayvertices_by_index_control_95bh == block } { xn__primvarsmoonrayvertices_by_index_control_95bh == none }"
+                parmtag { "usdvaluetype" "int[]" }
+
+                parm {
+                    name    "xn__primvarsmoonrayvertices_by_index_8sbh#"
+                    label   "Vertices By Index"
+                    type    integer
+                    default { "0" }
+                    help    "List of vertex indices used to construct the mesh using the vertex list"
+                    range   { 0 10 }
+                    parmtag { "moonray::is_parm" "1" }
+                }
+            }
+
+            parm {
+                name    "xn__primvarsmoonrayorientation_control_iwbh"
+                label   "primvars:moonray:orientation"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__primvarsmoonrayorientation_hjbh"
+                label   "Orientation"
+                type    string
+                default { "right-handed" }
+                help    "When set to \"left-handed\", normals are generated using the left-handed rule. This reverses the direction of generated normals, and which side of surfaces is considered the front, without affecting supplied normals."
+                disablewhen "{ xn__primvarsmoonrayorientation_control_iwbh == block } { xn__primvarsmoonrayorientation_control_iwbh == none }"
+                menu {
+                    "right-handed"  "Right-Handed"
+                    "left-handed"   "Left-Handed"
+                }
+                parmtag { "usdvaluetype" "token" }
+            }
+            parm {
+                name    "xn__primvarsmoonraypart_face_count_list_control_5bch"
+                label   "primvars:moonray:part_face_count_list"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            multiparm {
+                name    "part_face_count_list"
+                label    "Part Face Count List"
+                default 0
+                disablewhen "{ xn__primvarsmoonraypart_face_count_list_control_5bch == block } { xn__primvarsmoonraypart_face_count_list_control_5bch == none }"
+                parmtag { "usdvaluetype" "int[]" }
+
+                parm {
+                    name    "xn__primvarsmoonraypart_face_count_list_4xbh#"
+                    label   "Part Face Count List"
+                    type    integer
+                    default { "0" }
+                    help    "List of the number of faces belonging to the part with corresponding index in 'part list'."
+                    range   { 0 10 }
+                    parmtag { "moonray::is_parm" "1" }
+                }
+            }
+
+            parm {
+                name    "xn__primvarsmoonraypart_face_indices_control_95bh"
+                label   "primvars:moonray:part_face_indices"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            multiparm {
+                name    "part_face_indices"
+                label    "Part Face Indices"
+                default 0
+                disablewhen "{ xn__primvarsmoonraypart_face_indices_control_95bh == block } { xn__primvarsmoonraypart_face_indices_control_95bh == none }"
+                parmtag { "usdvaluetype" "int[]" }
+
+                parm {
+                    name    "xn__primvarsmoonraypart_face_indices_8sbh#"
+                    label   "Part Face Indices"
+                    type    integer
+                    default { "0" }
+                    help    "List of face indices. No index should have a value greater than the size of 'face_vertex_count'"
+                    range   { 0 10 }
+                    parmtag { "moonray::is_parm" "1" }
+                }
+            }
+
+            parm {
+                name    "xn__primvarsmoonraysubd_crease_indices_control_j9bh"
+                label   "primvars:moonray:subd_crease_indices"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            multiparm {
+                name    "subd_crease_indices"
+                label    "Subd Crease Indices"
+                default 0
+                disablewhen "{ xn__primvarsmoonraysubd_crease_indices_control_j9bh == block } { xn__primvarsmoonraysubd_crease_indices_control_j9bh == none }"
+                parmtag { "usdvaluetype" "int[]" }
+
+                parm {
+                    name    "xn__primvarsmoonraysubd_crease_indices_iwbh#"
+                    label   "Subd Crease Indices"
+                    type    integer
+                    default { "0" }
+                    help    "List of vertex index pairs for each crease edge with an assigned sharpness."
+                    range   { 0 10 }
+                    parmtag { "moonray::is_parm" "1" }
+                }
+            }
+
+            parm {
+                name    "xn__primvarsmoonraysubd_crease_sharpnesses_control_1gch"
+                label   "primvars:moonray:subd_crease_sharpnesses"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            multiparm {
+                name    "subd_crease_sharpnesses"
+                label    "Subd Crease Sharpnesses"
+                default 0
+                disablewhen "{ xn__primvarsmoonraysubd_crease_sharpnesses_control_1gch == block } { xn__primvarsmoonraysubd_crease_sharpnesses_control_1gch == none }"
+                parmtag { "usdvaluetype" "float[]" }
+
+                parm {
+                    name    "xn__primvarsmoonraysubd_crease_sharpnesses_02bh#"
+                    label   "Subd Crease Sharpnesses"
+                    type    float
+                    default { "0" }
+                    help    "Sharpness value for each crease edge."
+                    range   { 0 10 }
+                    parmtag { "moonray::is_parm" "1" }
+                }
+            }
+
+            parm {
+                name    "xn__primvarsmoonraysubd_corner_indices_control_j9bh"
+                label   "primvars:moonray:subd_corner_indices"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            multiparm {
+                name    "subd_corner_indices"
+                label    "Subd Corner Indices"
+                default 0
+                disablewhen "{ xn__primvarsmoonraysubd_corner_indices_control_j9bh == block } { xn__primvarsmoonraysubd_corner_indices_control_j9bh == none }"
+                parmtag { "usdvaluetype" "int[]" }
+
+                parm {
+                    name    "xn__primvarsmoonraysubd_corner_indices_iwbh#"
+                    label   "Subd Corner Indices"
+                    type    integer
+                    default { "0" }
+                    help    "List of indices for each corner vertex with an assigned sharpness."
+                    range   { 0 10 }
+                    parmtag { "moonray::is_parm" "1" }
+                }
+            }
+
+            parm {
+                name    "xn__primvarsmoonraysubd_corner_sharpnesses_control_1gch"
+                label   "primvars:moonray:subd_corner_sharpnesses"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            multiparm {
+                name    "subd_corner_sharpnesses"
+                label    "Subd Corner Sharpnesses"
+                default 0
+                disablewhen "{ xn__primvarsmoonraysubd_corner_sharpnesses_control_1gch == block } { xn__primvarsmoonraysubd_corner_sharpnesses_control_1gch == none }"
+                parmtag { "usdvaluetype" "float[]" }
+
+                parm {
+                    name    "xn__primvarsmoonraysubd_corner_sharpnesses_02bh#"
+                    label   "Subd Corner Sharpnesses"
+                    type    float
+                    default { "0" }
+                    help    "Sharpness value for each corner vertex."
+                    range   { 0 10 }
+                    parmtag { "moonray::is_parm" "1" }
+                }
+            }
+
+        }
+
+    }
+
+    group {
+        name    "folder_1"
         label   "Common Properties"
 
         parm {
@@ -516,7 +1003,7 @@
     }
 
     group {
-        name    "folder2"
+        name    "folder_2"
         label   "Box"
 
         parm {
@@ -548,8 +1035,8 @@
     }
 
     group {
-        name    "folder3"
-        label   "RdlCurve"
+        name    "folder_3"
+        label   "Curves"
 
         parm {
             name    "xn__primvarsmoonraycurves_vertex_count_control_j9bh"
@@ -1126,8 +1613,8 @@
     }
 
     group {
-        name    "folder4"
-        label   "RdlInstancer"
+        name    "folder_4"
+        label   "Instancer"
 
         parm {
             name    "xn__primvarsmoonraymethod_control_dobh"
@@ -1326,494 +1813,13 @@
     }
 
     group {
-        name    "folder5"
-        label   "RdlMesh"
-
-        parm {
-            name    "xn__primvarsmoonrayface_vertex_count_control_95bh"
-            label   "primvars:moonray:face_vertex_count"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        multiparm {
-            name    "face_vertex_count"
-            label    "Face Vertex Count"
-            default 0
-            disablewhen "{ xn__primvarsmoonrayface_vertex_count_control_95bh == block } { xn__primvarsmoonrayface_vertex_count_control_95bh == none }"
-            parmtag { "usdvaluetype" "int[]" }
-
-            parm {
-                name    "xn__primvarsmoonrayface_vertex_count_8sbh#"
-                label   "Face Vertex Count"
-                type    integer
-                default { "0" }
-                help    "List of vertices per face, used in conjunction with vertices_by_index to construct the mesh"
-                range   { 0 10 }
-                parmtag { "moonray::is_parm" "1" }
-            }
-        }
-
-        parm {
-            name    "xn__primvarsmoonrayvertices_by_index_control_95bh"
-            label   "primvars:moonray:vertices_by_index"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        multiparm {
-            name    "vertices_by_index"
-            label    "Vertices By Index"
-            default 0
-            disablewhen "{ xn__primvarsmoonrayvertices_by_index_control_95bh == block } { xn__primvarsmoonrayvertices_by_index_control_95bh == none }"
-            parmtag { "usdvaluetype" "int[]" }
-
-            parm {
-                name    "xn__primvarsmoonrayvertices_by_index_8sbh#"
-                label   "Vertices By Index"
-                type    integer
-                default { "0" }
-                help    "List of vertex indices used to construct the mesh using the vertex list"
-                range   { 0 10 }
-                parmtag { "moonray::is_parm" "1" }
-            }
-        }
-
-        parm {
-            name    "xn__primvarsmoonrayorientation_control_iwbh"
-            label   "primvars:moonray:orientation"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__primvarsmoonrayorientation_hjbh"
-            label   "Orientation"
-            type    string
-            default { "right-handed" }
-            help    "When set to \"left-handed\", normals are generated using the left-handed rule. This reverses the direction of generated normals, and which side of surfaces is considered the front, without affecting supplied normals."
-            disablewhen "{ xn__primvarsmoonrayorientation_control_iwbh == block } { xn__primvarsmoonrayorientation_control_iwbh == none }"
-            menu {
-                "right-handed"  "Right-Handed"
-                "left-handed"   "Left-Handed"
-            }
-            parmtag { "usdvaluetype" "token" }
-        }
-        parm {
-            name    "xn__primvarsmoonraypart_face_count_list_control_5bch"
-            label   "primvars:moonray:part_face_count_list"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        multiparm {
-            name    "part_face_count_list"
-            label    "Part Face Count List"
-            default 0
-            disablewhen "{ xn__primvarsmoonraypart_face_count_list_control_5bch == block } { xn__primvarsmoonraypart_face_count_list_control_5bch == none }"
-            parmtag { "usdvaluetype" "int[]" }
-
-            parm {
-                name    "xn__primvarsmoonraypart_face_count_list_4xbh#"
-                label   "Part Face Count List"
-                type    integer
-                default { "0" }
-                help    "List of the number of faces belonging to the part with corresponding index in 'part list'."
-                range   { 0 10 }
-                parmtag { "moonray::is_parm" "1" }
-            }
-        }
-
-        parm {
-            name    "xn__primvarsmoonraypart_face_indices_control_95bh"
-            label   "primvars:moonray:part_face_indices"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        multiparm {
-            name    "part_face_indices"
-            label    "Part Face Indices"
-            default 0
-            disablewhen "{ xn__primvarsmoonraypart_face_indices_control_95bh == block } { xn__primvarsmoonraypart_face_indices_control_95bh == none }"
-            parmtag { "usdvaluetype" "int[]" }
-
-            parm {
-                name    "xn__primvarsmoonraypart_face_indices_8sbh#"
-                label   "Part Face Indices"
-                type    integer
-                default { "0" }
-                help    "List of face indices. No index should have a value greater than the size of 'face_vertex_count'"
-                range   { 0 10 }
-                parmtag { "moonray::is_parm" "1" }
-            }
-        }
-
-        parm {
-            name    "xn__primvarsmoonrayis_subd_control_zpbh"
-            label   "primvars:moonray:is_subd"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__primvarsmoonrayis_subd_ycbh"
-            label   "Is Subd"
-            type    toggle
-            default { "1" }
-            help    "If true, a SubdivisionMesh primitive will be created - PolygonMesh otherwise"
-            disablewhen "{ xn__primvarsmoonrayis_subd_control_zpbh == block } { xn__primvarsmoonrayis_subd_control_zpbh == none }"
-            parmtag { "usdvaluetype" "bool" }
-        }
-        parm {
-            name    "xn__primvarsmoonraysubd_scheme_control_iwbh"
-            label   "primvars:moonray:subd_scheme"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__primvarsmoonraysubd_scheme_hjbh"
-            label   "Subd Scheme"
-            type    string
-            default { "catclark" }
-            help    "CatClark or Bilinear"
-            disablewhen "{ xn__primvarsmoonraysubd_scheme_control_iwbh == block } { xn__primvarsmoonraysubd_scheme_control_iwbh == none }"
-            menu {
-                "bilinear"  "Bilinear"
-                "catclark"  "Catclark"
-            }
-            parmtag { "usdvaluetype" "token" }
-        }
-        parm {
-            name    "xn__primvarsmoonraysubd_boundary_control_rzbh"
-            label   "primvars:moonray:subd_boundary"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__primvarsmoonraysubd_boundary_qmbh"
-            label   "Subd Boundary"
-            type    string
-            default { "edge and corner" }
-            help    "Boundary interpolation: Corners, Edges or None"
-            disablewhen "{ xn__primvarsmoonraysubd_boundary_control_rzbh == block } { xn__primvarsmoonraysubd_boundary_control_rzbh == none }"
-            menu {
-                "none"              "None"
-                "edge only"         "Edge Only"
-                "edge and corner"   "Edge And Corner"
-            }
-            parmtag { "usdvaluetype" "token" }
-        }
-        parm {
-            name    "xn__primvarsmoonraysubd_fvar_linear_control_n4bh"
-            label   "primvars:moonray:subd_fvar_linear"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__primvarsmoonraysubd_fvar_linear_mrbh"
-            label   "Subd Fvar Linear"
-            type    string
-            default { "corners only" }
-            help    "Face-varying linear interpolation: None, Corners Only, Corners Plus 1 or Plus 2 (RenderMan), Boundaries, or All"
-            disablewhen "{ xn__primvarsmoonraysubd_fvar_linear_control_n4bh == block } { xn__primvarsmoonraysubd_fvar_linear_control_n4bh == none }"
-            menu {
-                "none"          "None"
-                "corners only"  "Corners Only"
-                "corners plus1" "Corners Plus1"
-                "corners plus2" "Corners Plus2"
-                "boundaries"    "Boundaries"
-                "all"           "All"
-            }
-            parmtag { "usdvaluetype" "token" }
-        }
-        parm {
-            name    "xn__primvarsmoonraysubd_crease_indices_control_j9bh"
-            label   "primvars:moonray:subd_crease_indices"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        multiparm {
-            name    "subd_crease_indices"
-            label    "Subd Crease Indices"
-            default 0
-            disablewhen "{ xn__primvarsmoonraysubd_crease_indices_control_j9bh == block } { xn__primvarsmoonraysubd_crease_indices_control_j9bh == none }"
-            parmtag { "usdvaluetype" "int[]" }
-
-            parm {
-                name    "xn__primvarsmoonraysubd_crease_indices_iwbh#"
-                label   "Subd Crease Indices"
-                type    integer
-                default { "0" }
-                help    "List of vertex index pairs for each crease edge with an assigned sharpness."
-                range   { 0 10 }
-                parmtag { "moonray::is_parm" "1" }
-            }
-        }
-
-        parm {
-            name    "xn__primvarsmoonraysubd_crease_sharpnesses_control_1gch"
-            label   "primvars:moonray:subd_crease_sharpnesses"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        multiparm {
-            name    "subd_crease_sharpnesses"
-            label    "Subd Crease Sharpnesses"
-            default 0
-            disablewhen "{ xn__primvarsmoonraysubd_crease_sharpnesses_control_1gch == block } { xn__primvarsmoonraysubd_crease_sharpnesses_control_1gch == none }"
-            parmtag { "usdvaluetype" "float[]" }
-
-            parm {
-                name    "xn__primvarsmoonraysubd_crease_sharpnesses_02bh#"
-                label   "Subd Crease Sharpnesses"
-                type    float
-                default { "0" }
-                help    "Sharpness value for each crease edge."
-                range   { 0 10 }
-                parmtag { "moonray::is_parm" "1" }
-            }
-        }
-
-        parm {
-            name    "xn__primvarsmoonraysubd_corner_indices_control_j9bh"
-            label   "primvars:moonray:subd_corner_indices"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        multiparm {
-            name    "subd_corner_indices"
-            label    "Subd Corner Indices"
-            default 0
-            disablewhen "{ xn__primvarsmoonraysubd_corner_indices_control_j9bh == block } { xn__primvarsmoonraysubd_corner_indices_control_j9bh == none }"
-            parmtag { "usdvaluetype" "int[]" }
-
-            parm {
-                name    "xn__primvarsmoonraysubd_corner_indices_iwbh#"
-                label   "Subd Corner Indices"
-                type    integer
-                default { "0" }
-                help    "List of indices for each corner vertex with an assigned sharpness."
-                range   { 0 10 }
-                parmtag { "moonray::is_parm" "1" }
-            }
-        }
-
-        parm {
-            name    "xn__primvarsmoonraysubd_corner_sharpnesses_control_1gch"
-            label   "primvars:moonray:subd_corner_sharpnesses"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        multiparm {
-            name    "subd_corner_sharpnesses"
-            label    "Subd Corner Sharpnesses"
-            default 0
-            disablewhen "{ xn__primvarsmoonraysubd_corner_sharpnesses_control_1gch == block } { xn__primvarsmoonraysubd_corner_sharpnesses_control_1gch == none }"
-            parmtag { "usdvaluetype" "float[]" }
-
-            parm {
-                name    "xn__primvarsmoonraysubd_corner_sharpnesses_02bh#"
-                label   "Subd Corner Sharpnesses"
-                type    float
-                default { "0" }
-                help    "Sharpness value for each corner vertex."
-                range   { 0 10 }
-                parmtag { "moonray::is_parm" "1" }
-            }
-        }
-
-        parm {
-            name    "xn__primvarsmoonraymesh_resolution_control_02bh"
-            label   "primvars:moonray:mesh_resolution"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__primvarsmoonraymesh_resolution_zpbh"
-            label   "Mesh Resolution"
-            type    float
-            default { "2" }
-            help    "The maximum resolution to which a mesh will be tessellated. NOTE: to prevent t-junctions, only even values are supported. If \"mesh resolution\" is set to n, it will first be rounded up to N=n+1 for odd n, N=n for even n. An edge on an input face will then be tessellated to at most N segments. If \"adaptive error\" is set to 0, every edge on the input face will be uniformly tessellated to N segments. Otherwise the mesh will tessellated adaptively based on its relationship to the camera."
-            disablewhen "{ xn__primvarsmoonraymesh_resolution_control_02bh == block } { xn__primvarsmoonraymesh_resolution_control_02bh == none }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "float" }
-        }
-        parm {
-            name    "xn__primvarsmoonrayadaptive_error_control_e1bh"
-            label   "primvars:moonray:adaptive_error"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__primvarsmoonrayadaptive_error_dobh"
-            label   "Adaptive Error"
-            type    float
-            default { "0" }
-            help    "The maximum allowable difference in pixels for subdivison mesh adaptive tessellation (each final tessellated edge won't be longer than n pixels if adaptive error is set to n). A value of 0 disables adaptive tessellation, reverting to uniform tessellation, which sometimes is more stable in animation. Adaptive tessellation is not supported for instances. The maximum tessellation won't exceed the value specified in mesh_resolution.  This prevents excessive tessellation when the mesh is extremely close to the camera."
-            disablewhen "{ xn__primvarsmoonrayadaptive_error_control_e1bh == block } { xn__primvarsmoonrayadaptive_error_control_e1bh == none }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "float" }
-        }
-        parm {
-            name    "xn__primvarsmoonraysmooth_normal_control_rzbh"
-            label   "primvars:moonray:smooth_normal"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__primvarsmoonraysmooth_normal_qmbh"
-            label   "Smooth Normal"
-            type    toggle
-            default { "1" }
-            help    "Generates smooth shading normals on a PolygonMesh when the mesh doesn't provide shading normals"
-            disablewhen "{ xn__primvarsmoonraysmooth_normal_control_rzbh == block } { xn__primvarsmoonraysmooth_normal_control_rzbh == none }"
-            parmtag { "usdvaluetype" "bool" }
-        }
-    }
-
-    group {
-        name    "folder6"
-        label   "RdlPoint"
+        name    "folder_5"
+        label   "Points"
 
     }
 
     group {
-        name    "folder7"
+        name    "folder_6"
         label   "Sphere"
 
         parm {
@@ -1919,8 +1925,8 @@
     }
 
     group {
-        name    "folder8"
-        label   "Vdb"
+        name    "folder_7"
+        label   "Volume (VDB)"
 
         parm {
             name    "xn__primvarsmoonraymodel_control_qmbh"

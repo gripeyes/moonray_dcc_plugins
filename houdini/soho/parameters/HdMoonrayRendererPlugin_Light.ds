@@ -102,7 +102,7 @@
                 label   "inputs:moonray:emission_focus"
                 type    string
                 default { "none" }
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on } { xn__inputsmoonrayemission_focus_control_2xbh == none }"
                 menujoin {
                     "set"           "![BUTTONS_set_or_create]Set or Create"
                     "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -115,12 +115,12 @@
             }
             parm {
                 name    "xn__inputsmoonrayemission_focus_1kbh"
-                label   "Emission Focus"
+                label   "Override Emission Focus"
                 type    float
                 default { "0" }
                 help    "Concentrates emission along the light normal. Zero keeps a broad beam."
                 disablewhen "{ xn__inputsmoonrayemission_focus_control_2xbh == block } { xn__inputsmoonrayemission_focus_control_2xbh == none }"
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on } { xn__inputsmoonrayemission_focus_control_2xbh == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "float" }
             }
@@ -129,7 +129,7 @@
                 label   "inputs:moonray:focus_tint"
                 type    string
                 default { "none" }
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on } { xn__inputsmoonrayfocus_tint_control_krbh == none }"
                 menujoin {
                     "set"           "![BUTTONS_set_or_create]Set or Create"
                     "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -142,13 +142,13 @@
             }
             parm {
                 name    "xn__inputsmoonrayfocus_tint_jebh"
-                label   "Focus Tint"
+                label   "Override Focus Tint"
                 type    color
                 size    3
                 default { "0" "0" "0" }
                 help    "Off-axis color multiplier. Black keeps the falloff. White cancels it."
                 disablewhen "{ xn__inputsmoonrayfocus_tint_control_krbh == block } { xn__inputsmoonrayfocus_tint_control_krbh == none }"
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on } { xn__inputsmoonrayfocus_tint_control_krbh == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "color3f" }
             }
@@ -157,7 +157,7 @@
                 label   "inputs:moonray:cone_softness"
                 type    string
                 default { "none" }
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on } { xn__inputsmoonraycone_softness_control_gwbh == none }"
                 menujoin {
                     "set"           "![BUTTONS_set_or_create]Set or Create"
                     "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -170,12 +170,12 @@
             }
             parm {
                 name    "xn__inputsmoonraycone_softness_fjbh"
-                label   "Cone Softness (0–1)"
+                label   "Override Cone Softness (0–1)"
                 type    float
                 default { "0" }
                 help    "Fraction of the beam edge that is softened."
                 disablewhen "{ xn__inputsmoonraycone_softness_control_gwbh == block } { xn__inputsmoonraycone_softness_control_gwbh == none }"
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on } { xn__inputsmoonraycone_softness_control_gwbh == none }"
                 range   { 0 1 }
                 parmtag { "usdvaluetype" "float" }
             }
@@ -216,7 +216,7 @@
                 label   "inputs:moonray:ies_file"
                 type    string
                 default { "none" }
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__inputsmoonrayies_file_control_bobh == none }"
                 menujoin {
                     "set"           "![BUTTONS_set_or_create]Set or Create"
                     "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -227,12 +227,12 @@
             }
             parm {
                 name    "xn__inputsmoonrayies_file_99ah"
-                label   "IES File"
+                label   "Override IES File"
                 type    file
                 default { "" }
                 help    "LM-63 photometry profile."
                 disablewhen "{ xn__inputsmoonrayies_file_control_bobh == block } { xn__inputsmoonrayies_file_control_bobh == none }"
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__inputsmoonrayies_file_control_bobh == none }"
                 parmtag { "usdvaluetype" "asset" }
             }
             parm {
@@ -240,7 +240,7 @@
                 label   "inputs:moonray:ies_angle_scale"
                 type    string
                 default { "none" }
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__inputsmoonrayies_angle_scale_control_pzbh == none }"
                 menujoin {
                     "set"           "![BUTTONS_set_or_create]Set or Create"
                     "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -253,12 +253,12 @@
             }
             parm {
                 name    "xn__inputsmoonrayies_angle_scale_ombh"
-                label   "IES Angle Scale"
+                label   "Override IES Angle Scale"
                 type    float
                 default { "0" }
                 help    "Scale polar angles from the forward or reverse pole. Zero preserves the file."
                 disablewhen "{ xn__inputsmoonrayies_angle_scale_control_pzbh == block } { xn__inputsmoonrayies_angle_scale_control_pzbh == none }"
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__inputsmoonrayies_angle_scale_control_pzbh == none }"
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "float" }
             }
@@ -267,7 +267,7 @@
                 label   "inputs:moonray:ies_normalize"
                 type    string
                 default { "none" }
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__inputsmoonrayies_normalize_control_gwbh == none }"
                 menujoin {
                     "set"           "![BUTTONS_set_or_create]Set or Create"
                     "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -278,13 +278,223 @@
             }
             parm {
                 name    "xn__inputsmoonrayies_normalize_fjbh"
-                label   "Normalize IES"
+                label   "Override Normalize IES"
                 type    toggle
                 default { "0" }
                 help    "Normalize integrated directional intensity."
                 disablewhen "{ xn__inputsmoonrayies_normalize_control_gwbh == block } { xn__inputsmoonrayies_normalize_control_gwbh == none }"
-                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                hidewhen "{ primtype != UsdLuxDiskLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__inputsmoonrayies_normalize_control_gwbh == none }"
                 parmtag { "usdvaluetype" "bool" }
+            }
+        }
+
+        groupcollapsible {
+            name    "_ui_near_distance"
+            label   "Near Distance"
+
+            parm {
+                name    "xn__inputsmoonrayintensity_near_distance_control_qdch"
+                label   "inputs:moonray:intensity_near_distance"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype == UsdLuxDistantLight } { primtype == UsdLuxDomeLight } { primtype == UsdLuxDomeLight_1 }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsmoonrayintensity_near_distance_pzbh"
+                label   "Intensity Near Distance"
+                type    float
+                default { "0" }
+                help    "Surfaces closer to the light than this get no brighter. Removes hot spots and noise next to the light. Zero is physically correct."
+                disablewhen "{ xn__inputsmoonrayintensity_near_distance_control_qdch == block } { xn__inputsmoonrayintensity_near_distance_control_qdch == none }"
+                hidewhen "{ primtype == UsdLuxDistantLight } { primtype == UsdLuxDomeLight } { primtype == UsdLuxDomeLight_1 }"
+                range   { 0! 1 }
+                parmtag { "usdvaluetype" "float" }
+            }
+        }
+
+        groupcollapsible {
+            name    "_ui_shadows"
+            label   "Shadows"
+
+            parm {
+                name    "xn__moonraymax_shadow_distance_control_hwb"
+                label   "moonray:max_shadow_distance"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonraymax_shadow_distance_control_hwb == none }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonraymax_shadow_distance_gjb"
+                label   "Shadow End Distance"
+                type    float
+                default { "0" }
+                help    "The distance from the light beyond which a light-receiving surface will no longer receive shadows cast from that light.\nNote that the distance is thresholded for each occlusion ray cast for this light, it is possible for a receiving point to lie at an intermediate distance such that some parts of the light are closer than the threshold distance and other parts beyond it, in which case the point will appearto be in partial shadow."
+                disablewhen "{ xn__moonraymax_shadow_distance_control_hwb == block } { xn__moonraymax_shadow_distance_control_hwb == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonraymax_shadow_distance_control_hwb == none }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "float" }
+            }
+            parm {
+                name    "xn__moonraymin_shadow_distance_control_hwb"
+                label   "moonray:min_shadow_distance"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonraymin_shadow_distance_gjb"
+                label   "Shadow Start Distance"
+                type    float
+                default { "0" }
+                help    "Objects closer to the surface than this cast no shadow on it."
+                disablewhen "{ xn__moonraymin_shadow_distance_control_hwb == block } { xn__moonraymin_shadow_distance_control_hwb == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "float" }
+            }
+            parm {
+                name    "xn__moonraypresence_shadows_control_lrb"
+                label   "moonray:presence_shadows"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonraypresence_shadows_keb"
+                label   "Transparent Shadows"
+                type    string
+                default { "use default" }
+                help    "Let partly transparent objects cast partial shadows."
+                disablewhen "{ xn__moonraypresence_shadows_control_lrb == block } { xn__moonraypresence_shadows_control_lrb == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menu {
+                    "force off"     "Force Off"
+                    "force on"      "Force On"
+                    "use default"   "Use Default"
+                }
+                parmtag { "usdvaluetype" "token" }
+            }
+            parm {
+                name    "xn__moonrayclear_radius_control_2kb"
+                label   "moonray:clear_radius"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonrayclear_radius_16a"
+                label   "Shadow Clear Radius"
+                type    float
+                default { "0" }
+                help    "Objects closer to the light than this cast no shadow from it."
+                disablewhen "{ xn__moonrayclear_radius_control_2kb == block } { xn__moonrayclear_radius_control_2kb == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "float" }
+            }
+            parm {
+                name    "xn__moonrayclear_radius_falloff_distance_control_rdc"
+                label   "moonray:clear_radius_falloff_distance"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonrayclear_radius_falloff_distance_qzb"
+                label   "Shadow Clear Fade"
+                type    float
+                default { "0" }
+                help    "Distance beyond the clear radius over which shadows fade in."
+                disablewhen "{ xn__moonrayclear_radius_falloff_distance_control_rdc == block } { xn__moonrayclear_radius_falloff_distance_control_rdc == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                range   { 0 10 }
+                parmtag { "usdvaluetype" "float" }
+            }
+            parm {
+                name    "xn__moonrayclear_radius_interpolation_type_control_0gc"
+                label   "moonray:clear_radius_interpolation_type"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonrayclear_radius_interpolation_type_z2b"
+                label   "Shadow Clear Curve"
+                type    string
+                default { "linear" }
+                help    "Interpolation type to use for the clear radius shadow falloff."
+                disablewhen "{ xn__moonrayclear_radius_interpolation_type_control_0gc == block } { xn__moonrayclear_radius_interpolation_type_control_0gc == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menu {
+                    "linear"            "Linear"
+                    "exponential_up"    "Exponential_Up"
+                    "exponential_down"  "Exponential_Down"
+                    "smoothstep"        "Smoothstep"
+                }
+                parmtag { "usdvaluetype" "token" }
             }
         }
 
@@ -292,6 +502,7 @@
             name    "xn__moonrayon_control_s3a"
             label   "moonray:on"
             type    string
+            invisible
             default { "none" }
             hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
             menujoin {
@@ -306,6 +517,7 @@
             name    "xn__moonrayon_rqa"
             label   "On"
             type    toggle
+            invisible
             default { "1" }
             help    "Whether the light is switched on."
             disablewhen "{ xn__moonrayon_control_s3a == block } { xn__moonrayon_control_s3a == none }"
@@ -313,66 +525,11 @@
             parmtag { "usdvaluetype" "bool" }
         }
         parm {
-            name    "xn__moonraymb_control_s3a"
-            label   "moonray:mb"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraymb_rqa"
-            label   "Mb"
-            type    toggle
-            default { "0" }
-            help    "Whether motion-blur is active for this light. When set to true, the scene's illumination will correctly account for any blur() applied to the light's transformation matrix."
-            disablewhen "{ xn__moonraymb_control_s3a == block } { xn__moonraymb_control_s3a == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            parmtag { "usdvaluetype" "bool" }
-        }
-        parm {
-            name    "xn__moonrayvisible_in_camera_control_7sb"
-            label   "moonray:visible_in_camera"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonrayvisible_in_camera_6fb"
-            label   "Visible In Camera"
-            type    string
-            default { "use default" }
-            help    "Whether the light is directly visible in the scene's active camera. When set to \"use default\" it reads from the value of SceneVariable lights_visible_in_camera."
-            disablewhen "{ xn__moonrayvisible_in_camera_control_7sb == block } { xn__moonrayvisible_in_camera_control_7sb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menu {
-                "force off"     "Force Off"
-                "force on"      "Force On"
-                "use default"   "Use Default"
-            }
-            parmtag { "usdvaluetype" "token" }
-        }
-        parm {
             name    "xn__moonraycolor_control_o8a"
             label   "moonray:color"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonraycolor_control_o8a == none }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -385,13 +542,13 @@
         }
         parm {
             name    "xn__moonraycolor_nva"
-            label   "Color"
+            label   "Override Color"
             type    color
             size    3
             default { "1" "1" "1" }
             help    "The light's RGB values.\nThese are combined multiplicatively with the intensity and other attributes in determining the light's 3-channel radiance."
             disablewhen "{ xn__moonraycolor_control_o8a == block } { xn__moonraycolor_control_o8a == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonraycolor_control_o8a == none }"
             range   { 0 10 }
             parmtag { "usdvaluetype" "color3f" }
         }
@@ -399,6 +556,7 @@
             name    "xn__moonrayintensity_control_6fb"
             label   "moonray:intensity"
             type    string
+            invisible
             default { "none" }
             hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
             menujoin {
@@ -415,6 +573,7 @@
             name    "xn__moonrayintensity_51a"
             label   "Intensity"
             type    float
+            invisible
             default { "1" }
             help    "The light's intensity.\nThis is combined multiplicatively with the color and other attributes in determining the light's 3-channel radiance."
             disablewhen "{ xn__moonrayintensity_control_6fb == block } { xn__moonrayintensity_control_6fb == none }"
@@ -427,7 +586,7 @@
             label   "moonray:exposure"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonrayexposure_control_keb == none }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -440,186 +599,21 @@
         }
         parm {
             name    "xn__moonrayexposure_j0a"
-            label   "Exposure"
+            label   "Override Exposure"
             type    float
             default { "0" }
             help    "The light's exposure value.\nThis value provides an alternative to the intensity value as a mechanism for controlling the light's overall brightness, and is inspired by the corresponding photographic term but is generalised to apply independently to each light. To calculate its effect, pow(2, exposure) is combined multiplicatively with the color and other attributes in determining the light's 3-channel radiance."
             disablewhen "{ xn__moonrayexposure_control_keb == block } { xn__moonrayexposure_control_keb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonrayexposure_control_keb == none }"
             range   { 0 10 }
             parmtag { "usdvaluetype" "float" }
-        }
-        parm {
-            name    "xn__moonraymax_shadow_distance_control_hwb"
-            label   "moonray:max_shadow_distance"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraymax_shadow_distance_gjb"
-            label   "Max Shadow Distance"
-            type    float
-            default { "0" }
-            help    "The distance from the light beyond which a light-receiving surface will no longer receive shadows cast from that light.\nNote that the distance is thresholded for each occlusion ray cast for this light, it is possible for a receiving point to lie at an intermediate distance such that some parts of the light are closer than the threshold distance and other parts beyond it, in which case the point will appearto be in partial shadow."
-            disablewhen "{ xn__moonraymax_shadow_distance_control_hwb == block } { xn__moonraymax_shadow_distance_control_hwb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "float" }
-        }
-        parm {
-            name    "xn__moonraymin_shadow_distance_control_hwb"
-            label   "moonray:min_shadow_distance"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraymin_shadow_distance_gjb"
-            label   "Min Shadow Distance"
-            type    float
-            default { "0" }
-            help    "The distance from the light before which a light-receiving surface will no longer receive shadows cast from that light.\nNote that the distance is thresholded for each occlusion ray cast for this light, it is possible for a receiving point to lie at an intermediate distance such that some parts of the light are closer than the threshold distance and other parts beyond it, in which case the point will appearto be in partial shadow."
-            disablewhen "{ xn__moonraymin_shadow_distance_control_hwb == block } { xn__moonraymin_shadow_distance_control_hwb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "float" }
-        }
-        parm {
-            name    "xn__moonraypresence_shadows_control_lrb"
-            label   "moonray:presence_shadows"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraypresence_shadows_keb"
-            label   "Presence Shadows"
-            type    string
-            default { "use default" }
-            help    "Switch this attribute on for shadows cast from this light to correctly respect presence values. When off, surfaces with a material with presence less than 1.0 will cast opaque shadows from this light. This is an optimization - when the attribute is off, occlusion rays (fast) are used for testing for shadows. When it is on, regular rays (slower) are used, and the material's presence is evaluated to determine how much shadowing should occur. When set to \"use default\" it reads from the value of SceneVariable enable_presence_shadows."
-            disablewhen "{ xn__moonraypresence_shadows_control_lrb == block } { xn__moonraypresence_shadows_control_lrb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menu {
-                "force off"     "Force Off"
-                "force on"      "Force On"
-                "use default"   "Use Default"
-            }
-            parmtag { "usdvaluetype" "token" }
-        }
-        parm {
-            name    "xn__moonrayray_termination_control_ypb"
-            label   "moonray:ray_termination"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonrayray_termination_xcb"
-            label   "Ray Termination"
-            type    toggle
-            default { "0" }
-            help    "Whether the light is used for ray termination color. Ray termination color is used for filling in falsely dark areas where ray paths have been terminated too early by the depth controls. Such a ray path immediately exits to any ray termination light(s) present in the light set being applied to the lobe, ignoring occlusion by scene geometry. Any light can either be a regular light or a ray termination light (but not both). Thus they can be freely assigned to light sets, which provides a mechanism for applying specific ray termination lights to specific materials, parts or objects. Ray termination color is only applied to non-hair transmission lobes."
-            disablewhen "{ xn__moonrayray_termination_control_ypb == block } { xn__moonrayray_termination_control_ypb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            parmtag { "usdvaluetype" "bool" }
-        }
-        parm {
-            name    "xn__moonraytexture_filter_control_cob"
-            label   "moonray:texture_filter"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraytexture_filter_bbb"
-            label   "Texture Filter"
-            type    string
-            default { "nearest neighbor" }
-            help    "The filtering mode to apply to the texture. Nearest neighbor is the cheapest filtering mode but produces a blocky result. Switch linear filtering on for a smoother result. Additionally, mip-mapping can be switched on with either nearest neighbor or linear filtering."
-            disablewhen "{ xn__moonraytexture_filter_control_cob == block } { xn__moonraytexture_filter_control_cob == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menu {
-                "nearest neighbor"                  "Nearest Neighbor"
-                "bilinear"                          "Bilinear"
-                "nearest neighbor with nearest mip" "Nearest Neighbor With Nearest Mip"
-                "bilinear with nearest mip"         "Bilinear With Nearest Mip"
-            }
-            parmtag { "usdvaluetype" "token" }
-        }
-        parm {
-            name    "xn__moonraylabel_control_o8a"
-            label   "moonray:label"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraylabel_nva"
-            label   "Label"
-            type    string
-            default { "" }
-            help    "Label used in light aov expressions."
-            disablewhen "{ xn__moonraylabel_control_o8a == block } { xn__moonraylabel_control_o8a == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            parmtag { "usdvaluetype" "string" }
         }
         parm {
             name    "xn__moonraynormalized_control_thb"
             label   "moonray:normalized"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonraynormalized_control_thb == none }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -630,36 +624,12 @@
         }
         parm {
             name    "xn__moonraynormalized_s3a"
-            label   "Normalized"
+            label   "Override Normalized"
             type    toggle
             default { "1" }
             help    "When set to true, the size of the light can be changed without altering the amount of total energy cast into the scene. This is achieved via scaling the light's radiance by the reciprocal of its surface area. When set to false, the radiance is used as-is, regardless of surface area."
             disablewhen "{ xn__moonraynormalized_control_thb == block } { xn__moonraynormalized_control_thb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            parmtag { "usdvaluetype" "bool" }
-        }
-        parm {
-            name    "xn__moonrayapply_scene_scale_control_7sb"
-            label   "moonray:apply_scene_scale"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonrayapply_scene_scale_6fb"
-            label   "Apply Scene Scale"
-            type    toggle
-            default { "0" }
-            help    "Whether to apply scene scale variable when normalized."
-            disablewhen "{ xn__moonrayapply_scene_scale_control_7sb == block } { xn__moonrayapply_scene_scale_control_7sb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonraynormalized_control_thb == none }"
             parmtag { "usdvaluetype" "bool" }
         }
         parm {
@@ -667,7 +637,7 @@
             label   "moonray:radius"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxSphereLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxSphereLight createprims == on } { xn__moonrayradius_control_bbb == none }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -680,12 +650,12 @@
         }
         parm {
             name    "xn__moonrayradius_9wa"
-            label   "Radius"
+            label   "Override Radius"
             type    float
             default { "1" }
             help    "The radius of the cylinder."
             disablewhen "{ xn__moonrayradius_control_bbb == block } { xn__moonrayradius_control_bbb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxSphereLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxSphereLight createprims == on } { xn__moonrayradius_control_bbb == none }"
             range   { 0 10 }
             parmtag { "usdvaluetype" "float" }
         }
@@ -694,7 +664,7 @@
             label   "moonray:height"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight createprims == on } { xn__moonrayheight_control_bbb == none primtype != UsdLuxPortalLight }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -712,132 +682,16 @@
             default { "1" }
             help    "The height of the cylinder as measured along its axis."
             disablewhen "{ xn__moonrayheight_control_bbb == block } { xn__moonrayheight_control_bbb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight createprims == on } { xn__moonrayheight_control_bbb == none primtype != UsdLuxPortalLight }"
             range   { 0 10 }
             parmtag { "usdvaluetype" "float" }
-        }
-        parm {
-            name    "xn__moonraysidedness_control_6fb"
-            label   "moonray:sidedness"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysidedness_51a"
-            label   "Sidedness"
-            type    string
-            default { "regular" }
-            help    "When set to 0 (regular), light is emitted from the outward-facing surface of the cylinder. When set to 1 (reverse), light is emitted from the inward-facing surface of the cylinder. There is no mode for emitting from both surfaces at the same time, but two cylinder lights of opposing sidedness can be combined to achieve this effect."
-            disablewhen "{ xn__moonraysidedness_control_6fb == block } { xn__moonraysidedness_control_6fb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
-            menu {
-                "regular"   "Regular"
-                "reverse"   "Reverse"
-            }
-            parmtag { "usdvaluetype" "token" }
-        }
-        parm {
-            name    "xn__moonrayclear_radius_control_2kb"
-            label   "moonray:clear_radius"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonrayclear_radius_16a"
-            label   "Clear Radius"
-            type    float
-            default { "0" }
-            help    "Shadows less than this distance from the light are ignored. Setting this value to 0.0 or less effectively disables this feature."
-            disablewhen "{ xn__moonrayclear_radius_control_2kb == block } { xn__moonrayclear_radius_control_2kb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "float" }
-        }
-        parm {
-            name    "xn__moonrayclear_radius_falloff_distance_control_rdc"
-            label   "moonray:clear_radius_falloff_distance"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonrayclear_radius_falloff_distance_qzb"
-            label   "Clear Radius Falloff Distance"
-            type    float
-            default { "0" }
-            help    "Distance over which the shadows fall off. Shadows are fully visible at a distance clear_radius + clear_radius_falloff_distance from the light, and fully invisble at a distance clear_radius from the light."
-            disablewhen "{ xn__moonrayclear_radius_falloff_distance_control_rdc == block } { xn__moonrayclear_radius_falloff_distance_control_rdc == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "float" }
-        }
-        parm {
-            name    "xn__moonrayclear_radius_interpolation_type_control_0gc"
-            label   "moonray:clear_radius_interpolation_type"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonrayclear_radius_interpolation_type_z2b"
-            label   "Clear Radius Interpolation Type"
-            type    string
-            default { "linear" }
-            help    "Interpolation type to use for the clear radius shadow falloff."
-            disablewhen "{ xn__moonrayclear_radius_interpolation_type_control_0gc == block } { xn__moonrayclear_radius_interpolation_type_control_0gc == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
-            menu {
-                "linear"            "Linear"
-                "exponential_up"    "Exponential_Up"
-                "exponential_down"  "Exponential_Down"
-                "smoothstep"        "Smoothstep"
-            }
-            parmtag { "usdvaluetype" "token" }
         }
         parm {
             name    "xn__moonrayangular_extent_control_cob"
             label   "moonray:angular_extent"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxDistantLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxDistantLight createprims == on } { xn__moonrayangular_extent_control_cob == none }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -850,12 +704,12 @@
         }
         parm {
             name    "xn__moonrayangular_extent_bbb"
-            label   "Angular Extent"
+            label   "Override Angular Extent"
             type    float
             default { "0.53" }
             help    "The angle in degrees subtended by the DistantLight's diameter."
             disablewhen "{ xn__moonrayangular_extent_control_cob == block } { xn__moonrayangular_extent_control_cob == none }"
-            hidewhen "{ primtype != UsdLuxDistantLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxDistantLight createprims == on } { xn__moonrayangular_extent_control_cob == none }"
             range   { 0 10 }
             parmtag { "usdvaluetype" "float" }
         }
@@ -963,7 +817,7 @@
             label   "moonray:width"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxPortalLight primtype != UsdLuxRectLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxPortalLight primtype != UsdLuxRectLight createprims == on } { xn__moonraywidth_control_o8a == none primtype != UsdLuxPortalLight }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -981,7 +835,7 @@
             default { "1" }
             help    "The width of the rectangle, i.e. the size measured in the light's local x-direction."
             disablewhen "{ xn__moonraywidth_control_o8a == block } { xn__moonraywidth_control_o8a == none }"
-            hidewhen "{ primtype != UsdLuxPortalLight primtype != UsdLuxRectLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxPortalLight primtype != UsdLuxRectLight createprims == on } { xn__moonraywidth_control_o8a == none primtype != UsdLuxPortalLight }"
             range   { 0 10 }
             parmtag { "usdvaluetype" "float" }
         }
@@ -990,7 +844,7 @@
             label   "inputs:moonray:cone_angle"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxSphereLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxSphereLight createprims == on } { xn__inputsmoonraycone_angle_control_krbh == none }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -1003,39 +857,234 @@
         }
         parm {
             name    "xn__inputsmoonraycone_angle_jebh"
-            label   "Cone Angle"
+            label   "Override Cone Angle"
             type    float
             default { "90" }
             help    "Off-axis cutoff in degrees from 0 to 180."
             disablewhen "{ xn__inputsmoonraycone_angle_control_krbh == block } { xn__inputsmoonraycone_angle_control_krbh == none }"
-            hidewhen "{ primtype != UsdLuxSphereLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxSphereLight createprims == on } { xn__inputsmoonraycone_angle_control_krbh == none }"
             range   { 0 10 }
             parmtag { "usdvaluetype" "float" }
         }
-        parm {
-            name    "xn__inputsmoonrayphysical_temperature_control_u7bh"
-            label   "inputs:moonray:physical_temperature"
-            type    string
-            default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
+        groupcollapsible {
+            name    "_ui_more"
+            label   "More"
+
+            parm {
+                name    "xn__moonrayvisible_in_camera_control_7sb"
+                label   "moonray:visible_in_camera"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
             }
-            parmtag { "sidefx::look" "icon" }
+            parm {
+                name    "xn__moonrayvisible_in_camera_6fb"
+                label   "Visible In Camera"
+                type    string
+                default { "use default" }
+                help    "Whether the light is directly visible in the scene's active camera. When set to \"use default\" it reads from the value of SceneVariable lights_visible_in_camera."
+                disablewhen "{ xn__moonrayvisible_in_camera_control_7sb == block } { xn__moonrayvisible_in_camera_control_7sb == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menu {
+                    "force off"     "Force Off"
+                    "force on"      "Force On"
+                    "use default"   "Use Default"
+                }
+                parmtag { "usdvaluetype" "token" }
+            }
+            parm {
+                name    "xn__moonrayray_termination_control_ypb"
+                label   "moonray:ray_termination"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonrayray_termination_xcb"
+                label   "Ray Termination"
+                type    toggle
+                default { "0" }
+                help    "Whether the light is used for ray termination color. Ray termination color is used for filling in falsely dark areas where ray paths have been terminated too early by the depth controls. Such a ray path immediately exits to any ray termination light(s) present in the light set being applied to the lobe, ignoring occlusion by scene geometry. Any light can either be a regular light or a ray termination light (but not both). Thus they can be freely assigned to light sets, which provides a mechanism for applying specific ray termination lights to specific materials, parts or objects. Ray termination color is only applied to non-hair transmission lobes."
+                disablewhen "{ xn__moonrayray_termination_control_ypb == block } { xn__moonrayray_termination_control_ypb == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                parmtag { "usdvaluetype" "bool" }
+            }
+            parm {
+                name    "xn__moonraysidedness_control_6fb"
+                label   "moonray:sidedness"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonraysidedness_51a"
+                label   "Sidedness"
+                type    string
+                default { "regular" }
+                help    "When set to 0 (regular), light is emitted from the outward-facing surface of the cylinder. When set to 1 (reverse), light is emitted from the inward-facing surface of the cylinder. There is no mode for emitting from both surfaces at the same time, but two cylinder lights of opposing sidedness can be combined to achieve this effect."
+                disablewhen "{ xn__moonraysidedness_control_6fb == block } { xn__moonraysidedness_control_6fb == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+                menu {
+                    "regular"   "Regular"
+                    "reverse"   "Reverse"
+                }
+                parmtag { "usdvaluetype" "token" }
+            }
+            parm {
+                name    "xn__inputsmoonrayphysical_temperature_control_u7bh"
+                label   "inputs:moonray:physical_temperature"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputsmoonrayphysical_temperature_tubh"
+                label   "Physical Color Temperature"
+                type    toggle
+                default { "0" }
+                help    "Use a blackbody tint when Enable Color Temperature is on."
+                disablewhen "{ xn__inputsmoonrayphysical_temperature_control_u7bh == block } { xn__inputsmoonrayphysical_temperature_control_u7bh == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
+                parmtag { "usdvaluetype" "bool" }
+            }
+            parm {
+                name    "xn__moonraymb_control_s3a"
+                label   "moonray:mb"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonraymb_rqa"
+                label   "Motion Blur"
+                type    toggle
+                default { "0" }
+                help    "Whether motion-blur is active for this light. When set to true, the scene's illumination will correctly account for any blur() applied to the light's transformation matrix."
+                disablewhen "{ xn__moonraymb_control_s3a == block } { xn__moonraymb_control_s3a == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                parmtag { "usdvaluetype" "bool" }
+            }
+            parm {
+                name    "xn__moonraytexture_filter_control_cob"
+                label   "moonray:texture_filter"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonraytexture_filter_bbb"
+                label   "Texture Filter"
+                type    string
+                default { "nearest neighbor" }
+                help    "The filtering mode to apply to the texture. Nearest neighbor is the cheapest filtering mode but produces a blocky result. Switch linear filtering on for a smoother result. Additionally, mip-mapping can be switched on with either nearest neighbor or linear filtering."
+                disablewhen "{ xn__moonraytexture_filter_control_cob == block } { xn__moonraytexture_filter_control_cob == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menu {
+                    "nearest neighbor"                  "Nearest Neighbor"
+                    "bilinear"                          "Bilinear"
+                    "nearest neighbor with nearest mip" "Nearest Neighbor With Nearest Mip"
+                    "bilinear with nearest mip"         "Bilinear With Nearest Mip"
+                }
+                parmtag { "usdvaluetype" "token" }
+            }
+            parm {
+                name    "xn__moonrayapply_scene_scale_control_7sb"
+                label   "moonray:apply_scene_scale"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonrayapply_scene_scale_6fb"
+                label   "Normalize With Scene Scale"
+                type    toggle
+                default { "0" }
+                help    "Whether to apply scene scale variable when normalized."
+                disablewhen "{ xn__moonrayapply_scene_scale_control_7sb == block } { xn__moonrayapply_scene_scale_control_7sb == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                parmtag { "usdvaluetype" "bool" }
+            }
+            parm {
+                name    "xn__moonraylabel_control_o8a"
+                label   "moonray:label"
+                type    string
+                default { "none" }
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__moonraylabel_nva"
+                label   "Light Path Label"
+                type    string
+                default { "" }
+                help    "Name of the light in light path expressions."
+                disablewhen "{ xn__moonraylabel_control_o8a == block } { xn__moonraylabel_control_o8a == none }"
+                hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+                parmtag { "usdvaluetype" "string" }
+            }
         }
-        parm {
-            name    "xn__inputsmoonrayphysical_temperature_tubh"
-            label   "Physical Color Temperature"
-            type    toggle
-            default { "0" }
-            help    "Use a blackbody tint when Enable Color Temperature is on."
-            disablewhen "{ xn__inputsmoonrayphysical_temperature_control_u7bh == block } { xn__inputsmoonrayphysical_temperature_control_u7bh == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
-            parmtag { "usdvaluetype" "bool" }
-        }
+
     }
 
     group {
@@ -1273,7 +1322,7 @@
             label   "moonray:texture"
             type    string
             default { "none" }
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonraytexture_control_xcb == none primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxSphereLight }"
             menujoin {
                 "set"           "![BUTTONS_set_or_create]Set or Create"
                 "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -1289,7 +1338,7 @@
             default { "" }
             help    "File name of the texture applied to the light. If set to the empty string, no texture is applied. Any file format supported by OpenImageIO can be used. The texture is used in 2 ways - for looking up the texture value at the intersection point when a ray hits the light, and for building a lookup-table-based auxilliary data structure used for distributing light samples over the texture."
             disablewhen "{ xn__moonraytexture_control_xcb == block } { xn__moonraytexture_control_xcb == none }"
-            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+            hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonraytexture_control_xcb == none primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxSphereLight }"
             parmtag { "usdvaluetype" "asset" }
         }
         parm {
