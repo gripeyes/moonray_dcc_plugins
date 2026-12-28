@@ -48,6 +48,9 @@ def find_layers(folder, prefix=None):
     for (_, number), (name, channels) in sorted(found.items()):
         if 'mask' not in channels:
             raise ValueError('Layer %d (%s) has no Mask.' % (number, name))
+        for _, path in channels.values():
+            if path.lower().endswith('.png'):
+                raise ValueError('MoonRay cannot read PNG files. Convert to .tx first: ' + path)
         layers.append((number, name, {channel: path for channel, (_, path) in channels.items()}))
     return layers
 
