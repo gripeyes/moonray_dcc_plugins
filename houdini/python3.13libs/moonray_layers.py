@@ -22,6 +22,12 @@ _CHANNELS = {'mask': 'mask', 'color': 'albedo', 'basecolor': 'albedo', 'roughnes
 _PREFERENCE = ('tx', 'exr', 'tif', 'tiff', 'png')
 
 
+def texture_sets(folder):
+    """The names in front of the layer numbers, one per texture set."""
+    matches = (_FILE.fullmatch(path.name) for path in pathlib.Path(folder).iterdir())
+    return sorted({match['prefix'] for match in matches if match})
+
+
 def find_layers(folder, prefix=None):
     """Return [(number, name, {input: path})] from the lowest to the highest layer."""
     found = {}

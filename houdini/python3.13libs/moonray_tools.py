@@ -83,3 +83,27 @@ def connect_material_controls(kwargs):
         done = moonray_material_controls.connect(controls)
     controls.setCurrent(True, True)
     hou.ui.setStatusMessage('Connected: ' + ', '.join(done) if done else 'All controls are connected already.')
+
+
+def build_painted_layers(kwargs):
+    """Stack the painted layers of a texture folder on the material that is open."""
+    import moonray_layers
+    material = kwargs['pane'].pwd()
+    folder = hou.ui.selectFile(title='Folder with the painted layers', file_type=hou.fileType.Directory)
+    if not folder:
+        return
+    folder = hou.text.expandString(folder)
+    try:
+        sets = moonray_layers.texture_sets(folder)
+        choice = [0]
+        if len(sets) > 1:
+            choice = hou.ui.selectFromList(sets, exclusive=True, title='Texture Set',
+                                           message='Which texture set is this material for?')
+        if not choice:
+            return
+        added = moonray_layers.build(material, folder, sets[choice[0]] if sets else None)
+    except (ValueError, hou.Error) as error:
+        text = error.instanceMessage() if isinstance(error, hou.Error) else str(error)
+        hou.ui.displayMessage(text, severity=hou.severityType.Warning, title='MoonRay Painted Layers')
+        return
+    hou.ui.setStatusMessage('Added: ' + ', '.join(added) if added else 'The layers were updated.')
