@@ -1067,28 +1067,6 @@
         label   "Global Toggles"
 
         parm {
-            name    "xn__moonraysceneVariableenable_motion_blur_control_0gcn"
-            label   "moonray:sceneVariable:enable_motion_blur"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariableenable_motion_blur_z2bn"
-            label   "Enable Motion Blur"
-            type    toggle
-            default { "1" }
-            help    "Enables or disables motion blur"
-            disablewhen "{ xn__moonraysceneVariableenable_motion_blur_control_0gcn == block } { xn__moonraysceneVariableenable_motion_blur_control_0gcn == none }"
-            parmtag { "usdvaluetype" "bool" }
-        }
-        parm {
             name    "xn__moonraysceneVariableenable_dof_control_z2bn"
             label   "moonray:sceneVariable:enable_dof"
             type    string
@@ -1349,39 +1327,6 @@
         label   "Motion and Scale"
 
         parm {
-            name    "xn__moonraysceneVariablemotion_steps_control_85bn"
-            label   "moonray:sceneVariable:motion_steps"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        multiparm {
-            name    "motion_steps"
-            label    "Motion Steps"
-            default 0
-            disablewhen "{ xn__moonraysceneVariablemotion_steps_control_85bn == block } { xn__moonraysceneVariablemotion_steps_control_85bn == none }"
-            parmtag { "usdvaluetype" "float[]" }
-
-            parm {
-                name    "xn__moonraysceneVariablemotion_steps_7sbn#"
-                label   "Motion Steps"
-                type    float
-                default { "-1" }
-                help    "Frame-relative time offsets for motion sampling"
-                range   { 0 10 }
-                parmtag { "moonray::is_parm" "1" }
-            }
-        }
-
-        parm {
             name    "xn__moonraysceneVariableslerp_xforms_control_85bn"
             label   "moonray:sceneVariable:slerp_xforms"
             type    string
@@ -1432,7 +1377,501 @@
 
     group {
         name    "folder_6"
-        label   "Image Size"
+        label   "Caching"
+
+        parm {
+            name    "xn__moonraysceneVariabletexture_cache_size_control_0gcn"
+            label   "moonray:sceneVariable:texture_cache_size"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariabletexture_cache_size_z2bn"
+            label   "Texture Cache Size"
+            type    integer
+            default { "4000" }
+            help    "Specifies the maximum size of the texture cache in megabytes. This value can significantly impact rendering speed, where larger values often improve rendering speed."
+            disablewhen "{ xn__moonraysceneVariabletexture_cache_size_control_0gcn == block } { xn__moonraysceneVariabletexture_cache_size_control_0gcn == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "int" }
+        }
+        parm {
+            name    "xn__moonraysceneVariabletexture_file_handles_control_9jcn"
+            label   "moonray:sceneVariable:texture_file_handles"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariabletexture_file_handles_85bn"
+            label   "Texture File Handles"
+            type    integer
+            default { "24000" }
+            help    "Specifies the maximum number of simultaneous open texture file handles."
+            disablewhen "{ xn__moonraysceneVariabletexture_file_handles_control_9jcn == block } { xn__moonraysceneVariabletexture_file_handles_control_9jcn == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "int" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablefast_geometry_update_control_9jcn"
+            label   "moonray:sceneVariable:fast_geometry_update"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablefast_geometry_update_85bn"
+            label   "Fast Geometry Update"
+            type    toggle
+            default { "0" }
+            help    "If this flag is off, the tessellation related data for subdivision surface will be deleted after tessellation is done. This is to save memory for single frame rendering. Otherwise, that data will be kept in memory to support re-tessellation after geometry are updated."
+            disablewhen "{ xn__moonraysceneVariablefast_geometry_update_control_9jcn == block } { xn__moonraysceneVariablefast_geometry_update_control_9jcn == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+    }
+
+    group {
+        name    "folder_7"
+        label   "Logging"
+
+        parm {
+            name    "xn__moonraysceneVariablelog_debug_control_d1bn"
+            label   "moonray:sceneVariable:log_debug"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablelog_debug_cobn"
+            label   "Log Debug"
+            type    toggle
+            default { "0" }
+            help    "Determines whether debugging-level messages are logged."
+            disablewhen "{ xn__moonraysceneVariablelog_debug_control_d1bn == block } { xn__moonraysceneVariablelog_debug_control_d1bn == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablelog_info_control_qzbn"
+            label   "moonray:sceneVariable:log_info"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablelog_info_pmbn"
+            label   "Log Info"
+            type    toggle
+            default { "0" }
+            help    "Determines whether information-level messages are logged."
+            disablewhen "{ xn__moonraysceneVariablelog_info_control_qzbn == block } { xn__moonraysceneVariablelog_info_control_qzbn == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablefatal_color_control_m4bn"
+            label   "moonray:sceneVariable:fatal_color"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablefatal_color_lrbn"
+            label   "Fatal Color"
+            type    color
+            size    3
+            default { "1" "0" "1" }
+            help    "The color to use for materials or map shaders that are unable to execute shading, usually due to incomplete initialization."
+            disablewhen "{ xn__moonraysceneVariablefatal_color_control_m4bn == block } { xn__moonraysceneVariablefatal_color_control_m4bn == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "color3f" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablestats_file_control_z2bn"
+            label   "moonray:sceneVariable:stats_file"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablestats_file_ypbn"
+            label   "Stats File"
+            type    string
+            default { "" }
+            help    "The filename to write the rendering statistics to in CSV format."
+            disablewhen "{ xn__moonraysceneVariablestats_file_control_z2bn == block } { xn__moonraysceneVariablestats_file_control_z2bn == none }"
+            parmtag { "usdvaluetype" "string" }
+        }
+        parm {
+            name    "xn__moonraysceneVariableathena_debug_control_85bn"
+            label   "moonray:sceneVariable:athena_debug"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariableathena_debug_7sbn"
+            label   "Athena Debug"
+            type    toggle
+            default { "0" }
+            help    "[DreamWorks Animation internal] Enables or disables sending logging results to the Athena debugging database instead of the production database."
+            disablewhen "{ xn__moonraysceneVariableathena_debug_control_85bn == block } { xn__moonraysceneVariableathena_debug_control_85bn == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+    }
+
+    group {
+        name    "folder_8"
+        label   "Debug"
+
+        parm {
+            name    "xn__moonraysceneVariabledebug_console_control_v7bn"
+            label   "moonray:sceneVariable:debug_console"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariabledebug_console_uubn"
+            label   "Debug Console"
+            type    integer
+            default { "-1" }
+            help    "Specifies the port number for the debug console. When the debug console functionalities are enabled, you can use a telnet connection to send commands and control rendering behavior for debugging purposes.\n- A value of -1 disables all debug console functionality.\n- A positive value specifies a specific port number.\n- If you set the port number to 0, the kernel will find an available port for you and display the port number to stderr."
+            disablewhen "{ xn__moonraysceneVariabledebug_console_control_v7bn == block } { xn__moonraysceneVariabledebug_console_control_v7bn == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "int" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablefps_control_lrbn"
+            label   "moonray:sceneVariable:fps"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablefps_kebn"
+            label   "Frames per Second"
+            type    float
+            default { "24" }
+            help    "(Frames per second) Affects motion blur."
+            disablewhen "{ xn__moonraysceneVariablefps_control_lrbn == block } { xn__moonraysceneVariablefps_control_lrbn == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablecrypto_uv_attribute_name_control_sqcn"
+            label   "moonray:sceneVariable:crypto_uv_attribute_name"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablecrypto_uv_attribute_name_rdcn"
+            label   "Crypto Uv Attribute Name"
+            type    string
+            default { "" }
+            help    "Names of primitive attribute containing crypto UVs"
+            disablewhen "{ xn__moonraysceneVariablecrypto_uv_attribute_name_control_sqcn == block } { xn__moonraysceneVariablecrypto_uv_attribute_name_control_sqcn == none }"
+            parmtag { "usdvaluetype" "string" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablebatch_tile_order_control_rdcn"
+            label   "moonray:sceneVariable:batch_tile_order"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablebatch_tile_order_qzbn"
+            label   "Batch Tile Order"
+            type    string
+            default { "morton" }
+            help    "Specifies the order in which tiles (as areas of 8x8 pixels) are prioritized for batch rendering, which determines which areas of the image are rendered first. The ordering is not guaranteed: the strict sequence of tile starting and completion for any pass is nondeterministic due to thread scheduling."
+            disablewhen "{ xn__moonraysceneVariablebatch_tile_order_control_rdcn == block } { xn__moonraysceneVariablebatch_tile_order_control_rdcn == none }"
+            menu {
+                "top"               "Top"
+                "bottom"            "Bottom"
+                "left"              "Left"
+                "right"             "Right"
+                "morton"            "Morton"
+                "random"            "Random"
+                "spiral square"     "Spiral Square"
+                "spiral rect"       "Spiral Rect"
+                "morton shiftflip"  "Morton Shiftflip"
+            }
+            parmtag { "usdvaluetype" "token" }
+        }
+        parm {
+            name    "xn__moonraysceneVariableprogressive_tile_order_control_jncn"
+            label   "moonray:sceneVariable:progressive_tile_order"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariableprogressive_tile_order_i9bn"
+            label   "Progressive Tile Order"
+            type    string
+            default { "morton" }
+            help    "Specifies the order in which tiles (as areas of 8x8 pixels) are prioritized for progressive rendering, which determines which areas of the image are rendered first. The ordering is not guaranteed: the strict sequence of tile starting and completion for any pass is nondeterministic due to thread scheduling."
+            disablewhen "{ xn__moonraysceneVariableprogressive_tile_order_control_jncn == block } { xn__moonraysceneVariableprogressive_tile_order_control_jncn == none }"
+            menu {
+                "top"               "Top"
+                "bottom"            "Bottom"
+                "left"              "Left"
+                "right"             "Right"
+                "morton"            "Morton"
+                "random"            "Random"
+                "spiral square"     "Spiral Square"
+                "spiral rect"       "Spiral Rect"
+                "morton shiftflip"  "Morton Shiftflip"
+            }
+            parmtag { "usdvaluetype" "token" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablefatal_bool_control_z2bn"
+            label   "moonray:sceneVariable:fatal_bool"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablefatal_bool_ypbn"
+            label   "Fatal Bool"
+            type    toggle
+            default { "0" }
+            help    "The bool to use for materialx map shaders that are unable to execute shading, usually due to incomplete initialization."
+            disablewhen "{ xn__moonraysceneVariablefatal_bool_control_z2bn == block } { xn__moonraysceneVariablefatal_bool_control_z2bn == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablefatal_int_control_d1bn"
+            label   "moonray:sceneVariable:fatal_int"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablefatal_int_cobn"
+            label   "Fatal Int"
+            type    integer
+            default { "0" }
+            help    "The int to use for materialx map shaders that are unable to execute shading, usually due to incomplete initialization."
+            disablewhen "{ xn__moonraysceneVariablefatal_int_control_d1bn == block } { xn__moonraysceneVariablefatal_int_control_d1bn == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "int" }
+        }
+        parm {
+            name    "xn__moonraysceneVariabledicing_camera_control_v7bn"
+            label   "moonray:sceneVariable:dicing_camera"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariabledicing_camera_uubn"
+            label   "Dicing Camera"
+            type    oppath
+            default { "" }
+            help    "This attribute specifies a camera to use for adaptive geometry tessellation. The rendering camera is used if no camera is specified."
+            disablewhen "{ xn__moonraysceneVariabledicing_camera_control_v7bn == block } { xn__moonraysceneVariabledicing_camera_control_v7bn == none }"
+            parmtag { "oprelative" "." }
+            parmtag { "usdvaluetype" "<class 'pxr.Usd.Relationship'>" }
+        }
+        parm {
+            name    "xn__moonraysceneVariabledeep_id_attribute_names_control_5ocn"
+            label   "moonray:sceneVariable:deep_id_attribute_names"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariabledeep_id_attribute_names_4bcn"
+            label   "Deep Id Attribute Names"
+            type    string
+            default { "" }
+            help    "Names of primitive attributes containing deep IDs"
+            disablewhen "{ xn__moonraysceneVariabledeep_id_attribute_names_control_5ocn == block } { xn__moonraysceneVariabledeep_id_attribute_names_control_5ocn == none }"
+            parmtag { "usdvaluetype" "string[]" }
+        }
+    }
+
+    group {
+        name    "folder_9"
+        label   "Not Used in Houdini"
+        hidewhentab "{ xn__moonraysceneVariableenable_motion_blur_control_0gcn == none xn__moonraysceneVariablemotion_steps_control_85bn == none xn__moonraysceneVariableimage_width_control_m4bn == none xn__moonraysceneVariableimage_height_control_85bn == none xn__moonraysceneVariableres_control_lrbn == none xn__moonraysceneVariableaperture_window_control_4bcn == none xn__moonraysceneVariableregion_window_control_v7bn == none xn__moonraysceneVariablesub_viewport_control_85bn == none xn__moonraysceneVariablecamera_control_hwbn == none xn__moonraysceneVariablelayer_control_uubn == none xn__moonraysceneVariablemin_frame_control_d1bn == none xn__moonraysceneVariablemax_frame_control_d1bn == none xn__moonraysceneVariableframe_control_uubn == none xn__moonraysceneVariableexr_header_attributes_control_wlcn == none xn__moonraysceneVariabledeep_format_control_m4bn == none xn__moonraysceneVariabledeep_curvature_tolerance_control_sqcn == none xn__moonraysceneVariabledeep_z_tolerance_control_rdcn == none xn__moonraysceneVariabledeep_vol_compression_res_control_sqcn == none xn__moonraysceneVariablecheckpoint_active_control_efcn == none xn__moonraysceneVariablecheckpoint_interval_control_nicn == none xn__moonraysceneVariablecheckpoint_quality_steps_control_sqcn == none xn__moonraysceneVariablecheckpoint_time_cap_control_nicn == none xn__moonraysceneVariablecheckpoint_sample_cap_control_wlcn == none xn__moonraysceneVariablecheckpoint_overwrite_control_9jcn == none xn__moonraysceneVariablecheckpoint_mode_control_4bcn == none xn__moonraysceneVariablecheckpoint_start_sample_control_5ocn == none xn__moonraysceneVariablecheckpoint_bg_write_control_nicn == none xn__moonraysceneVariablecheckpoint_post_script_control_jncn == none xn__moonraysceneVariablecheckpoint_total_files_control_jncn == none xn__moonraysceneVariablecheckpoint_max_bgcache_control_jncn == none xn__moonraysceneVariablecheckpoint_max_snapshot_overhead_control_t3cn == none xn__moonraysceneVariablecheckpoint_snapshot_interval_control_bxcn == none xn__moonraysceneVariableresumable_output_control_rdcn == none xn__moonraysceneVariableresume_render_control_v7bn == none xn__moonraysceneVariableon_resume_script_control_rdcn == none xn__moonraysceneVariablemachine_id_control_z2bn == none xn__moonraysceneVariablenum_machines_control_85bn == none xn__moonraysceneVariabletask_distribution_type_control_jncn == none xn__moonraysceneVariableoutput_file_control_m4bn == none xn__moonraysceneVariabletmp_dir_control_3xbn == none xn__moonraysceneVariableprimary_aov_control_m4bn == none xn__moonraysceneVariabledebug_pixel_control_m4bn == none xn__moonraysceneVariablevalidate_geometry_control_efcn == none xn__moonraysceneVariablecheckpoint_tile_order_control_wlcn == none xn__moonraysceneVariabletwo_stage_output_control_rdcn == none }"
+
+        parm {
+            name    "xn__moonraysceneVariableenable_motion_blur_control_0gcn"
+            label   "moonray:sceneVariable:enable_motion_blur"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraysceneVariableenable_motion_blur_z2bn"
+            label   "Enable Motion Blur"
+            type    toggle
+            default { "1" }
+            help    "Enables or disables motion blur"
+            disablewhen "{ xn__moonraysceneVariableenable_motion_blur_control_0gcn == block } { xn__moonraysceneVariableenable_motion_blur_control_0gcn == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
+            name    "xn__moonraysceneVariablemotion_steps_control_85bn"
+            label   "moonray:sceneVariable:motion_steps"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        multiparm {
+            name    "motion_steps"
+            label    "Motion Steps"
+            default 0
+            disablewhen "{ xn__moonraysceneVariablemotion_steps_control_85bn == block } { xn__moonraysceneVariablemotion_steps_control_85bn == none }"
+            parmtag { "usdvaluetype" "float[]" }
+
+            parm {
+                name    "xn__moonraysceneVariablemotion_steps_7sbn#"
+                label   "Motion Steps"
+                type    float
+                default { "-1" }
+                help    "Frame-relative time offsets for motion sampling"
+                range   { 0 10 }
+                parmtag { "moonray::is_parm" "1" }
+            }
+        }
 
         parm {
             name    "xn__moonraysceneVariableimage_width_control_m4bn"
@@ -1608,12 +2047,6 @@
             }
         }
 
-    }
-
-    group {
-        name    "folder_7"
-        label   "Camera and Layer"
-
         parm {
             name    "xn__moonraysceneVariablecamera_control_hwbn"
             label   "moonray:sceneVariable:camera"
@@ -1634,29 +2067,6 @@
             default { "" }
             help    "This specifies the camera object used for rendering. If no camera is specified in the scene variables, MoonRay will render using the first camera object encountered."
             disablewhen "{ xn__moonraysceneVariablecamera_control_hwbn == block } { xn__moonraysceneVariablecamera_control_hwbn == none }"
-            parmtag { "oprelative" "." }
-            parmtag { "usdvaluetype" "<class 'pxr.Usd.Relationship'>" }
-        }
-        parm {
-            name    "xn__moonraysceneVariabledicing_camera_control_v7bn"
-            label   "moonray:sceneVariable:dicing_camera"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariabledicing_camera_uubn"
-            label   "Dicing Camera"
-            type    oppath
-            default { "" }
-            help    "This attribute specifies a camera to use for adaptive geometry tessellation. The rendering camera is used if no camera is specified."
-            disablewhen "{ xn__moonraysceneVariabledicing_camera_control_v7bn == block } { xn__moonraysceneVariabledicing_camera_control_v7bn == none }"
             parmtag { "oprelative" "." }
             parmtag { "usdvaluetype" "<class 'pxr.Usd.Relationship'>" }
         }
@@ -1683,12 +2093,6 @@
             parmtag { "oprelative" "." }
             parmtag { "usdvaluetype" "<class 'pxr.Usd.Relationship'>" }
         }
-    }
-
-    group {
-        name    "folder_8"
-        label   "Frame"
-
         parm {
             name    "xn__moonraysceneVariablemin_frame_control_d1bn"
             label   "moonray:sceneVariable:min_frame"
@@ -1764,12 +2168,6 @@
             range   { 0 10 }
             parmtag { "usdvaluetype" "float" }
         }
-    }
-
-    group {
-        name    "folder_9"
-        label   "Metadata"
-
         parm {
             name    "xn__moonraysceneVariableexr_header_attributes_control_wlcn"
             label   "moonray:sceneVariable:exr_header_attributes"
@@ -1793,12 +2191,6 @@
             parmtag { "oprelative" "." }
             parmtag { "usdvaluetype" "<class 'pxr.Usd.Relationship'>" }
         }
-    }
-
-    group {
-        name    "folder_10"
-        label   "Deep Images"
-
         parm {
             name    "xn__moonraysceneVariabledeep_format_control_m4bn"
             label   "moonray:sceneVariable:deep_format"
@@ -1902,112 +2294,6 @@
             range   { 0 10 }
             parmtag { "usdvaluetype" "int" }
         }
-        parm {
-            name    "xn__moonraysceneVariabledeep_id_attribute_names_control_5ocn"
-            label   "moonray:sceneVariable:deep_id_attribute_names"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariabledeep_id_attribute_names_4bcn"
-            label   "Deep Id Attribute Names"
-            type    string
-            default { "" }
-            help    "Names of primitive attributes containing deep IDs"
-            disablewhen "{ xn__moonraysceneVariabledeep_id_attribute_names_control_5ocn == block } { xn__moonraysceneVariabledeep_id_attribute_names_control_5ocn == none }"
-            parmtag { "usdvaluetype" "string[]" }
-        }
-    }
-
-    group {
-        name    "folder_11"
-        label   "Caching"
-
-        parm {
-            name    "xn__moonraysceneVariabletexture_cache_size_control_0gcn"
-            label   "moonray:sceneVariable:texture_cache_size"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariabletexture_cache_size_z2bn"
-            label   "Texture Cache Size"
-            type    integer
-            default { "4000" }
-            help    "Specifies the maximum size of the texture cache in megabytes. This value can significantly impact rendering speed, where larger values often improve rendering speed."
-            disablewhen "{ xn__moonraysceneVariabletexture_cache_size_control_0gcn == block } { xn__moonraysceneVariabletexture_cache_size_control_0gcn == none }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "int" }
-        }
-        parm {
-            name    "xn__moonraysceneVariabletexture_file_handles_control_9jcn"
-            label   "moonray:sceneVariable:texture_file_handles"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariabletexture_file_handles_85bn"
-            label   "Texture File Handles"
-            type    integer
-            default { "24000" }
-            help    "Specifies the maximum number of simultaneous open texture file handles."
-            disablewhen "{ xn__moonraysceneVariabletexture_file_handles_control_9jcn == block } { xn__moonraysceneVariabletexture_file_handles_control_9jcn == none }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "int" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablefast_geometry_update_control_9jcn"
-            label   "moonray:sceneVariable:fast_geometry_update"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablefast_geometry_update_85bn"
-            label   "Fast Geometry Update"
-            type    toggle
-            default { "0" }
-            help    "If this flag is off, the tessellation related data for subdivision surface will be deleted after tessellation is done. This is to save memory for single frame rendering. Otherwise, that data will be kept in memory to support re-tessellation after geometry are updated."
-            disablewhen "{ xn__moonraysceneVariablefast_geometry_update_control_9jcn == block } { xn__moonraysceneVariablefast_geometry_update_control_9jcn == none }"
-            parmtag { "usdvaluetype" "bool" }
-        }
-    }
-
-    group {
-        name    "folder_12"
-        label   "Checkpoint"
-
         parm {
             name    "xn__moonraysceneVariablecheckpoint_active_control_efcn"
             label   "moonray:sceneVariable:checkpoint_active"
@@ -2349,12 +2635,6 @@
             range   { 0 10 }
             parmtag { "usdvaluetype" "float" }
         }
-    }
-
-    group {
-        name    "folder_13"
-        label   "Resume Render"
-
         parm {
             name    "xn__moonraysceneVariableresumable_output_control_rdcn"
             label   "moonray:sceneVariable:resumable_output"
@@ -2421,12 +2701,6 @@
             disablewhen "{ xn__moonraysceneVariableon_resume_script_control_rdcn == block } { xn__moonraysceneVariableon_resume_script_control_rdcn == none }"
             parmtag { "usdvaluetype" "string" }
         }
-    }
-
-    group {
-        name    "folder_14"
-        label   "Driver"
-
         parm {
             name    "xn__moonraysceneVariablemachine_id_control_z2bn"
             label   "moonray:sceneVariable:machine_id"
@@ -2572,132 +2846,6 @@
             parmtag { "oprelative" "." }
             parmtag { "usdvaluetype" "<class 'pxr.Usd.Relationship'>" }
         }
-    }
-
-    group {
-        name    "folder_15"
-        label   "Logging"
-
-        parm {
-            name    "xn__moonraysceneVariablelog_debug_control_d1bn"
-            label   "moonray:sceneVariable:log_debug"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablelog_debug_cobn"
-            label   "Log Debug"
-            type    toggle
-            default { "0" }
-            help    "Determines whether debugging-level messages are logged."
-            disablewhen "{ xn__moonraysceneVariablelog_debug_control_d1bn == block } { xn__moonraysceneVariablelog_debug_control_d1bn == none }"
-            parmtag { "usdvaluetype" "bool" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablelog_info_control_qzbn"
-            label   "moonray:sceneVariable:log_info"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablelog_info_pmbn"
-            label   "Log Info"
-            type    toggle
-            default { "0" }
-            help    "Determines whether information-level messages are logged."
-            disablewhen "{ xn__moonraysceneVariablelog_info_control_qzbn == block } { xn__moonraysceneVariablelog_info_control_qzbn == none }"
-            parmtag { "usdvaluetype" "bool" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablefatal_color_control_m4bn"
-            label   "moonray:sceneVariable:fatal_color"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablefatal_color_lrbn"
-            label   "Fatal Color"
-            type    color
-            size    3
-            default { "1" "0" "1" }
-            help    "The color to use for materials or map shaders that are unable to execute shading, usually due to incomplete initialization."
-            disablewhen "{ xn__moonraysceneVariablefatal_color_control_m4bn == block } { xn__moonraysceneVariablefatal_color_control_m4bn == none }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "color3f" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablestats_file_control_z2bn"
-            label   "moonray:sceneVariable:stats_file"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablestats_file_ypbn"
-            label   "Stats File"
-            type    string
-            default { "" }
-            help    "The filename to write the rendering statistics to in CSV format."
-            disablewhen "{ xn__moonraysceneVariablestats_file_control_z2bn == block } { xn__moonraysceneVariablestats_file_control_z2bn == none }"
-            parmtag { "usdvaluetype" "string" }
-        }
-        parm {
-            name    "xn__moonraysceneVariableathena_debug_control_85bn"
-            label   "moonray:sceneVariable:athena_debug"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariableathena_debug_7sbn"
-            label   "Athena Debug"
-            type    toggle
-            default { "0" }
-            help    "[DreamWorks Animation internal] Enables or disables sending logging results to the Athena debugging database instead of the production database."
-            disablewhen "{ xn__moonraysceneVariableathena_debug_control_85bn == block } { xn__moonraysceneVariableathena_debug_control_85bn == none }"
-            parmtag { "usdvaluetype" "bool" }
-        }
-    }
-
-    group {
-        name    "folder_16"
-        label   "Debug"
-
         parm {
             name    "xn__moonraysceneVariabledebug_pixel_control_m4bn"
             label   "moonray:sceneVariable:debug_pixel"
@@ -2732,31 +2880,6 @@
         }
 
         parm {
-            name    "xn__moonraysceneVariabledebug_console_control_v7bn"
-            label   "moonray:sceneVariable:debug_console"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariabledebug_console_uubn"
-            label   "Debug Console"
-            type    integer
-            default { "-1" }
-            help    "Specifies the port number for the debug console. When the debug console functionalities are enabled, you can use a telnet connection to send commands and control rendering behavior for debugging purposes.\n- A value of -1 disables all debug console functionality.\n- A positive value specifies a specific port number.\n- If you set the port number to 0, the kernel will find an available port for you and display the port number to stderr."
-            disablewhen "{ xn__moonraysceneVariabledebug_console_control_v7bn == block } { xn__moonraysceneVariabledebug_console_control_v7bn == none }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "int" }
-        }
-        parm {
             name    "xn__moonraysceneVariablevalidate_geometry_control_efcn"
             label   "moonray:sceneVariable:validate_geometry"
             type    string
@@ -2777,123 +2900,6 @@
             help    "Checks geometry for bad data"
             disablewhen "{ xn__moonraysceneVariablevalidate_geometry_control_efcn == block } { xn__moonraysceneVariablevalidate_geometry_control_efcn == none }"
             parmtag { "usdvaluetype" "bool" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablefps_control_lrbn"
-            label   "moonray:sceneVariable:fps"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablefps_kebn"
-            label   "Frames per Second"
-            type    float
-            default { "24" }
-            help    "(Frames per second) Affects motion blur."
-            disablewhen "{ xn__moonraysceneVariablefps_control_lrbn == block } { xn__moonraysceneVariablefps_control_lrbn == none }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "float" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablecrypto_uv_attribute_name_control_sqcn"
-            label   "moonray:sceneVariable:crypto_uv_attribute_name"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablecrypto_uv_attribute_name_rdcn"
-            label   "Crypto Uv Attribute Name"
-            type    string
-            default { "" }
-            help    "Names of primitive attribute containing crypto UVs"
-            disablewhen "{ xn__moonraysceneVariablecrypto_uv_attribute_name_control_sqcn == block } { xn__moonraysceneVariablecrypto_uv_attribute_name_control_sqcn == none }"
-            parmtag { "usdvaluetype" "string" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablebatch_tile_order_control_rdcn"
-            label   "moonray:sceneVariable:batch_tile_order"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablebatch_tile_order_qzbn"
-            label   "Batch Tile Order"
-            type    string
-            default { "morton" }
-            help    "Specifies the order in which tiles (as areas of 8x8 pixels) are prioritized for batch rendering, which determines which areas of the image are rendered first. The ordering is not guaranteed: the strict sequence of tile starting and completion for any pass is nondeterministic due to thread scheduling."
-            disablewhen "{ xn__moonraysceneVariablebatch_tile_order_control_rdcn == block } { xn__moonraysceneVariablebatch_tile_order_control_rdcn == none }"
-            menu {
-                "top"               "Top"
-                "bottom"            "Bottom"
-                "left"              "Left"
-                "right"             "Right"
-                "morton"            "Morton"
-                "random"            "Random"
-                "spiral square"     "Spiral Square"
-                "spiral rect"       "Spiral Rect"
-                "morton shiftflip"  "Morton Shiftflip"
-            }
-            parmtag { "usdvaluetype" "token" }
-        }
-        parm {
-            name    "xn__moonraysceneVariableprogressive_tile_order_control_jncn"
-            label   "moonray:sceneVariable:progressive_tile_order"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariableprogressive_tile_order_i9bn"
-            label   "Progressive Tile Order"
-            type    string
-            default { "morton" }
-            help    "Specifies the order in which tiles (as areas of 8x8 pixels) are prioritized for progressive rendering, which determines which areas of the image are rendered first. The ordering is not guaranteed: the strict sequence of tile starting and completion for any pass is nondeterministic due to thread scheduling."
-            disablewhen "{ xn__moonraysceneVariableprogressive_tile_order_control_jncn == block } { xn__moonraysceneVariableprogressive_tile_order_control_jncn == none }"
-            menu {
-                "top"               "Top"
-                "bottom"            "Bottom"
-                "left"              "Left"
-                "right"             "Right"
-                "morton"            "Morton"
-                "random"            "Random"
-                "spiral square"     "Spiral Square"
-                "spiral rect"       "Spiral Rect"
-                "morton shiftflip"  "Morton Shiftflip"
-            }
-            parmtag { "usdvaluetype" "token" }
         }
         parm {
             name    "xn__moonraysceneVariablecheckpoint_tile_order_control_wlcn"
@@ -2951,53 +2957,6 @@
             help    "Specifies whether to use a two-stage writing process for images. In two-stage writing, the image is first written to a temporary location and then moved to the final location. This approach significantly reduces the risk of output data corruption due to an unexpected render process termination.\nThe directory where the temporary files are stored is defined by the \"tmp_dir\" scene variable."
             disablewhen "{ xn__moonraysceneVariabletwo_stage_output_control_rdcn == block } { xn__moonraysceneVariabletwo_stage_output_control_rdcn == none }"
             parmtag { "usdvaluetype" "bool" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablefatal_bool_control_z2bn"
-            label   "moonray:sceneVariable:fatal_bool"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablefatal_bool_ypbn"
-            label   "Fatal Bool"
-            type    toggle
-            default { "0" }
-            help    "The bool to use for materialx map shaders that are unable to execute shading, usually due to incomplete initialization."
-            disablewhen "{ xn__moonraysceneVariablefatal_bool_control_z2bn == block } { xn__moonraysceneVariablefatal_bool_control_z2bn == none }"
-            parmtag { "usdvaluetype" "bool" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablefatal_int_control_d1bn"
-            label   "moonray:sceneVariable:fatal_int"
-            type    string
-            default { "none" }
-            menujoin {
-                "set"           "![BUTTONS_set_or_create]Set or Create"
-                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
-                "add"           "![BUTTONS_set_add]Add if Exists"
-                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
-                "block"         "![BUTTONS_set_block]Block"
-                "none"          "![BUTTONS_set_nothing]Do Nothing"
-            }
-            parmtag { "sidefx::look" "icon" }
-        }
-        parm {
-            name    "xn__moonraysceneVariablefatal_int_cobn"
-            label   "Fatal Int"
-            type    integer
-            default { "0" }
-            help    "The int to use for materialx map shaders that are unable to execute shading, usually due to incomplete initialization."
-            disablewhen "{ xn__moonraysceneVariablefatal_int_control_d1bn == block } { xn__moonraysceneVariablefatal_int_control_d1bn == none }"
-            range   { 0 10 }
-            parmtag { "usdvaluetype" "int" }
         }
     }
 

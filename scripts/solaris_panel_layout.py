@@ -193,6 +193,14 @@ def arrange_displacement_panel(group, shader):
 
 
 def arrange_area_light_panel(group):
+    # Light Filters in Base Properties is the list that the renderer reads
+    control = hou.text.encodeParm('moonray:light_filters_control')
+    for name in (control, 'light_filters'):
+        template = group.find(name)
+        template.setConditional(hou.parmCondType.HideWhen, '%s { %s == none }' % (
+            template.conditionals().get(hou.parmCondType.HideWhen, ''), control))
+        group.replace(name, template)
+
     properties = group.findFolder('Properties')
     if properties is None:
         return
@@ -343,10 +351,21 @@ def simplify_light_panel(group):
 
 
 _RENDER_TABS = (
-    'Sampling', 'Volumes', 'Fireflies Removal', 'Filtering', 'Global Toggles', 'Motion and Scale', 'Image Size',
-    'Camera and Layer', 'Frame', 'Metadata', 'Deep Images', 'Caching', 'Checkpoint', 'Resume Render', 'Driver',
+    'Sampling', 'Volumes', 'Fireflies Removal', 'Filtering', 'Global Toggles', 'Motion and Scale', 'Caching',
     'Logging', 'Debug',
 )
+# Houdini sets the picture, camera, frame and output itself, or the renderer never reads these
+_UNUSED_RENDER_PARAMETERS = {
+    'aperture_window', 'region_window', 'sub_viewport', 'image_width', 'image_height', 'res', 'camera', 'layer',
+    'motion_steps', 'enable_motion_blur', 'min_frame', 'max_frame', 'frame', 'exr_header_attributes', 'deep_format',
+    'deep_curvature_tolerance', 'deep_z_tolerance', 'deep_vol_compression_res', 'checkpoint_active',
+    'checkpoint_interval', 'checkpoint_quality_steps', 'checkpoint_time_cap', 'checkpoint_sample_cap',
+    'checkpoint_overwrite', 'checkpoint_mode', 'checkpoint_start_sample', 'checkpoint_bg_write',
+    'checkpoint_post_script', 'checkpoint_total_files', 'checkpoint_max_bgcache', 'checkpoint_max_snapshot_overhead',
+    'checkpoint_snapshot_interval', 'checkpoint_tile_order', 'resumable_output', 'resume_render', 'on_resume_script',
+    'machine_id', 'num_machines', 'task_distribution_type', 'output_file', 'tmp_dir', 'primary_aov', 'debug_pixel',
+    'validate_geometry', 'two_stage_output',
+}
 _RENDER_SAMPLING_FIRST = (
     'execution_mode', 'denoise', 'sampling_mode', 'pixel_samples', 'min_adaptive_samples', 'max_adaptive_samples',
     'target_adaptive_error', 'light_sampling_mode', 'light_sampling_quality', 'light_samples', 'bsdf_samples',
@@ -400,18 +419,32 @@ def arrange_render_panel(group):
     rank = {name: i for i, name in enumerate(_RENDER_SAMPLING_FIRST)}
     entries['Sampling'].sort(key=lambda template: rank.get(_key(template), len(rank)))
 
+    unused = []
+    for label, templates in entries.items():
+        chosen = [template for template in templates if _key(template) in _UNUSED_RENDER_PARAMETERS]
+        entries[label] = [template for template in templates if template not in chosen]
+        unused += chosen
+    for label in [label for label in entries if label not in _RENDER_TABS]:
+        entries['Debug'] += entries.pop(label)
+
     # Tabs keep the names of their positions, as saved nodes know them
     names = [tab.name() for tab in tabs.values()]
     arranged = hou.ParmTemplateGroup()
     arranged.setLabel(group.label())
-    labels = [label for label in _RENDER_TABS if label in tabs] + [label for label in tabs if label not in _RENDER_TABS]
-    for name, label in zip(names, labels):
+    for name, label in zip(names, _RENDER_TABS):
         for template in entries[label]:
             _copy(template, _RENDER_COPY)
         tab = tabs[label]
         tab.setName(name)
         tab.setParmTemplates(entries[label])
         arranged.append(tab)
+
+    # A tab that shows only when a scene has set one of them
+    hidden = hou.FolderParmTemplate(names[len(_RENDER_TABS)], 'Not Used in Houdini', unused)
+    controls = [template.name() for template in _light_entries(unused)
+                if hou.text.decodeParm(template.name()).endswith('_control')]
+    hidden.setTabConditional(hou.parmCondType.HideWhen, '{ %s }' % ' '.join(name + ' == none' for name in controls))
+    arranged.append(hidden)
     return arranged
 
 

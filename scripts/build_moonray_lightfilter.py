@@ -249,7 +249,7 @@ def parm_templates():
         hou.FloatParmTemplate('s', 'Scale', 3, default_value=(1, 1, 1), naming_scheme=hou.parmNamingScheme.XYZW),
         hou.FloatParmTemplate('scale', 'Uniform Scale', 1, default_value=(1,)),
     ]
-    follows = ('{ filter == DecayLightFilter } '
+    follows = ('{ filter == DecayLightFilter } { filter == IntensityLightFilter } '
                '{ filter == BarnDoorLightFilter BarnDoorLightFilter_use_light_xform == 1 } '
                '{ filter == ColorRampLightFilter ColorRampLightFilter_use_xform == 0 }')
     folder = hou.FolderParmTemplate('transform', 'Transform', transform, hou.folderType.Collapsible)

@@ -291,6 +291,7 @@
         groupcollapsible {
             name    "_ui_near_distance"
             label   "Near Distance"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsmoonrayintensity_near_distance_control_qdch"
@@ -324,6 +325,7 @@
         groupcollapsible {
             name    "_ui_shadows"
             label   "Shadows"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__moonraymax_shadow_distance_control_hwb"
@@ -869,6 +871,7 @@
         groupcollapsible {
             name    "_ui_more"
             label   "More"
+            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__moonrayvisible_in_camera_control_7sb"
@@ -1933,7 +1936,7 @@
         label   "moonray:light_filters"
         type    string
         default { "none" }
-        hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+        hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonraylight_filters_control_pmb == none }"
         menujoin {
             "set"           "![BUTTONS_set_or_create]Set or Create"
             "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
@@ -1947,7 +1950,7 @@
         label    "Light Filters"
         default 0
         disablewhen "{ xn__moonraylight_filters_control_pmb == block } { xn__moonraylight_filters_control_pmb == none }"
-        hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on }"
+        hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight primtype != UsdLuxDiskLight createprims == on } { xn__moonraylight_filters_control_pmb == none }"
         parmtag { "usdvaluetype" "<class 'pxr.Usd.Relationship'>" }
 
         parm {
