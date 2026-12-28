@@ -7,6 +7,7 @@ include(GNUInstallDirs)
 
 install(FILES
         moonray_nodes.json
+        OPcustomize
     DESTINATION
         plugin/houdini
 )
