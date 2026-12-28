@@ -35,6 +35,28 @@
             parmtag { "usdvaluetype" "token" }
         }
         parm {
+            name    "xn__moonraydenoise_control_xcb"
+            label   "moonray:denoise"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__moonraydenoise_wya"
+            label   "Denoise"
+            type    toggle
+            default { "1" }
+            help    "Remove the remaining noise from the beauty image, in the viewport and in final renders. Other image planes keep their noise. The denoise option of the viewport also turns it on."
+            disablewhen "{ xn__moonraydenoise_control_xcb == block } { xn__moonraydenoise_control_xcb == none }"
+            parmtag { "usdvaluetype" "bool" }
+        }
+        parm {
             name    "xn__moonraysceneVariablesampling_mode_control_v7bn"
             label   "moonray:sceneVariable:sampling_mode"
             type    string

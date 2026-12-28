@@ -348,7 +348,7 @@ _RENDER_TABS = (
     'Logging', 'Debug',
 )
 _RENDER_SAMPLING_FIRST = (
-    'execution_mode', 'sampling_mode', 'pixel_samples', 'min_adaptive_samples', 'max_adaptive_samples',
+    'execution_mode', 'denoise', 'sampling_mode', 'pixel_samples', 'min_adaptive_samples', 'max_adaptive_samples',
     'target_adaptive_error', 'light_sampling_mode', 'light_sampling_quality', 'light_samples', 'bsdf_samples',
     'bssrdf_samples',
 )
@@ -370,6 +370,17 @@ def add_execution_mode(group, control):
         help='Where MoonRay traces rays, in the viewport and in final renders. GPU also uses the CPU for shading. '
              'Render On in the viewport display options wins unless it is on Auto.')
     parm.setTags({'usdvaluetype': 'token'})
+    parm.setConditional(hou.parmCondType.DisableWhen, '{ %s == block } { %s == none }' % ((control.name(),) * 2))
+    group.append(control)
+    group.append(parm)
+
+
+def add_denoise(group, control):
+    parm = hou.ToggleParmTemplate(
+        hou.text.encodeParm('moonray:denoise'), 'Denoise', default_value=True,
+        help='Remove the remaining noise from the beauty image, in the viewport and in final renders. '
+             'Other image planes keep their noise. The denoise option of the viewport also turns it on.')
+    parm.setTags({'usdvaluetype': 'bool'})
     parm.setConditional(hou.parmCondType.DisableWhen, '{ %s == block } { %s == none }' % ((control.name(),) * 2))
     group.append(control)
     group.append(parm)

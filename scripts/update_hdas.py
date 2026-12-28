@@ -35,7 +35,7 @@ import subprocess
 import hou
 
 from solaris_panel_layout import (
-    add_execution_mode, add_near_distance, arrange_area_light_panel, arrange_displacement_panel,
+    add_denoise, add_execution_mode, add_near_distance, arrange_area_light_panel, arrange_displacement_panel,
     arrange_geometry_panel, arrange_material_panel, arrange_render_panel, simplify_light_panel)
 from pxr import Sdf, Sdr, Usd, UsdLux
 
@@ -2663,6 +2663,7 @@ class LopDialogScriptBuilder(object):
                 parm.setHelp(help_text)
                 group.replace(parm.name(), parm)
         add_execution_mode(group, self.__create_control_parm('execution_mode', 'moonray:', '', 'String'))
+        add_denoise(group, self.__create_control_parm('denoise', 'moonray:', '', 'Bool'))
         group = arrange_render_panel(group)
         self.__save_ds_file(group, 'HdMoonrayRendererPlugin_Global.ds')
 
