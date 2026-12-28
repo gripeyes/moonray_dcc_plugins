@@ -40,6 +40,12 @@ class FindLayers(unittest.TestCase):
         names = ('A_Layer1_Dust_Mask.tx', 'B_Layer1_Dust_Mask.tx')
         self.assertEqual(self.find(*names, prefix='B')[0][2]['mask'], names[1])
 
+    def test_texture_sets(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ('Face_Layer01_A_Mask.tx', 'Face_Layer02_B_Mask.tx', 'Cloth_Layer01_A_Mask.tx', 'x.tx'):
+                pathlib.Path(folder, name).touch()
+            self.assertEqual(moonray_layers.texture_sets(folder), ['Cloth', 'Face'])
+
     def test_png_is_refused(self):
         with self.assertRaisesRegex(ValueError, 'Convert to .tx'):
             self.find('Layer1_Yellow_Mask.png')

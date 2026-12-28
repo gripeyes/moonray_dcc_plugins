@@ -151,4 +151,20 @@ moonray_tools.connect_material_controls(kwargs)
       <keyword>MoonRay</keyword>
     </keywordList>
   </tool>
+  <tool name="moonraypaintedlayers" label="MoonRay Painted Layers" icon="VOP_layer">
+    <helpText><![CDATA[Stacks painted layers on this material. Files are named Face_Layer01_Yellow_Mask.1001.tx, with optional Color, Roughness and Metalness.]]></helpText>
+    <toolMenuContext name="network">
+      <contextNetType>VOP</contextNetType>
+    </toolMenuContext>
+    <toolSubmenu>MoonRay</toolSubmenu>
+    <script scriptType="python"><![CDATA[
+import moonray_tools
+moonray_tools.build_painted_layers(kwargs)
+]]></script>
+    <keywordList>
+      <keyword>MoonRay</keyword>
+      <keyword>Substance Painter</keyword>
+      <keyword>mask</keyword>
+    </keywordList>
+  </tool>
 </shelfDocument>
