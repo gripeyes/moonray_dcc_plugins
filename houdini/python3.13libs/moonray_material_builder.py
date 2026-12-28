@@ -32,6 +32,8 @@ def setup_moonray_material_builder(subnet_node):
         subinput.setName("inputs", unique_name=True)
 
     surface = subnet_node.createNode("Vop::DW_MOONRAY::DwaBaseMaterial::1", "dwa_base")
+    # The default space needs a rest position on the geometry and fails without one
+    _set_if_present(surface, {"glitter_space": "object"})
     displacement = subnet_node.createNode(
         "Vop::DW_MOONRAY::NormalDisplacement::1", "normal_displacement"
     )
