@@ -1,7 +1,6 @@
 #include "$HFS/houdini/soho/parameters/CommonMacros.ds"
 {
     name	parameters
-    label	"parameters"
     group {
         name    "folder"
         label   "Base"
@@ -141,7 +140,7 @@
             label   "Roughness"
             type    float
             default { "0" }
-            help    "Roughness of the diffuse shading.  If the value is zero a Lambertian model is used.  If it's above zero the Oren Nayar model is used.   Not compatible with subsurface scattering."
+            help    "Roughness of the diffuse shading.  If the value is zero a Lambertian model is used.  Above zero the default is Oren-Nayar.   Not compatible with subsurface scattering."
             disablewhen "{ xn__inputsdiffuse_roughness_control_krb == block } { xn__inputsdiffuse_roughness_control_krb == none }"
             range   { 0 1 }
             parmtag { "usdvaluetype" "float" }
@@ -357,6 +356,57 @@
             parmtag { "usdvaluetype" "float" }
         }
         parm {
+            name    "xn__inputswalk_fibers_control_shb"
+            label   "inputs:walk_fibers"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_fibers_r3a"
+            label   "Walk Fibers"
+            type    float
+            default { "0" }
+            help    "How strongly the inside is aligned like wood, muscle or silk. Light travels further along the fibers than across them. 0 is off. Replaces random walk anisotropy."
+            disablewhen "{ xn__inputswalk_fibers_control_shb == block } { xn__inputswalk_fibers_control_shb == none }"
+            range   { 0 1 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__inputswalk_fiber_direction_control_gwb"
+            label   "inputs:walk_fiber_direction"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_fiber_direction_fjb"
+            label   "Walk Fiber Direction"
+            type    vector
+            size    3
+            default { "0" "1" "0" }
+            help    "Direction of the fibers in the space of the object. Connect a map that depends on position for curved fibers."
+            disablewhen "{ xn__inputswalk_fiber_direction_control_gwb == block } { xn__inputswalk_fiber_direction_control_gwb == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "vector3f" }
+        }
+        parm {
             name    "xn__inputsscattering_color_control_xpb"
             label   "inputs:scattering_color"
             type    string
@@ -558,7 +608,7 @@
     }
 
     group {
-        name    "folder_1"
+        name    "folder2"
         label   "Specular"
 
         parm {
@@ -865,7 +915,6 @@
         groupcollapsible {
             name    "_ui_metal_optics"
             label   "Metal Optics"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsmetal_optics_control_fjb"
@@ -957,7 +1006,6 @@
         groupcollapsible {
             name    "_ui_transmission"
             label   "Transmission"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputstransmission_control_fjb"
@@ -1178,13 +1226,12 @@
     }
 
     group {
-        name    "folder_2"
+        name    "folder3"
         label   "Coat & Layers"
 
         groupcollapsible {
             name    "_ui_clearcoat"
             label   "Clearcoat"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputspolished_pigment_control_xpb"
@@ -1348,7 +1395,7 @@
             }
             parm {
                 name    "xn__inputsclearcoat_roughening_fjb"
-                label   "Clearcoat Roughening"
+                label   "Roughening"
                 type    toggle
                 default { "0" }
                 help    "Blur underlying reflections using coat roughness and refractive index. No extra blur at IOR 1."
@@ -1370,7 +1417,7 @@
             }
             parm {
                 name    "xn__inputsclearcoat_darkening_shb"
-                label   "Clearcoat Darkening"
+                label   "Darkening"
                 type    toggle
                 default { "0" }
                 help    "light that is reflected between the clearcoat and the diffuse or metallic surface below makes the color of that surface darker and more saturated"
@@ -1392,7 +1439,7 @@
             }
             parm {
                 name    "xn__inputsclearcoat_internal_reflections_pzb"
-                label   "Clearcoat Internal Reflections"
+                label   "Internal Reflections"
                 type    toggle
                 default { "0" }
                 help    "keeps the light that a bending clearcoat reflects back down onto a metallic or specular surface. Satin and rough metal below the clearcoat stay brighter and more saturated. Needs 'clearcoat bending'"
@@ -1582,17 +1629,16 @@
         }
         parm {
             name    "xn__inputslayer_walk_41a"
-            label   "Layer Walk"
+            label   "Accurate Layers"
             type    toggle
             default { "0" }
-            help    "Slow quality mode in air for plain diffuse paint (specular and diffuse roughness zero) or rough metal (metallic and specular one, roughness at least 0.1). Uses a stochastic exit table. Glass, subsurface, mixed lobes, buried mirrors and scattering depths above four use fast flux adding."
+            help    "Traces light through rough, bumped and brushed layers. Slower. Plain diffuse paint or metal below, no thin film."
             disablewhen "{ xn__inputslayer_walk_control_5fb == block } { xn__inputslayer_walk_control_5fb == none }"
             parmtag { "usdvaluetype" "bool" }
         }
         groupcollapsible {
             name    "_ui_layer_1"
             label   "Layer 1"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputslayer_1_mask_control_fjb"
@@ -1686,7 +1732,7 @@
             }
             parm {
                 name    "xn__inputslayer_1_anisotropy_5fb"
-                label   "Layer 1 Anisotropy"
+                label   "Anisotropy"
                 type    float
                 default { "0" }
                 help    "Stretch along the surface tangent or across it."
@@ -1711,7 +1757,7 @@
             }
             parm {
                 name    "xn__inputslayer_1_normal_n8a"
-                label   "Layer 1 Normal"
+                label   "Normal"
                 type    vector
                 size    3
                 default { "0" "0" "0" }
@@ -1822,12 +1868,65 @@
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "color3f" }
             }
+            parm {
+                name    "xn__inputslayer_1_particles_control_krb"
+                label   "inputs:layer_1_particles"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputslayer_1_particles_jeb"
+                label   "Particles"
+                type    string
+                default { "Grains" }
+                help    "Flakes lie flat in the layer. Threads run along the surface tangent. Needs Accurate Layers."
+                disablewhen "{ xn__inputslayer_1_particles_control_krb == block } { xn__inputslayer_1_particles_control_krb == none }"
+                menu {
+                    "Grains"    "Grains"
+                    "Flakes"    "Flakes"
+                    "Threads"   "Threads"
+                }
+                parmtag { "usdvaluetype" "token" }
+            }
+            parm {
+                name    "xn__inputslayer_1_particle_roughness_control_75b"
+                label   "inputs:layer_1_particle_roughness"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputslayer_1_particle_roughness_6sb"
+                label   "Particle Roughness"
+                type    float
+                default { "0.5" }
+                help    "Low values align flakes and threads. One points them everywhere."
+                disablewhen "{ xn__inputslayer_1_particle_roughness_control_75b == block } { xn__inputslayer_1_particle_roughness_control_75b == none }"
+                range   { 0.05 1 }
+                parmtag { "usdvaluetype" "float" }
+            }
         }
 
         groupcollapsible {
             name    "_ui_layer_2"
             label   "Layer 2"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputslayer_2_mask_control_fjb"
@@ -1921,7 +2020,7 @@
             }
             parm {
                 name    "xn__inputslayer_2_anisotropy_5fb"
-                label   "Layer 2 Anisotropy"
+                label   "Anisotropy"
                 type    float
                 default { "0" }
                 help    "Stretch along the surface tangent or across it."
@@ -1946,7 +2045,7 @@
             }
             parm {
                 name    "xn__inputslayer_2_normal_n8a"
-                label   "Layer 2 Normal"
+                label   "Normal"
                 type    vector
                 size    3
                 default { "0" "0" "0" }
@@ -2057,12 +2156,65 @@
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "color3f" }
             }
+            parm {
+                name    "xn__inputslayer_2_particles_control_krb"
+                label   "inputs:layer_2_particles"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputslayer_2_particles_jeb"
+                label   "Particles"
+                type    string
+                default { "Grains" }
+                help    "Flakes lie flat in the layer. Threads run along the surface tangent. Needs Accurate Layers."
+                disablewhen "{ xn__inputslayer_2_particles_control_krb == block } { xn__inputslayer_2_particles_control_krb == none }"
+                menu {
+                    "Grains"    "Grains"
+                    "Flakes"    "Flakes"
+                    "Threads"   "Threads"
+                }
+                parmtag { "usdvaluetype" "token" }
+            }
+            parm {
+                name    "xn__inputslayer_2_particle_roughness_control_75b"
+                label   "inputs:layer_2_particle_roughness"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputslayer_2_particle_roughness_6sb"
+                label   "Particle Roughness"
+                type    float
+                default { "0.5" }
+                help    "Low values align flakes and threads. One points them everywhere."
+                disablewhen "{ xn__inputslayer_2_particle_roughness_control_75b == block } { xn__inputslayer_2_particle_roughness_control_75b == none }"
+                range   { 0.05 1 }
+                parmtag { "usdvaluetype" "float" }
+            }
         }
 
         groupcollapsible {
             name    "_ui_layer_3"
             label   "Layer 3"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputslayer_3_mask_control_fjb"
@@ -2156,7 +2308,7 @@
             }
             parm {
                 name    "xn__inputslayer_3_anisotropy_5fb"
-                label   "Layer 3 Anisotropy"
+                label   "Anisotropy"
                 type    float
                 default { "0" }
                 help    "Stretch along the surface tangent or across it."
@@ -2181,7 +2333,7 @@
             }
             parm {
                 name    "xn__inputslayer_3_normal_n8a"
-                label   "Layer 3 Normal"
+                label   "Normal"
                 type    vector
                 size    3
                 default { "0" "0" "0" }
@@ -2292,12 +2444,65 @@
                 range   { 0 10 }
                 parmtag { "usdvaluetype" "color3f" }
             }
+            parm {
+                name    "xn__inputslayer_3_particles_control_krb"
+                label   "inputs:layer_3_particles"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputslayer_3_particles_jeb"
+                label   "Particles"
+                type    string
+                default { "Grains" }
+                help    "Flakes lie flat in the layer. Threads run along the surface tangent. Needs Accurate Layers."
+                disablewhen "{ xn__inputslayer_3_particles_control_krb == block } { xn__inputslayer_3_particles_control_krb == none }"
+                menu {
+                    "Grains"    "Grains"
+                    "Flakes"    "Flakes"
+                    "Threads"   "Threads"
+                }
+                parmtag { "usdvaluetype" "token" }
+            }
+            parm {
+                name    "xn__inputslayer_3_particle_roughness_control_75b"
+                label   "inputs:layer_3_particle_roughness"
+                type    string
+                default { "none" }
+                menujoin {
+                    "set"           "![BUTTONS_set_or_create]Set or Create"
+                    "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                    "add"           "![BUTTONS_set_add]Add if Exists"
+                    "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                    "block"         "![BUTTONS_set_block]Block"
+                    "none"          "![BUTTONS_set_nothing]Do Nothing"
+                }
+                parmtag { "sidefx::look" "icon" }
+            }
+            parm {
+                name    "xn__inputslayer_3_particle_roughness_6sb"
+                label   "Particle Roughness"
+                type    float
+                default { "0.5" }
+                help    "Low values align flakes and threads. One points them everywhere."
+                disablewhen "{ xn__inputslayer_3_particle_roughness_control_75b == block } { xn__inputslayer_3_particle_roughness_control_75b == none }"
+                range   { 0.05 1 }
+                parmtag { "usdvaluetype" "float" }
+            }
         }
 
         groupcollapsible {
             name    "_ui_film"
             label   "Film"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsfilm_target_control_shb"
@@ -2386,7 +2591,6 @@
         groupcollapsible {
             name    "_ui_iridescence"
             label   "Iridescence"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsiridescence_control_shb"
@@ -2700,13 +2904,12 @@
     }
 
     group {
-        name    "folder_3"
+        name    "folder4"
         label   "Fuzz & Flakes"
 
         groupcollapsible {
             name    "_ui_fuzz"
             label   "Fuzz"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_fuzz_control_jeb"
@@ -2845,7 +3048,7 @@
             }
             parm {
                 name    "xn__inputsfuzz_structure_n8a"
-                label   "Fuzz Structure"
+                label   "Structure"
                 type    string
                 default { "sheen" }
                 help    "Sheen keeps the velvet highlight. Flakes lie flat like graphite or metallic pigment. Threads run along the surface like silk or satin. LTC sheen and absorbing fibers only affect the sheen."
@@ -2874,7 +3077,7 @@
             }
             parm {
                 name    "xn__inputsfuzz_density_e5a"
-                label   "Fuzz Density"
+                label   "Density"
                 type    float
                 default { "1" }
                 help    "How much of the surface the flakes or threads hide. At 1 about a third still shows through, at 4 almost nothing."
@@ -2899,7 +3102,7 @@
             }
             parm {
                 name    "xn__inputsfuzz_thread_angle_jeb"
-                label   "Fuzz Thread Angle"
+                label   "Thread Angle"
                 type    float
                 default { "0" }
                 help    "Direction of the threads in degrees from the U direction. Use a map for woven patterns."
@@ -2983,7 +3186,6 @@
         groupcollapsible {
             name    "_ui_glitter"
             label   "Glitter"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_glitter_control_fjb"
@@ -3640,7 +3842,7 @@
     }
 
     group {
-        name    "folder_4"
+        name    "folder5"
         label   "Normal"
 
         parm {
@@ -3717,7 +3919,6 @@
         groupcollapsible {
             name    "_ui_anti_aliasing"
             label   "Anti-aliasing"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsnormal_AA_strategy_control_6sb"
@@ -3739,11 +3940,12 @@
                 label   "Normal AA Strategy"
                 type    string
                 default { "none" }
-                help    "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping."
+                help    "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping, 'directional' does the same per direction from the 'normal variance' input, so brushed or woven bumps blur along the way they run."
                 disablewhen "{ xn__inputsnormal_AA_strategy_control_6sb == block } { xn__inputsnormal_AA_strategy_control_6sb == none }"
                 menu {
-                    "none"      "None"
-                    "toksvig"   "Toksvig"
+                    "none"          "None"
+                    "toksvig"       "Toksvig"
+                    "directional"   "Directional"
                 }
                 parmtag { "usdvaluetype" "token" }
             }
@@ -3803,7 +4005,7 @@
     }
 
     group {
-        name    "folder_5"
+        name    "folder6"
         label   "Emission"
 
         parm {
@@ -3857,7 +4059,7 @@
     }
 
     group {
-        name    "folder_6"
+        name    "folder7"
         label   "Advanced"
 
         parm {
