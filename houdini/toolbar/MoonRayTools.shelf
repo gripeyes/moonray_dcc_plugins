@@ -16,7 +16,7 @@ moonray_material_builder.create_moonray_material_builder(kwargs)
       <keyword>material builder</keyword>
     </keywordList>
   </tool>
-  <tool name="moonrayrendersetup" label="MoonRay Render" icon="ROP_usdrender">
+  <tool name="moonrayrendersetup" label="MoonRay Render Setup (Separate Nodes)" icon="ROP_usdrender">
     <helpText><![CDATA[Render settings, AOVs and a render node for MoonRay.]]></helpText>
     <toolMenuContext name="network">
       <contextNetType>LOP</contextNetType>
