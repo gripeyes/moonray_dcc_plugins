@@ -114,7 +114,7 @@ Outputs marked experimental retain the limitations listed below.
 | `wireframe` | `color3f` | wireframe |
 | `beauty_aux` | `color3f` | beauty aux |
 | `alpha_aux` | `float` | alpha aux |
-| `cryptomatte` | `float` | cryptomatte |
+| `cryptomatte00`, `cryptomatte01`, `cryptomatte02` | `color4f` | cryptomatte |
 
 The generator is the canonical preset definition. Custom families author native
 `primitive_attribute`, `material_aov`, `lpe` or `visibility_aov` expressions.
@@ -126,15 +126,15 @@ Extra AOV entries use LPE user events rather than DisplayFilter graphs.
 - Primitive attributes must be present on the rendered geometry.
 - Extra AOV expressions use MoonRay user events, for example `C'U:my_aov'`.
 - `Z` is camera-distance depth; `depth` follows Hydra's depth-buffer mapping.
-- Cryptomatte requires Render Settings attribute
-  `moonray:sceneVariable:deep_id_attribute_names` (string array with one ID
-  attribute). Without it the current renderer can assert. Merely adding a
-  geometry primvar does not configure the scene's deep-ID channels.
-- The current Hydra buffer path does **not** return usable Cryptomatte coverage
-  layers or metadata. Its toggle is in **Additional Outputs (Experimental)**,
-  together with adaptive auxiliary buffers and material radius/factor presets.
-  These are not production-validated outputs. Auxiliary-only fixtures crash
-  in the existing renderer; these controls remain off by default.
+- One Cryptomatte toggle makes three outputs, `cryptomatte00` to `cryptomatte02`.
+  Each has two ids and their coverages (id, coverage, id, coverage). Ids come from
+  the USD path of a mesh, or the names of its geometry subsets. Instances share the
+  id of their prototype. husk adds the metadata and the manifest that compositors
+  read. It needs the direct renderer: Arras has no message for these pixels and
+  logs a warning. Keep the outputs at 32 bit and do not denoise them.
+- Adaptive auxiliary buffers and the material radius and factor presets are in
+  **Additional Outputs (Experimental)**. Auxiliary-only fixtures crash in the
+  existing renderer; these controls remain off by default.
 - DisplayFilter object references are not supported by the delegate's
   `ValueConverter`; this asset does not expose a nonfunctional reference input.
 
@@ -142,14 +142,13 @@ Extra AOV entries use LPE user events rather than DisplayFilter graphs.
 
 ### Experimental outputs and promotion criteria
 
-`cryptomatte`, `beauty_aux`, `alpha_aux`, `material_radius` and `material_factor`
-are explicitly experimental and disabled by default. UI exposure is not a
+`beauty_aux`, `alpha_aux`, `material_radius` and `material_factor` are
+explicitly experimental and disabled by default. UI exposure is not a
 support claim. Use isolated test scenes for these outputs; auxiliary-only
 rendering currently crashes in the tested renderer.
 
 | Output | Current blocker | Required before promotion |
 | --- | --- | --- |
-| Cryptomatte | Zero scalar output; missing usable coverage layers and manifest. | Correct production Hydra buffer transport, scene-dependent IDs/coverage and standard Cryptomatte metadata; successful extraction in a compatible compositor. |
 | Beauty/alpha auxiliary | Zero combined output and auxiliary-only crashes. | Configure a scene that generates the native adaptive buffers; fix any transport/lifecycle defects; nonzero correct readback in individual and combined renders with clean exits. |
 | Material radius | No subsurface proof scene. | A supported subsurface material with known nonzero radius and matching scene-dependent individual/combined output. |
 | Material factor | The clean-build fixture returns finite nonzero values, but has no known reference result for the expression. | A material/expression fixture with known values and float/available half readback within appropriate tolerance. |
