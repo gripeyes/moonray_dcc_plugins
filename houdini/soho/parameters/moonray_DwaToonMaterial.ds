@@ -1,7 +1,6 @@
 #include "$HFS/houdini/soho/parameters/CommonMacros.ds"
 {
     name	parameters
-    label	"parameters"
     group {
         name    "folder"
         label   "Base"
@@ -76,6 +75,7 @@
             menu {
                 "oren-nayar"    "Oren-Nayar"
                 "ramp"          "Ramp"
+                "ramp_v2"       "Ramp_V2"
             }
             parmtag { "usdvaluetype" "token" }
         }
@@ -868,7 +868,7 @@
     }
 
     group {
-        name    "folder_1"
+        name    "folder2"
         label   "Subsurface"
 
         parm {
@@ -1082,6 +1082,57 @@
             parmtag { "usdvaluetype" "float" }
         }
         parm {
+            name    "xn__inputswalk_fibers_control_shb"
+            label   "inputs:walk_fibers"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_fibers_r3a"
+            label   "Fibers"
+            type    float
+            default { "0" }
+            help    "Zero is off. One lets light run along wood grain, muscle or silk much further than across."
+            disablewhen "{ xn__inputswalk_fibers_control_shb == block } { xn__inputswalk_fibers_control_shb == none }"
+            range   { 0 1 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__inputswalk_fiber_direction_control_gwb"
+            label   "inputs:walk_fiber_direction"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_fiber_direction_fjb"
+            label   "Fiber Direction"
+            type    vector
+            size    3
+            default { "0" "1" "0" }
+            help    "Direction in the space of the object. Connect a map for curved fibers."
+            disablewhen "{ xn__inputswalk_fiber_direction_control_gwb == block } { xn__inputswalk_fiber_direction_control_gwb == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "vector3f" }
+        }
+        parm {
             name    "xn__inputsscattering_color_control_xpb"
             label   "inputs:scattering_color"
             type    string
@@ -1227,7 +1278,7 @@
     }
 
     group {
-        name    "folder_2"
+        name    "folder3"
         label   "Specular"
 
         parm {
@@ -2376,7 +2427,6 @@
         groupcollapsible {
             name    "_ui_transmission"
             label   "Transmission"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputstransmission_control_fjb"
@@ -2597,13 +2647,12 @@
     }
 
     group {
-        name    "folder_3"
+        name    "folder4"
         label   "Coat & Layers"
 
         groupcollapsible {
             name    "_ui_clearcoat"
             label   "Clearcoat"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_clearcoat_control_omb"
@@ -2745,7 +2794,7 @@
             }
             parm {
                 name    "xn__inputsclearcoat_roughening_fjb"
-                label   "Clearcoat Roughening"
+                label   "Roughening"
                 type    toggle
                 default { "0" }
                 help    "Blur underlying reflections using coat roughness and refractive index. No extra blur at IOR 1."
@@ -2767,7 +2816,7 @@
             }
             parm {
                 name    "xn__inputsclearcoat_darkening_shb"
-                label   "Clearcoat Darkening"
+                label   "Darkening"
                 type    toggle
                 default { "0" }
                 help    "light that is reflected between the clearcoat and the diffuse or metallic surface below makes the color of that surface darker and more saturated"
@@ -2789,7 +2838,7 @@
             }
             parm {
                 name    "xn__inputsclearcoat_internal_reflections_pzb"
-                label   "Clearcoat Internal Reflections"
+                label   "Internal Reflections"
                 type    toggle
                 default { "0" }
                 help    "keeps the light that a bending clearcoat reflects back down onto a metallic or specular surface. Satin and rough metal below the clearcoat stay brighter and more saturated. Needs 'clearcoat bending'"
@@ -2945,7 +2994,6 @@
         groupcollapsible {
             name    "_ui_iridescence"
             label   "Iridescence"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsiridescence_control_shb"
@@ -3259,13 +3307,12 @@
     }
 
     group {
-        name    "folder_4"
+        name    "folder5"
         label   "Fuzz & Flakes"
 
         groupcollapsible {
             name    "_ui_fuzz"
             label   "Fuzz"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_fuzz_control_jeb"
@@ -3404,7 +3451,7 @@
             }
             parm {
                 name    "xn__inputsfuzz_structure_n8a"
-                label   "Fuzz Structure"
+                label   "Structure"
                 type    string
                 default { "sheen" }
                 help    "Sheen keeps the velvet highlight. Flakes lie flat like graphite or metallic pigment. Threads run along the surface like silk or satin. LTC sheen and absorbing fibers only affect the sheen."
@@ -3433,7 +3480,7 @@
             }
             parm {
                 name    "xn__inputsfuzz_density_e5a"
-                label   "Fuzz Density"
+                label   "Density"
                 type    float
                 default { "1" }
                 help    "How much of the surface the flakes or threads hide. At 1 about a third still shows through, at 4 almost nothing."
@@ -3458,7 +3505,7 @@
             }
             parm {
                 name    "xn__inputsfuzz_thread_angle_jeb"
-                label   "Fuzz Thread Angle"
+                label   "Thread Angle"
                 type    float
                 default { "0" }
                 help    "Direction of the threads in degrees from the U direction. Use a map for woven patterns."
@@ -3542,7 +3589,6 @@
         groupcollapsible {
             name    "_ui_glitter"
             label   "Glitter"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_glitter_control_fjb"
@@ -4199,7 +4245,7 @@
     }
 
     group {
-        name    "folder_5"
+        name    "folder6"
         label   "Normal"
 
         parm {
@@ -4276,7 +4322,6 @@
         groupcollapsible {
             name    "_ui_anti_aliasing"
             label   "Anti-aliasing"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsnormal_AA_strategy_control_6sb"
@@ -4298,11 +4343,12 @@
                 label   "Normal AA Strategy"
                 type    string
                 default { "none" }
-                help    "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping."
+                help    "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping, 'directional' does the same per direction from the 'normal variance' input, so brushed or woven bumps blur along the way they run."
                 disablewhen "{ xn__inputsnormal_AA_strategy_control_6sb == block } { xn__inputsnormal_AA_strategy_control_6sb == none }"
                 menu {
-                    "none"      "None"
-                    "toksvig"   "Toksvig"
+                    "none"          "None"
+                    "toksvig"       "Toksvig"
+                    "directional"   "Directional"
                 }
                 parmtag { "usdvaluetype" "token" }
             }
@@ -4362,7 +4408,7 @@
     }
 
     group {
-        name    "folder_6"
+        name    "folder7"
         label   "Emission"
 
         parm {
@@ -4416,7 +4462,7 @@
     }
 
     group {
-        name    "folder_7"
+        name    "folder8"
         label   "Advanced"
 
         parm {

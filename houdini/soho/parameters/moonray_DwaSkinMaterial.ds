@@ -1,7 +1,6 @@
 #include "$HFS/houdini/soho/parameters/CommonMacros.ds"
 {
     name	parameters
-    label	"parameters"
     group {
         name    "folder"
         label   "Base"
@@ -141,7 +140,7 @@
             label   "Roughness"
             type    float
             default { "0" }
-            help    "Roughness of the diffuse shading.  If the value is zero a Lambertian model is used.  If it's above zero the Oren Nayar model is used.   Not compatible with subsurface scattering."
+            help    "Roughness of the diffuse shading.  If the value is zero a Lambertian model is used.  Above zero the default is Oren-Nayar.   Not compatible with subsurface scattering."
             disablewhen "{ xn__inputsdiffuse_roughness_control_krb == block } { xn__inputsdiffuse_roughness_control_krb == none }"
             range   { 0 1 }
             parmtag { "usdvaluetype" "float" }
@@ -228,7 +227,7 @@
     }
 
     group {
-        name    "folder_1"
+        name    "folder2"
         label   "Subsurface"
 
         parm {
@@ -442,6 +441,57 @@
             parmtag { "usdvaluetype" "float" }
         }
         parm {
+            name    "xn__inputswalk_fibers_control_shb"
+            label   "inputs:walk_fibers"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_fibers_r3a"
+            label   "Fibers"
+            type    float
+            default { "0" }
+            help    "Zero is off. One lets light run along wood grain, muscle or silk much further than across."
+            disablewhen "{ xn__inputswalk_fibers_control_shb == block } { xn__inputswalk_fibers_control_shb == none }"
+            range   { 0 1 }
+            parmtag { "usdvaluetype" "float" }
+        }
+        parm {
+            name    "xn__inputswalk_fiber_direction_control_gwb"
+            label   "inputs:walk_fiber_direction"
+            type    string
+            default { "none" }
+            menujoin {
+                "set"           "![BUTTONS_set_or_create]Set or Create"
+                "setexisting"   "![BUTTONS_set_if_exists]Set if Exists"
+                "add"           "![BUTTONS_set_add]Add if Exists"
+                "multiply"      "![BUTTONS_set_multiply]Multiply if Exists"
+                "block"         "![BUTTONS_set_block]Block"
+                "none"          "![BUTTONS_set_nothing]Do Nothing"
+            }
+            parmtag { "sidefx::look" "icon" }
+        }
+        parm {
+            name    "xn__inputswalk_fiber_direction_fjb"
+            label   "Fiber Direction"
+            type    vector
+            size    3
+            default { "0" "1" "0" }
+            help    "Direction in the space of the object. Connect a map for curved fibers."
+            disablewhen "{ xn__inputswalk_fiber_direction_control_gwb == block } { xn__inputswalk_fiber_direction_control_gwb == none }"
+            range   { 0 10 }
+            parmtag { "usdvaluetype" "vector3f" }
+        }
+        parm {
             name    "xn__inputsscattering_color_control_xpb"
             label   "inputs:scattering_color"
             type    string
@@ -587,7 +637,7 @@
     }
 
     group {
-        name    "folder_2"
+        name    "folder3"
         label   "Specular"
 
         parm {
@@ -817,13 +867,12 @@
     }
 
     group {
-        name    "folder_3"
+        name    "folder4"
         label   "Coat & Layers"
 
         groupcollapsible {
             name    "_ui_moisture"
             label   "Moisture"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_moisture_control_1kb"
@@ -1026,7 +1075,6 @@
         groupcollapsible {
             name    "_ui_iridescence"
             label   "Iridescence"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsiridescence_control_shb"
@@ -1340,13 +1388,12 @@
     }
 
     group {
-        name    "folder_4"
+        name    "folder5"
         label   "Fuzz & Flakes"
 
         groupcollapsible {
             name    "_ui_fuzz"
             label   "Fuzz"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_fuzz_control_jeb"
@@ -1485,7 +1532,7 @@
             }
             parm {
                 name    "xn__inputsfuzz_structure_n8a"
-                label   "Fuzz Structure"
+                label   "Structure"
                 type    string
                 default { "sheen" }
                 help    "Sheen keeps the velvet highlight. Flakes lie flat like graphite or metallic pigment. Threads run along the surface like silk or satin. LTC sheen and absorbing fibers only affect the sheen."
@@ -1514,7 +1561,7 @@
             }
             parm {
                 name    "xn__inputsfuzz_density_e5a"
-                label   "Fuzz Density"
+                label   "Density"
                 type    float
                 default { "1" }
                 help    "How much of the surface the flakes or threads hide. At 1 about a third still shows through, at 4 almost nothing."
@@ -1539,7 +1586,7 @@
             }
             parm {
                 name    "xn__inputsfuzz_thread_angle_jeb"
-                label   "Fuzz Thread Angle"
+                label   "Thread Angle"
                 type    float
                 default { "0" }
                 help    "Direction of the threads in degrees from the U direction. Use a map for woven patterns."
@@ -1623,7 +1670,6 @@
         groupcollapsible {
             name    "_ui_glitter"
             label   "Glitter"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsshow_glitter_control_fjb"
@@ -2280,7 +2326,7 @@
     }
 
     group {
-        name    "folder_5"
+        name    "folder6"
         label   "Normal"
 
         parm {
@@ -2357,7 +2403,6 @@
         groupcollapsible {
             name    "_ui_anti_aliasing"
             label   "Anti-aliasing"
-            grouptag { "group_type" "collapsible" }
 
             parm {
                 name    "xn__inputsnormal_AA_strategy_control_6sb"
@@ -2379,11 +2424,12 @@
                 label   "Normal AA Strategy"
                 type    string
                 default { "none" }
-                help    "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping."
+                help    "Normal map anti-aliasing strategy to use - 'none' uses regular mip-mapping, 'toksvig' increases specular roughness corresponding to the geometric details filtered out because of mip-mapping, 'directional' does the same per direction from the 'normal variance' input, so brushed or woven bumps blur along the way they run."
                 disablewhen "{ xn__inputsnormal_AA_strategy_control_6sb == block } { xn__inputsnormal_AA_strategy_control_6sb == none }"
                 menu {
-                    "none"      "None"
-                    "toksvig"   "Toksvig"
+                    "none"          "None"
+                    "toksvig"       "Toksvig"
+                    "directional"   "Directional"
                 }
                 parmtag { "usdvaluetype" "token" }
             }
@@ -2443,7 +2489,7 @@
     }
 
     group {
-        name    "folder_6"
+        name    "folder7"
         label   "Emission"
 
         parm {
@@ -2497,7 +2543,7 @@
     }
 
     group {
-        name    "folder_7"
+        name    "folder8"
         label   "Advanced"
 
         parm {

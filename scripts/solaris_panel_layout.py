@@ -23,13 +23,15 @@ _SUBSURFACE_COPY = {
     'walk_exit_roughness': ('Walk Exit Roughness (0–1)', 'Roughness at the exit boundary.'),
     'walk_interior_color': ('Walk Interior Color', 'Map position-dependent pigment such as veins.'),
     'walk_interior_density': ('Walk Interior Density', 'Multiplies map density. The result is limited to 0–1, where 1 is the reference density.'),
+    'walk_fibers': ('Fibers', 'Zero is off. One lets light run along wood grain, muscle or silk much further than across.'),
+    'walk_fiber_direction': ('Fiber Direction', 'Direction in the space of the object. Connect a map for curved fibers.'),
     'film_target': ('Thin Film Interface', 'Select one optical interface for thin-film colour.'),
 }
 _SUBSURFACE_PARAMETERS = {
     'bssrdf', 'scattering_radius', 'scattering_color', 'crease_attenuation',
     'sss_trace_set', 'enable_sss_input_normal', 'resolve_self_intersections',
 }
-_LAYER_COPY = {}
+_LAYER_COPY = {'layer_walk': ('Accurate Layers', 'Traces light through rough, bumped and brushed layers. Slower. Plain diffuse paint or metal below, no thin film.')}
 _RANGES = {'film_thickness_nm': (0.0, 2000.0), 'film_ior': (1.0, 3.0)}
 for _layer in range(1, 4):
     _LAYER_COPY.update({
@@ -40,12 +42,15 @@ for _layer in range(1, 4):
         f'layer_{_layer}_absorption': ('Transmission at 1 mm', 'Fraction transmitted per channel after 1 mm. White is clear.'),
         f'layer_{_layer}_phase': ('Scatter Direction', 'Negative values scatter back. Positive values scatter forward.'),
         f'layer_{_layer}_scattering': ('Scattering (per mm)', 'Scattering coefficient per millimetre. Zero is clear.'),
+        f'layer_{_layer}_particles': ('Particles', 'Flakes lie flat in the layer. Threads run along the surface tangent. Needs Accurate Layers.'),
+        f'layer_{_layer}_particle_roughness': ('Particle Roughness', 'Low values align flakes and threads. One points them everywhere.'),
     })
     _RANGES.update({
         f'layer_{_layer}_mask': (0.0, 1.0),
         f'layer_{_layer}_roughness': (0.0, 1.0),
         f'layer_{_layer}_ior': (1.0, 3.0),
         f'layer_{_layer}_phase': (-0.95, 0.95),
+        f'layer_{_layer}_particle_roughness': (0.05, 1.0),
     })
 _TABS = {
     'Base': ('Diffuse',),
