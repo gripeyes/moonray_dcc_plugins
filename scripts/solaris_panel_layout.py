@@ -389,9 +389,9 @@ _RENDER_COPY = {
 def add_execution_mode(group, control):
     parm = hou.StringParmTemplate(
         hou.text.encodeParm('moonray:execution_mode'), 'Render On', 1, default_value=('auto',),
-        menu_items=('auto', 'xpu', 'vectorized', 'scalar'),
-        menu_labels=('Auto (CPU)', 'GPU + CPU (XPU)', 'CPU (Vectorized)', 'CPU (Scalar, for debugging)'),
-        help='Where MoonRay traces rays, in the viewport and in final renders. GPU also uses the CPU for shading. '
+        menu_items=('auto', 'metal', 'xpu', 'vectorized', 'scalar'),
+        menu_labels=('Auto (CPU)', 'GPU (Metal)', 'GPU + CPU (XPU)', 'CPU (Vectorized)', 'CPU (Scalar, for debugging)'),
+        help='Where MoonRay traces rays, in the viewport and in final renders. GPU (Metal) keeps everything on the graphics chip, and uses the CPU too when a scene needs it. '
              'Render On in the viewport display options wins unless it is on Auto.')
     parm.setTags({'usdvaluetype': 'token'})
     parm.setConditional(hou.parmCondType.DisableWhen, '{ %s == block } { %s == none }' % ((control.name(),) * 2))

@@ -20,9 +20,12 @@ for key,*_ in PRESETS:
     node.parm('enable_'+key).set(1)
     stage=node.stage()
     assert not node.errors(), node.errors()
-    assert stage.GetPrimAtPath('/Render/Vars/'+key)
+    names=['cryptomatte%02d'%n for n in range(3)] if key == 'cryptomatte' else [key]
+    for name in names:
+        assert stage.GetPrimAtPath('/Render/Vars/'+name), name
     node.parm('enable_'+key).set(0)
-    assert not node.stage().GetPrimAtPath('/Render/Vars/'+key)
+    for name in names:
+        assert not node.stage().GetPrimAtPath('/Render/Vars/'+name), name
 node.parm('varsroot').set('/Test/Vars')
 node.parm('enable_beauty').set(1)
 assert node.stage().GetPrimAtPath('/Test/Vars/beauty').GetAttribute('dataType').Get()=='color4f'
@@ -92,7 +95,7 @@ stage=Usd.Stage.CreateInMemory()
 stage.GetRootLayer().TransferContent(node.stage().Flatten())
 assert not node.errors(),node.errors()
 paths=[p.GetPath() for p in stage.Traverse() if p.IsA(UsdRender.Var)]
-assert len(paths)==len(PRESETS)+5
+assert len(paths)==len(PRESETS)+7    # Cryptomatte makes three
 scene(stage,paths,OUT/'combined.exr')
 stage.GetRootLayer().Export(str(OUT/'combined.usda'))
 node_path=node.path()

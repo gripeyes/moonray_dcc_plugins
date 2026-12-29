@@ -129,6 +129,15 @@ def cook(lop):
             prim.CreateAttribute(attribute, _TYPES[kinds[name]]).Set(bool(value) if kinds[name] == 'Bool' else value)
 
 
+def renderer(owner):
+    """Arras sends pictures between programs, which has no room for ids and deep samples."""
+    stage = owner.node('active').stage()
+    product = stage.GetPrimAtPath(owner.evalParm('settingspath') + '_image') if stage else None
+    variables = product.GetRelationship('orderedVars').GetTargets() if product else ()
+    direct = any(path.name.startswith('cryptomatte') for path in variables)
+    return 'HdMoonrayRendererDebugPlugin' if direct else 'HdMoonrayRendererPlugin'
+
+
 def render(owner, button):
     """Press a button of the render node inside, once the settings can work."""
     stage = owner.stage()
@@ -147,7 +156,8 @@ Settings left at their default are not written, so values from earlier render se
 Connect the scene, choose a camera and an output picture, then click __Render to Disk__.
 
 Render On:
-    CPU, or GPU and CPU together.
+    CPU, GPU and CPU together, or the GPU alone. The GPU alone is by far the fastest. It gives the same
+    picture, and what it cannot draw exactly goes to GPU and CPU together. The log says why.
 Pixel Samples:
     8 means 8 x 8 = 64 samples per pixel. Raise this first when the image is noisy.
 Sampling:
@@ -155,7 +165,8 @@ Sampling:
 Light Passes:
     Added together they give the beauty image.
 Extra Render Vars:
-    Paths of more image planes, for example from a MoonRay RenderVars node.
+    Paths of more image planes, for example from a MoonRay RenderVars node. For Cryptomatte add
+    /Render/Vars/cryptomatte*.
 '''
 
 TOOL = '''<?xml version="1.0" encoding="UTF-8"?>
@@ -299,6 +310,8 @@ def build():
     render = subnet.createNode('usdrender_rop', 'render')
     render.setInput(0, active)
     render.parm('renderer').set('HdMoonrayRendererPlugin')
+    render.parm('renderer').setExpression('hou.pwd().parent().hdaModule().renderer(hou.pwd().parent())',
+                                          hou.exprLanguage.Python)
     render.parm('rendersettings').set('`chs("../settingspath")`')
     render.parm('outputimage').set('`chs("../picture")`')
     for inside, outside in (('trange', 'trange'), ('f1', 'f1'), ('f2', 'f2'), ('f3', 'f3'),
