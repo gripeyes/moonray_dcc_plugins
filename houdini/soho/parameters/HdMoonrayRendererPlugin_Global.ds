@@ -24,10 +24,11 @@
             label   "Render On"
             type    string
             default { "auto" }
-            help    "Where MoonRay traces rays, in the viewport and in final renders. GPU also uses the CPU for shading. Render On in the viewport display options wins unless it is on Auto."
+            help    "Where MoonRay traces rays, in the viewport and in final renders. GPU (Metal) keeps everything on the graphics chip, and uses the CPU too when a scene needs it. Render On in the viewport display options wins unless it is on Auto."
             disablewhen "{ xn__moonrayexecution_mode_control_cob == block } { xn__moonrayexecution_mode_control_cob == none }"
             menu {
                 "auto"          "Auto (CPU)"
+                "metal"         "GPU (Metal)"
                 "xpu"           "GPU + CPU (XPU)"
                 "vectorized"    "CPU (Vectorized)"
                 "scalar"        "CPU (Scalar, for debugging)"
