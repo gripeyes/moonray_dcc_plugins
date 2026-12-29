@@ -8,7 +8,9 @@ MOONRAY_TAB_MASK = (
     "moonray parameter constant rampparm collect null subnet "
     "subnetconnector suboutput subinput genericshader "
     # MaterialX texture nodes that MoonRay renders directly
-    "mtlximage mtlxtiledimage mtlxhextiledimage mtlxhextilednormalmap"
+    "mtlximage mtlxtiledimage mtlxhextiledimage mtlxhextilednormalmap "
+    # Attributes on the geometry, such as the masks of MoonRay Weathering
+    "mtlxgeompropvalue mtlxUsdPrimvarReader"
 )
 
 
@@ -32,8 +34,14 @@ def setup_moonray_material_builder(subnet_node):
         subinput.setName("inputs", unique_name=True)
 
     surface = subnet_node.createNode("Vop::DW_MOONRAY::DwaBaseMaterial::1", "dwa_base")
-    # The default space needs a rest position on the geometry and fails without one
-    _set_if_present(surface, {"glitter_space": "object"})
+    # The default space needs a rest position on the geometry and fails without one.
+    # The default flakes are one metre wide, so start with 5 mm flakes instead.
+    _set_if_present(surface, {
+        "glitter_space": "object",
+        "glitter_density": 200.0,
+        "glitter_size_A": 0.005,
+        "glitter_size_B": 0.005,
+    })
     displacement = subnet_node.createNode(
         "Vop::DW_MOONRAY::NormalDisplacement::1", "normal_displacement"
     )
