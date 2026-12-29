@@ -16,11 +16,11 @@ PANEL = ROOT / 'houdini/soho/parameters/HdMoonrayRendererPlugin_Global.ds'
 TYPE = 'DW_MOONRAY::moonray::1'
 
 # Settings of the renderer in the order of the panel, with a label where the panel's own is unclear
-SAMPLING = (('sampling_mode', 'Sampling'), ('pixel_samples', 'Pixel Samples (squared)'),
+SAMPLING = (('sampling_mode', 'Sampling'), ('pixel_samples', 'Pixel Samples²'),
             ('min_adaptive_samples', 'Min Samples'), ('max_adaptive_samples', 'Max Samples'),
             ('target_adaptive_error', 'Noise Target'))
-QUALITY = (('light_samples', 'Light Samples (squared)'), ('bsdf_samples', 'Surface Samples (squared)'),
-           ('bssrdf_samples', 'Subsurface Samples (squared)'), ('light_sampling_mode', 'Light Sampling'),
+QUALITY = (('light_samples', 'Light Samples²'), ('bsdf_samples', 'Surface Samples²'),
+           ('bssrdf_samples', 'Subsurface Samples²'), ('light_sampling_mode', 'Light Sampling'),
            ('light_sampling_quality', 'Light Sampling Quality'), ('texture_blur', None), ('lock_frame_noise', None))
 FIREFLIES = (('sample_clamping_value', 'Clamp Brightness'), ('sample_clamping_depth', 'Clamp After Bounce'),
              ('roughness_clamping_factor', 'Roughen Later Bounces'))
@@ -32,8 +32,8 @@ THRESHOLDS = (('russian_roulette_threshold', None), ('transparency_threshold', N
 VOLUMES = (('volume_quality', 'Quality'), ('volume_shadow_quality', 'Shadow Quality'),
            ('volume_illumination_samples', 'Light Samples'), ('volume_indirect_samples', 'Indirect Samples'),
            ('volume_opacity_threshold', 'Opacity Threshold'), ('volume_overlap_mode', 'Overlap'),
-           ('volume_attenuation_factor', None), ('volume_contribution_factor', None),
-           ('volume_phase_attenuation_factor', None))
+           ('volume_attenuation_factor', 'Bounce Density'), ('volume_contribution_factor', 'Bounce Brightness'),
+           ('volume_phase_attenuation_factor', 'Bounce Direction'))
 SCENE = (('enable_displacement', 'Displacement'), ('enable_subsurface_scattering', 'Subsurface Scattering'),
          ('enable_shadowing', 'Shadows'), ('enable_presence_shadows', 'Transparent Shadows'),
          ('lights_visible_in_camera', 'Lights Visible to Camera'),
