@@ -264,6 +264,17 @@ def curves(lines):
     return geometry
 
 
+def filter_node(kwargs):
+    """Houdini passes no node when the tool is chosen in the viewport, so use the selected filter."""
+    node = kwargs.get('node')
+    if node is not None:
+        return node
+    for node in reversed(hou.selectedNodes()):
+        if node.parm('filter') is not None and node.type().name().startswith('DW_MOONRAY::moonraylightfilter'):
+            return node
+    return None
+
+
 class State(object):
     def __init__(self, **kwargs):
         self.__dict__.update(kwargs)
@@ -284,6 +295,9 @@ class State(object):
         self.transform_handle.show(visible)
         for i in range(HANDLES):
             self.state_gadgets['size%d' % i].show(visible)
+
+    def onGenerate(self, kwargs):
+        self.onEnter(kwargs)
 
     def onEnter(self, kwargs):
         for i in range(HANDLES):
@@ -317,7 +331,9 @@ class State(object):
             self.cursor.show(False)
             return False
 
-        node = kwargs['node']
+        node = filter_node(kwargs)
+        if node is None:
+            return False
         shape = build_shape(node)
         if self.dragged is None:
             index = int(gadget[len('size'):])
@@ -351,7 +367,11 @@ class State(object):
         return True
 
     def onDraw(self, kwargs):
-        draw_handle, node = kwargs['draw_handle'], kwargs['node']
+        draw_handle, node = kwargs['draw_handle'], filter_node(kwargs)
+        if node is None:
+            self.transform_handle.show(False)
+            self.scene_viewer.setPromptMessage('Select a MoonRay Light Filter node.', hou.promptMessageType.Warning)
+            return
         shape = build_shape(node)
         transform = shape_transform(node, shape)
         self.transform_handle.show(not shape.follows_light)
