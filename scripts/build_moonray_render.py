@@ -262,6 +262,17 @@ def build():
     scene[-1].setDefaultValue((8,))
     scene[-1].setConditional(hou.parmCondType.HideWhen, '{ enable_max_geometry_resolution == 0 }')
 
+    limit = hou.ToggleParmTemplate(
+        'dotimelimit', 'Limit Time', False, help='Stop each frame after this time and save the picture as it is then.')
+    limit.setJoinWithNext(True)
+    seconds = hou.FloatParmTemplate('timelimit', 'Seconds per Frame', 1, default_value=(300,), min=1, max=3600,
+                                    min_is_strict=True, disable_when='{ dotimelimit == 0 }')
+    snapshots = hou.ToggleParmTemplate(
+        'dosnapshot', 'Save Snapshots', True, help='Save the unfinished picture beside the output while it renders.')
+    snapshots.setJoinWithNext(True)
+    interval = hou.FloatParmTemplate('snapshotinterval', 'Every Seconds', 1, default_value=(300,), min=5, max=1800,
+                                     min_is_strict=True, disable_when='{ dosnapshot == 0 }')
+
     planes = [hou.ToggleParmTemplate('plane_' + name, label, help=text or '') for name, label, text in PLANES]
     passes = [hou.ToggleParmTemplate('plane_' + name, label, help='Light path expression ' + expression)
               for name, label, expression in PASSES]
@@ -274,7 +285,7 @@ def build():
         *frames,
         folder('common', 'Common Settings', [
             picture, camera, resolution, choose, hou.SeparatorParmTemplate('sepimage'), engine, mode, denoise,
-            *sampling.values()], simple),
+            *sampling.values(), limit, seconds], simple),
         folder('tabs', 'Quality', [*quality, folder('fireflies', 'Fireflies', settings(FIREFLIES), collapsible)]),
         folder('tabs_1', 'Bounces', [
             *settings(BOUNCES), folder('thresholds', 'Thresholds', settings(THRESHOLDS), collapsible)]),
@@ -290,6 +301,7 @@ def build():
                                    default_value=('/Render/rendersettings',)),
             hou.StringParmTemplate('varspath', 'Render Vars Path', 1, default_value=('/Render/Vars/moonray',)),
             *settings(ADVANCED),
+            snapshots, interval,
             hou.ToggleParmTemplate('skipexisting', 'Skip Existing Frames'),
             hou.ToggleParmTemplate('wait', 'Wait for Render to Complete')]),
     ])
@@ -325,6 +337,8 @@ def build():
     render.parm('outputimage').set('`chs("../picture")`')
     for inside, outside in (('trange', 'trange'), ('f1', 'f1'), ('f2', 'f2'), ('f3', 'f3'),
                             ('allframesatonce', 'allframesatonce'), ('husk_skip_existing_frames', 'skipexisting'),
+                            ('husk_dotimelimit', 'dotimelimit'), ('husk_timelimit', 'timelimit'),
+                            ('dosnapshot', 'dosnapshot'), ('snapshotinterval', 'snapshotinterval'),
                             ('soho_foreground', 'wait')):
         parm = render.parm(inside)
         parm.deleteAllKeyframes()
