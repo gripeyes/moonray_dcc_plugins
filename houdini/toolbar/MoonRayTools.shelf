@@ -32,6 +32,22 @@ moonray_tools.create_render_setup(kwargs)
       <keyword>GPU</keyword>
     </keywordList>
   </tool>
+  <tool name="moonrayvolumebox" label="MoonRay Volume Box" icon="SOP_volume">
+    <helpText><![CDATA[A box of fog or smoke. Size and place the cube, then set color and density in the volume material.]]></helpText>
+    <toolMenuContext name="network">
+      <contextNetType>LOP</contextNetType>
+    </toolMenuContext>
+    <toolSubmenu>MoonRay</toolSubmenu>
+    <script scriptType="python"><![CDATA[
+import moonray_tools
+moonray_tools.create_volume_box(kwargs)
+]]></script>
+    <keywordList>
+      <keyword>MoonRay</keyword>
+      <keyword>fog</keyword>
+      <keyword>volume</keyword>
+    </keywordList>
+  </tool>
   <tool name="moonrayrodlightfilter" label="MoonRay Rod Light Filter" icon="LOP_karmablockerlightfilter">
     <helpText><![CDATA[Darken or tint the surfaces inside a rounded box.]]></helpText>
     <toolMenuContext name="network">

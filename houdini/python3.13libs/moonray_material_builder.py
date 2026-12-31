@@ -59,6 +59,21 @@ def setup_moonray_material_builder(subnet_node):
     return subnet_node
 
 
+def setup_moonray_volume_builder(subnet_node):
+    """Configure a plain VOP subnet as a material with only a MoonRay volume."""
+    subnet_node.setShaderLanguageName("VEX")
+    voptoolutils._addMtlSubnetParms(  # pylint: disable=protected-access
+        subnet_node, MOONRAY_TAB_MASK, "moonray", "MoonRay Material Builder"
+    )
+    suboutput = subnet_node.node("suboutput1") or subnet_node.createNode("suboutput", "suboutput1")
+    volume = subnet_node.createNode("Vop::DW_MOONRAY::BaseVolume::1", "base_volume")
+    _set_if_present(suboutput, {"name1": "volume", "label1": "Volume"})
+    suboutput.setInput(0, volume, 0)
+    subnet_node.setMaterialFlag(True)
+    subnet_node.layoutChildren()
+    return volume
+
+
 def create_moonray_material_builder(kwargs, name="moonraymaterial"):
     """Create the artist-facing MoonRay Material Builder subnet."""
     destination = kwargs.get("node")
