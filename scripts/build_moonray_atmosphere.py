@@ -43,6 +43,10 @@ def cook(lop):
         {'translate': owner.evalParmTuple('t'), 'rotate': owner.evalParmTuple('r'), 'scale': size},
         transform_order=owner.evalParm('xOrd'), rotate_order=owner.evalParm('rOrd'))
     box.MakeMatrixXform().Set(Gf.Matrix4d(*matrix.asTuple()), usd_time(*transform))
+    # husk refines everything. The box stays 12 triangles, which the GPU needs and the CPU traces faster.
+    primvars = UsdGeom.PrimvarsAPI(box)
+    primvars.CreatePrimvar('moonray:is_subd', Sdf.ValueTypeNames.Bool, UsdGeom.Tokens.constant).Set(False)
+    primvars.CreatePrimvar('moonray:mesh_resolution', Sdf.ValueTypeNames.Float, UsdGeom.Tokens.constant).Set(1.0)
     # Other viewport renderers show the box as a faint tint. MoonRay ignores this.
     box.CreateDisplayOpacityPrimvar(UsdGeom.Tokens.constant).Set([owner.evalParm('viewopacity')])
     box.CreateDisplayColorPrimvar(UsdGeom.Tokens.constant).Set([Gf.Vec3f(*owner.evalParmTuple('color'))])
@@ -116,27 +120,7 @@ def fit(node):
         node.parmTuple('s').set([value + 2.0 * margin for value in size])
 '''
 
-STATE = '''
-import hou
-import viewerstate.utils as su
-
-
-class State(object):
-    def __init__(self, state_name, scene_viewer):
-        self.state_name = state_name
-        self.scene_viewer = scene_viewer
-
-
-def createViewerStateTemplate():
-    template = hou.ViewerStateTemplate('moonray_lop_atmosphere', 'MoonRay Atmosphere', hou.lopNodeTypeCategory())
-    template.bindFactory(State)
-    template.bindIcon('SOP_volume')
-    template.bindHandleStatic('lopxform', 'Transform', [
-        ('xOrd', 'trs_order'), ('rOrd', 'xyz_order'), ('scale', 'uniform_scale'),
-        ('tx', 'tx'), ('ty', 'ty'), ('tz', 'tz'), ('rx', 'rx'), ('ry', 'ry'), ('rz', 'rz'),
-        ('sx', 'sx'), ('sy', 'sy'), ('sz', 'sz')])
-    return template
-'''
+STATE = Path(__file__).with_name('moonray_atmosphere_state.py').read_text()
 
 SHELF = '''<?xml version="1.0" encoding="UTF-8"?>
 <shelfDocument>
@@ -156,6 +140,10 @@ Fills a box with even fog, for haze, depth and light beams.
 
 Visibility is the main control: after that distance 5 percent of what is behind
 the fog is left. Fit to Scene puts the box around the scene and its cameras.
+
+In the viewport, press Enter to show the handles. Dots on the six sides resize the
+box, the line along the bottom edge is as long as the visibility, and the rings
+show the size of the noise. Scroll on a dot to make the fog thicker or thinner.
 
 Even fog is the cheapest volume in MoonRay. Turn on Noise for uneven fog; it
 costs more memory and time. For smoke from a simulation use a Volume LOP.
