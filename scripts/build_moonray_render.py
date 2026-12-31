@@ -130,7 +130,9 @@ def cook(lop):
 
 
 def renderer(owner):
-    """Arras sends pictures between programs, which has no room for ids and deep samples."""
+    """Direct unless Arras is chosen. Arras has no room for ids, so Cryptomatte always takes Direct."""
+    if owner.evalParm('renderer') == 'direct':
+        return 'HdMoonrayRendererDebugPlugin'
     stage = owner.node('active').stage()
     product = stage.GetPrimAtPath(owner.evalParm('settingspath') + '_image') if stage else None
     variables = product.GetRelationship('orderedVars').GetTargets() if product else ()
@@ -155,6 +157,9 @@ Settings left at their default are not written, so values from earlier render se
 
 Connect the scene, choose a camera and an output picture, then click __Render to Disk__.
 
+Renderer:
+    Direct renders inside the render process and starts faster. Arras renders in a helper process.
+    Cryptomatte always uses Direct.
 Render On:
     CPU, GPU and CPU together, or the GPU alone. The GPU alone is by far the fastest. It gives the same
     picture, and what it cannot draw exactly goes to GPU and CPU together. The log says why.
@@ -240,6 +245,10 @@ def build():
     choose.setScriptCallback('opparm . resolution ( `arg("$script_value", 0)` `arg("$script_value", 1)` )')
     choose.setScriptCallbackLanguage(hou.scriptLanguage.Hscript)
 
+    engine = hou.StringParmTemplate(
+        'renderer', 'Renderer', 1, default_value=('direct',), menu_items=('direct', 'arras'),
+        menu_labels=('Direct', 'Arras (Separate Process)'),
+        help='Direct starts faster. Arras renders in a helper process. Cryptomatte always uses Direct.')
     mode = setting('execution_mode', 'Render On')
     denoise = setting('denoise')
     denoise.setDefaultValue(False)
@@ -264,7 +273,7 @@ def build():
         button('executebackground', 'Render to Disk in Background'), button('renderdialog', 'Controls...'),
         *frames,
         folder('common', 'Common Settings', [
-            picture, camera, resolution, choose, hou.SeparatorParmTemplate('sepimage'), mode, denoise,
+            picture, camera, resolution, choose, hou.SeparatorParmTemplate('sepimage'), engine, mode, denoise,
             *sampling.values()], simple),
         folder('tabs', 'Quality', [*quality, folder('fireflies', 'Fireflies', settings(FIREFLIES), collapsible)]),
         folder('tabs_1', 'Bounces', [
@@ -309,7 +318,7 @@ def build():
     active.parm('rendersettings').set('`chs("../settingspath")`')
     render = subnet.createNode('usdrender_rop', 'render')
     render.setInput(0, active)
-    render.parm('renderer').set('HdMoonrayRendererPlugin')
+    render.parm('renderer').set('HdMoonrayRendererDebugPlugin')
     render.parm('renderer').setExpression('hou.pwd().parent().hdaModule().renderer(hou.pwd().parent())',
                                           hou.exprLanguage.Python)
     render.parm('rendersettings').set('`chs("../settingspath")`')

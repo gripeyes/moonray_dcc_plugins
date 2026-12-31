@@ -3,7 +3,9 @@
 """Tab menu tools that place ready-made MoonRay setups in Solaris."""
 import hou
 
-RENDERER = 'HdMoonrayRendererPlugin'
+import moonray_material_builder
+
+RENDERER = 'HdMoonrayRendererDebugPlugin'  # Moonray (Direct)
 
 
 def _set(node, name, value):
@@ -70,6 +72,30 @@ def create_render_setup(kwargs):
         settings.setDisplayFlag(True)
         settings.setCurrent(True, True)
     return aovs, product, settings, render
+
+
+def create_volume_box(kwargs):
+    """A box of fog or smoke: a cube and a material with only a volume shader."""
+    network, source = _start(kwargs)
+    with hou.undos.group('Create MoonRay Volume Box'):
+        box = network.createNode('cube', 'volume_box')
+        library = network.createNode('materiallibrary', 'volume_material')
+        if source:
+            box.setInput(0, source)
+        library.setInput(0, box)
+        material = library.createNode('subnet', 'volume')
+        shader = moonray_material_builder.setup_moonray_volume_builder(material)
+        shader.parm('attenuation_intensity').set(0.5)
+        library.parm('materials').set(1)
+        library.parm('matnode1').set(material.name())
+        library.parm('matpath1').set('/materials/' + box.name())
+        library.parm('assign1').set(True)
+        library.parm('geopath1').set('`chs("../%s/primpath")`' % box.name())
+        for node in (box, library):
+            node.moveToGoodPosition()
+        library.setDisplayFlag(True)
+        box.setCurrent(True, True)
+    return box, library
 
 
 def connect_material_controls(kwargs):
