@@ -2455,8 +2455,9 @@ class LopDialogScriptBuilder(object):
         toggle = hou.ToggleParmTemplate(
             prefix + name,
             'Physical Color Temperature',
-            default_value=False,
-            help='Use a blackbody tint when Enable Color Temperature is on.',
+            default_value=True,
+            help='Use the blackbody tint of USD and Karma when Enable Color Temperature is on. '
+                 'Set it to off for the paler tint of earlier versions.',
         )
         toggle.setTags({'usdvaluetype': 'bool'})
         toggle.setConditional(hou.parmCondType.HideWhen, hide_when)

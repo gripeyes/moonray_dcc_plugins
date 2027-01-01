@@ -976,8 +976,8 @@
                 name    "xn__inputsmoonrayphysical_temperature_tubh"
                 label   "Physical Color Temperature"
                 type    toggle
-                default { "0" }
-                help    "Use a blackbody tint when Enable Color Temperature is on."
+                default { "1" }
+                help    "Use the blackbody tint of USD and Karma when Enable Color Temperature is on. Set it to off for the paler tint of earlier versions."
                 disablewhen "{ xn__inputsmoonrayphysical_temperature_control_u7bh == block } { xn__inputsmoonrayphysical_temperature_control_u7bh == none }"
                 hidewhen "{ primtype != UsdLuxCylinderLight primtype != UsdLuxDiskLight primtype != UsdLuxDistantLight primtype != UsdLuxDomeLight primtype != UsdLuxDomeLight_1 primtype != UsdLuxGeometryLight primtype != UsdLuxPortalLight primtype != UsdLuxRectLight primtype != UsdLuxSphereLight createprims == on }"
                 parmtag { "usdvaluetype" "bool" }
