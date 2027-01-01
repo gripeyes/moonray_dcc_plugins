@@ -257,6 +257,10 @@ def build():
     for name in ('min_adaptive_samples', 'max_adaptive_samples', 'target_adaptive_error'):
         sampling[name].setConditional(hou.parmCondType.HideWhen, '{ sampling_mode == uniform }')
     quality = settings(QUALITY)
+    # Native Metal always samples every light
+    quality[3].setConditional(hou.parmCondType.DisableWhen, '{ execution_mode == metal }')
+    quality[3].setHelp('Adaptive looks at fewer lights per sample and picks those that matter. It helps in scenes '
+                       'with many lights on CPU and GPU + CPU. GPU (Metal) always samples every light.')
     quality[4].setConditional(hou.parmCondType.HideWhen, '{ light_sampling_mode == uniform }')
     scene = settings(SCENE)
     scene[-1].setDefaultValue((8,))
